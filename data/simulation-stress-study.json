@@ -1,0 +1,669 @@
+{
+  "modelVersion": "1.0",
+  "matrixSeed": 1701,
+  "ensembleSeeds": "(i + 1) * 2654435761 modulo 2^32, i = 0..99",
+  "matrices": [
+    {
+      "id": "P04",
+      "x": "diam",
+      "y": "mu",
+      "xs": [
+        30,
+        36,
+        43,
+        49,
+        55
+      ],
+      "ys": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "rows": [
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 5.299999999999975
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 6.01999999999996
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 6.95999999999994
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 8.239999999999913
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 10.099999999999874
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ]
+      ]
+    },
+    {
+      "id": "P04R1",
+      "x": "diam",
+      "y": "mu",
+      "xs": [
+        22,
+        27,
+        31,
+        36,
+        40
+      ],
+      "ys": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "rows": [
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 5.07999999999998
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 5.359999999999974
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 5.199999999999977
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 6.219999999999955
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 5.3199999999999745
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 7.439999999999929
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 5.4599999999999715
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 9.219999999999892
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Ear bypasses the tooth crowns",
+            "t": 0.02
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 5.619999999999968
+          },
+          {
+            "status": "complete",
+            "reason": "Modeled shelling travel complete",
+            "t": 12.13999999999983
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Ear exceeds the bare tube opening",
+            "t": 0.02
+          }
+        ]
+      ]
+    },
+    {
+      "id": "P13",
+      "x": "block",
+      "y": "load",
+      "xs": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "ys": [
+        0.5,
+        4,
+        8,
+        11.5,
+        15
+      ],
+      "rows": [
+        [
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 4.12
+          },
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 5.499999999999971
+          },
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 8.239999999999913
+          },
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 16.499999999999737
+          },
+          {
+            "status": "failed",
+            "reason": "Mesh fully blocked",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 4.12
+          },
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 5.499999999999971
+          },
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 8.239999999999913
+          },
+          {
+            "status": "complete",
+            "reason": "Residual liquid threshold reached",
+            "t": 16.499999999999737
+          },
+          {
+            "status": "failed",
+            "reason": "Mesh fully blocked",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed cradle plate limit exceeded",
+            "t": 0.02
+          }
+        ]
+      ]
+    },
+    {
+      "id": "P14",
+      "x": "energy",
+      "y": "hand",
+      "xs": [
+        1,
+        21,
+        41,
+        60,
+        80
+      ],
+      "ys": [
+        5,
+        35,
+        65,
+        90,
+        120
+      ],
+      "rows": [
+        [
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "complete",
+            "reason": "Batch feed processed",
+            "t": 266.8000000000473
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "complete",
+            "reason": "Batch feed processed",
+            "t": 266.7200000000474
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Mill stalls at assumed grinding demand",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          },
+          {
+            "status": "failed",
+            "reason": "Assumed mount torque limit exceeded",
+            "t": 0.02
+          }
+        ]
+      ]
+    }
+  ],
+  "ensembles": [
+    {
+      "id": "P08",
+      "metric": "Missed visible defects",
+      "runs": 100,
+      "complete": 100,
+      "min": 0,
+      "max": 7,
+      "mean": 1.8
+    },
+    {
+      "id": "P08",
+      "metric": "Accepted hidden hazards",
+      "runs": 100,
+      "complete": 100,
+      "min": 0,
+      "max": 7,
+      "mean": 2.46
+    },
+    {
+      "id": "P10",
+      "metric": "Sound grain retained (kg)",
+      "runs": 100,
+      "complete": 100,
+      "min": 4,
+      "max": 4.5,
+      "mean": 4.207708333333333
+    },
+    {
+      "id": "P16",
+      "metric": "Mean mass (g)",
+      "runs": 100,
+      "complete": 100,
+      "min": 50.37894791977019,
+      "max": 51.021746223205994,
+      "mean": 50.68401814410507
+    }
+  ]
+}

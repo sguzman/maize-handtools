@@ -12,7 +12,7 @@ This route starts with mature white-maize ears and ends with fresh masa. The fie
 | M03 | Remove husks and silk | [P02 opener](../designs/P02-husk-opener.md) or [P05 palm husker](../designs/P05-palm-husker.md) plus hand peeling | Record husk removal time and kernel damage |
 | M04 | Inspect and segregate | [P08 sorting tray](../designs/P08-sorting-tray.md) with reject container | Segregate damaged or suspect ears and record rejects |
 | M05 | Dry when needed | [P09 covered ventilated rack](../designs/P09-drying-rack.md) with removable trays | Measure grain moisture before storage and log drying time |
-| M06 | Shell dry ears | [P03 rubbing board](../designs/P03-rubbing-board.md) or [P04 tubular sheller](../designs/P04-tubular-sheller.md) | Measure kernel recovery, breakage and labor |
+| M06 | Shell dry ears | [P03 rubbing board](../designs/P03-rubbing-board.md) or [P04 tubular sheller](../designs/P04-tubular-sheller.md) or [P04 R1 small-bore sheller](../designs/P04R1-small-bore-sheller.md) | Measure kernel recovery, breakage and labor |
 | M07 | Clean and grade | [P10 interchangeable sieves](../designs/P10-cleaning-screens.md) over catch pan, hand sorting | Measure foreign material and good grain lost |
 | M08 | Store dry grain if needed | [P11 storage riser](../designs/P11-storage-riser.md) and food-grade bins after verified drying | Log moisture, lot and storage conditions |
 | M09 | Weigh and nixtamalize | [P12 weighing and cooking station](../designs/P12-cold-cooking-station.md) | Record grain, water, lime, temperature and cooking time |

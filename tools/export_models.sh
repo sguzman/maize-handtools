@@ -41,3 +41,8 @@ for spec in 'P13 drain-station top leg foot gusset' 'P14 mill-mount board plate'
 done
 openscad --hardwarnings --export-format binstl -o models/P15/cup.stl models/P15/water-cup.scad
 python3 tools/check_meshes.py
+
+for part in tube tooth; do
+    openscad --hardwarnings --export-format binstl -D "part=\"$part\"" -o "models/P04R1/$part.stl" models/P04R1/sheller.scad
+done
+python3 tools/check_meshes.py

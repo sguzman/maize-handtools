@@ -4,6 +4,14 @@ Open design workspace for one-person harvesting and processing of white maize in
 
 **Status** — Experimental designs with editable CAD, meshes and drawings. No tool has been fabricated or tested. Dimensions are starting values in millimetres, subject to measurement and revision.
 
+## Design laboratory
+
+[Open the interactive 3D viewer and simulation](https://sguzman.github.io/maize-handtools/lab/). Select each design to inspect its STL assembly, play its mechanism model, change assumptions and run stress sweeps.
+
+- [Simulation specifications](docs/simulation-specs.md)
+- [Stress findings and R1 sheller decision](docs/simulation-findings.md)
+- [P04 R1 small-bore sheller](designs/P04R1-small-bore-sheller.md)
+
 ## Start here
 
 - [Process and milestones](docs/process.md)
@@ -51,7 +59,7 @@ The main route assumes mature grain. Fresh green maize is a separate process and
 
 ## Local checks and site
 
-Run `python3 tools/check.py` and `python3 tools/build_site.py`. Then run `python3 tools/check_site.py`. Open `_site/index.html` in a browser. The site is built from the same Markdown and SVG files in this repository.
+Run `python3 tools/check.py` and `python3 tools/build_site.py`. Then run `python3 tools/check_site.py`. Open `_site/index.html` in a browser. The site is built from the same Markdown, SVG and mesh files in this repository. Serve it with `python3 -m http.server --directory _site` to use the lab. Run `node tools/test_lab.mjs` and `node tools/simulate.mjs --check-report` for the simulation checks.
 
 ## Design status
 

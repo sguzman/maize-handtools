@@ -1,0 +1,2304 @@
+{
+  "modelVersion": "1.0",
+  "seed": 1701,
+  "designs": [
+    {
+      "id": "M00",
+      "baseline": {
+        "t": 3.0000000000000013,
+        "progress": 1,
+        "output": 26,
+        "status": "complete",
+        "reason": "Model target reached",
+        "metrics": {
+          "Measured ears": 30,
+          "Mean (mm)": 44.08137322865526,
+          "Standard error (mm)": 0.9292163334992759,
+          "Within upper limit (%)": 86.66666666666667
+        },
+        "visual": [
+          41.84574860742705,
+          40.09085966844319,
+          31.58502208518079,
+          49.540743942840095,
+          43.03311481261328,
+          39.8644377009434,
+          51.41122148463819,
+          40.22690202507369,
+          48.29580824262665,
+          51.48596935985487,
+          54.041786386530816,
+          44.97065356644389,
+          44.93821076927982,
+          38.64452687669691,
+          50.130705760479586,
+          46.085154054477684,
+          44.78424391491364,
+          44.35415083038079,
+          40.248641017081965,
+          46.16106772064642,
+          39.12240904770906,
+          37.861183030457724,
+          39.79953497021347,
+          37.02531480698959,
+          44.56796341981151,
+          42.6720635905243,
+          48.22141402441301,
+          49.85882044159857,
+          44.4073758610193,
+          47.16614884034856
+        ]
+      },
+      "sweepParameter": "sd",
+      "sweep": [
+        {
+          "value": 1,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 30
+        },
+        {
+          "value": 3,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 29
+        },
+        {
+          "value": 5,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 26
+        },
+        {
+          "value": 6,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 24
+        },
+        {
+          "value": 8,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 22
+        },
+        {
+          "value": 10,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 21
+        },
+        {
+          "value": 12,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 21
+        },
+        {
+          "value": 13,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 21
+        },
+        {
+          "value": 15,
+          "status": "complete",
+          "reason": "Model target reached",
+          "t": 3.0000000000000013,
+          "output": 19
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "baseline": {
+        "t": 0.5400000000000001,
+        "progress": 1,
+        "output": 1,
+        "status": "complete",
+        "reason": "Assumed detachment angle reached",
+        "metrics": {
+          "Normal force (N)": 180,
+          "Friction capacity (N m)": 1.782,
+          "Hand torque (N m)": 4.2,
+          "Transmitted torque (N m)": 1.782,
+          "Resistance (N m)": 1.5,
+          "Twist (deg)": 61.07500912976525
+        },
+        "visual": []
+      },
+      "sweepParameter": "mu",
+      "sweep": [
+        {
+          "value": 0.1,
+          "status": "failed",
+          "reason": "Grip slips before detachment",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 0.2,
+          "status": "failed",
+          "reason": "Grip slips before detachment",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 0.3,
+          "status": "failed",
+          "reason": "Grip slips before detachment",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 0.4,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 1.0000000000000004,
+          "output": 1
+        },
+        {
+          "value": 0.5,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.4200000000000001,
+          "output": 1
+        },
+        {
+          "value": 0.6,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.3,
+          "output": 1
+        },
+        {
+          "value": 0.7,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.25999999999999995,
+          "output": 1
+        },
+        {
+          "value": 0.8,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.21999999999999997,
+          "output": 1
+        },
+        {
+          "value": 0.9,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.19999999999999998,
+          "output": 1
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "baseline": {
+        "t": 1.0000000000000004,
+        "progress": 1,
+        "output": 40,
+        "status": "complete",
+        "reason": "Wedge stroke complete",
+        "metrics": {
+          "Required push (N)": 9.880292813188925,
+          "Applied push (N)": 50,
+          "Root stress (MPa)": 4.166666666666667,
+          "Stress / limit": 0.16666666666666669,
+          "Insertion (mm)": 40
+        },
+        "visual": []
+      },
+      "sweepParameter": "load",
+      "sweep": [
+        {
+          "value": 2,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 0.8200000000000004,
+          "output": 40
+        },
+        {
+          "value": 14,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 0.9400000000000005,
+          "output": 40
+        },
+        {
+          "value": 27,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 1.1000000000000005,
+          "output": 40
+        },
+        {
+          "value": 39,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 1.3200000000000007,
+          "output": 40
+        },
+        {
+          "value": 51,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 1.620000000000001,
+          "output": 40
+        },
+        {
+          "value": 63,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 2.1200000000000014,
+          "output": 40
+        },
+        {
+          "value": 76,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 3.2200000000000024,
+          "output": 40
+        },
+        {
+          "value": 88,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 6.139999999999957,
+          "output": 40
+        },
+        {
+          "value": 100,
+          "status": "incomplete",
+          "reason": "Time horizon reached",
+          "t": 9.999999999999876,
+          "output": 5.985359340553674
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "baseline": {
+        "t": 8.41999999999991,
+        "progress": 1,
+        "output": 100,
+        "status": "complete",
+        "reason": "Representative stroke complete",
+        "metrics": {
+          "Available traction (N)": 30,
+          "Release demand (N)": 20,
+          "Normal force (N)": 60,
+          "Stroke (mm)": 280
+        },
+        "visual": []
+      },
+      "sweepParameter": "normal",
+      "sweep": [
+        {
+          "value": 5,
+          "status": "failed",
+          "reason": "Insufficient traction to release kernels",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 30,
+          "status": "failed",
+          "reason": "Insufficient traction to release kernels",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 55,
+          "status": "complete",
+          "reason": "Representative stroke complete",
+          "t": 10.27999999999987,
+          "output": 100
+        },
+        {
+          "value": 80,
+          "status": "complete",
+          "reason": "Representative stroke complete",
+          "t": 5.599999999999969,
+          "output": 100
+        },
+        {
+          "value": 105,
+          "status": "complete",
+          "reason": "Representative stroke complete",
+          "t": 4.539999999999991,
+          "output": 100
+        },
+        {
+          "value": 125,
+          "status": "failed",
+          "reason": "Assumed kernel damage threshold exceeded",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 150,
+          "status": "failed",
+          "reason": "Assumed kernel damage threshold exceeded",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 175,
+          "status": "failed",
+          "reason": "Assumed kernel damage threshold exceeded",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 200,
+          "status": "failed",
+          "reason": "Assumed kernel damage threshold exceeded",
+          "t": 0.02,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "baseline": {
+        "t": 5.579999999999969,
+        "progress": 1,
+        "output": 100,
+        "status": "complete",
+        "reason": "Modeled shelling travel complete",
+        "metrics": {
+          "Radial interference (mm)": 1.1000000000000014,
+          "Normal load (N)": 13.200000000000017,
+          "Required push (N)": 34.620000000000005,
+          "Travel (mm)": 180
+        },
+        "visual": []
+      },
+      "sweepParameter": "diam",
+      "sweep": [
+        {
+          "value": 30,
+          "status": "failed",
+          "reason": "Ear bypasses the tooth crowns",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 33,
+          "status": "failed",
+          "reason": "Ear bypasses the tooth crowns",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 36,
+          "status": "failed",
+          "reason": "Ear bypasses the tooth crowns",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 39,
+          "status": "complete",
+          "reason": "Modeled shelling travel complete",
+          "t": 5.05999999999998,
+          "output": 100
+        },
+        {
+          "value": 43,
+          "status": "complete",
+          "reason": "Modeled shelling travel complete",
+          "t": 6.219999999999955,
+          "output": 100
+        },
+        {
+          "value": 46,
+          "status": "complete",
+          "reason": "Modeled shelling travel complete",
+          "t": 7.539999999999927,
+          "output": 100
+        },
+        {
+          "value": 49,
+          "status": "failed",
+          "reason": "Ear exceeds the bare tube opening",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 52,
+          "status": "failed",
+          "reason": "Ear exceeds the bare tube opening",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 55,
+          "status": "failed",
+          "reason": "Ear exceeds the bare tube opening",
+          "t": 0.02,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "P04R1",
+      "baseline": {
+        "t": 6.1199999999999575,
+        "progress": 1,
+        "output": 100,
+        "status": "complete",
+        "reason": "Modeled shelling travel complete",
+        "metrics": {
+          "Radial interference (mm)": 1.9499999999999993,
+          "Normal load (N)": 23.39999999999999,
+          "Required push (N)": 38.19,
+          "Travel (mm)": 180
+        },
+        "visual": []
+      },
+      "sweepParameter": "diam",
+      "sweep": [
+        {
+          "value": 22,
+          "status": "failed",
+          "reason": "Ear bypasses the tooth crowns",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 24,
+          "status": "failed",
+          "reason": "Ear bypasses the tooth crowns",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 27,
+          "status": "complete",
+          "reason": "Modeled shelling travel complete",
+          "t": 5.219999999999977,
+          "output": 100
+        },
+        {
+          "value": 29,
+          "status": "complete",
+          "reason": "Modeled shelling travel complete",
+          "t": 5.799999999999964,
+          "output": 100
+        },
+        {
+          "value": 31,
+          "status": "complete",
+          "reason": "Modeled shelling travel complete",
+          "t": 6.499999999999949,
+          "output": 100
+        },
+        {
+          "value": 33,
+          "status": "complete",
+          "reason": "Modeled shelling travel complete",
+          "t": 7.379999999999931,
+          "output": 100
+        },
+        {
+          "value": 36,
+          "status": "failed",
+          "reason": "Ear exceeds the bare tube opening",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 38,
+          "status": "failed",
+          "reason": "Ear exceeds the bare tube opening",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 40,
+          "status": "failed",
+          "reason": "Ear exceeds the bare tube opening",
+          "t": 0.02,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "baseline": {
+        "t": 0.5200000000000001,
+        "progress": 1,
+        "output": 20,
+        "status": "complete",
+        "reason": "Wedge stroke complete",
+        "metrics": {
+          "Required push (N)": 10.318370010987117,
+          "Applied push (N)": 45,
+          "Root stress (MPa)": 14.880029760059521,
+          "Stress / limit": 0.1488002976005952,
+          "Insertion (mm)": 20
+        },
+        "visual": []
+      },
+      "sweepParameter": "load",
+      "sweep": [
+        {
+          "value": 2,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 0.4200000000000001,
+          "output": 20
+        },
+        {
+          "value": 14,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 0.48000000000000015,
+          "output": 20
+        },
+        {
+          "value": 27,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 0.5800000000000002,
+          "output": 20
+        },
+        {
+          "value": 39,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 0.7400000000000003,
+          "output": 20
+        },
+        {
+          "value": 51,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 0.9800000000000005,
+          "output": 20
+        },
+        {
+          "value": 63,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 1.4600000000000009,
+          "output": 20
+        },
+        {
+          "value": 76,
+          "status": "complete",
+          "reason": "Wedge stroke complete",
+          "t": 3.1200000000000023,
+          "output": 20
+        },
+        {
+          "value": 88,
+          "status": "failed",
+          "reason": "Wedge stalls under peel resistance",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 100,
+          "status": "failed",
+          "reason": "Wedge stalls under peel resistance",
+          "t": 0.02,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "baseline": {
+        "t": 0.5600000000000002,
+        "progress": 1,
+        "output": 1,
+        "status": "complete",
+        "reason": "Assumed detachment angle reached",
+        "metrics": {
+          "Normal force (N)": 108,
+          "Friction capacity (N m)": 1.0692000000000002,
+          "Hand torque (N m)": 4.2,
+          "Transmitted torque (N m)": 1.0692000000000002,
+          "Resistance (N m)": 0.8,
+          "Twist (deg)": 62.62153681038236
+        },
+        "visual": []
+      },
+      "sweepParameter": "mu",
+      "sweep": [
+        {
+          "value": 0.1,
+          "status": "failed",
+          "reason": "Grip slips before detachment",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 0.2,
+          "status": "failed",
+          "reason": "Grip slips before detachment",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 0.3,
+          "status": "failed",
+          "reason": "Grip slips before detachment",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 0.4,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.7400000000000003,
+          "output": 1
+        },
+        {
+          "value": 0.5,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.46000000000000013,
+          "output": 1
+        },
+        {
+          "value": 0.6,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.36000000000000004,
+          "output": 1
+        },
+        {
+          "value": 0.7,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.32,
+          "output": 1
+        },
+        {
+          "value": 0.8,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.27999999999999997,
+          "output": 1
+        },
+        {
+          "value": 0.9,
+          "status": "complete",
+          "reason": "Assumed detachment angle reached",
+          "t": 0.25999999999999995,
+          "output": 1
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "baseline": {
+        "t": 1.0000000000000004,
+        "progress": 1,
+        "output": 8,
+        "status": "complete",
+        "reason": "Quasi-static lift reached",
+        "metrics": {
+          "Load per handle (N)": 39.24,
+          "Eccentric torque (N m)": 0.3924,
+          "Friction capacity (N m)": 0.5,
+          "Bar stress proxy (MPa)": 19.51637489664367
+        },
+        "visual": []
+      },
+      "sweepParameter": "mass",
+      "sweep": [
+        {
+          "value": 1,
+          "status": "complete",
+          "reason": "Quasi-static lift reached",
+          "t": 1.0000000000000004,
+          "output": 1
+        },
+        {
+          "value": 5,
+          "status": "complete",
+          "reason": "Quasi-static lift reached",
+          "t": 1.0000000000000004,
+          "output": 5
+        },
+        {
+          "value": 8,
+          "status": "complete",
+          "reason": "Quasi-static lift reached",
+          "t": 1.0000000000000004,
+          "output": 8
+        },
+        {
+          "value": 12,
+          "status": "failed",
+          "reason": "Sleeve rotates under assumed eccentric load",
+          "t": 0.8600000000000004,
+          "output": 10.080000000000005
+        },
+        {
+          "value": 16,
+          "status": "failed",
+          "reason": "Sleeve rotates under assumed eccentric load",
+          "t": 0.6400000000000002,
+          "output": 9.920000000000003
+        },
+        {
+          "value": 19,
+          "status": "failed",
+          "reason": "Sleeve rotates under assumed eccentric load",
+          "t": 0.5400000000000001,
+          "output": 9.880000000000003
+        },
+        {
+          "value": 23,
+          "status": "failed",
+          "reason": "Sleeve rotates under assumed eccentric load",
+          "t": 0.46000000000000013,
+          "output": 10.120000000000003
+        },
+        {
+          "value": 26,
+          "status": "failed",
+          "reason": "Sleeve rotates under assumed eccentric load",
+          "t": 0.4000000000000001,
+          "output": 9.88
+        },
+        {
+          "value": 30,
+          "status": "failed",
+          "reason": "Sleeve rotates under assumed eccentric load",
+          "t": 0.34,
+          "output": 9.6
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "baseline": {
+        "t": 50.00000000000044,
+        "progress": 1,
+        "output": 87,
+        "status": "complete",
+        "reason": "Inspection complete; food safety remains unverified",
+        "metrics": {
+          "Inspected": 100,
+          "Accepted": 87,
+          "Rejected": 13,
+          "Missed visible defects": 1,
+          "False rejects": 5,
+          "Accepted hidden hazards": 5
+        },
+        "visual": [
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.50830500992015
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.47799240122549236
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": true,
+            "u": 0.8322200421243906
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.6030663514975458
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.3904309677891433
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.16740513942204416
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.06381560955196619
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.22488966514356434
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.43877933407202363
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": true,
+            "u": 0.18164258333854377
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.9652655348181725
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.22142617614008486
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.2345933853648603
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.34311603172682226
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.37065313663333654
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.4837612707633525
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.2750595440156758
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.01421862537972629
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.17487182281911373
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.887511737877503
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.4029338429681957
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.9554186088498682
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.9082710864022374
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.008829186903312802
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": true,
+            "u": 0.4598012031055987
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.00464165466837585
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.18337281420826912
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.2788800282869488
+          },
+          {
+            "bad": true,
+            "processed": true,
+            "hidden": false,
+            "u": 0.7723425230942667
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.37481725006364286
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.7480329079553485
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.9986770164687186
+          },
+          {
+            "bad": true,
+            "processed": true,
+            "hidden": false,
+            "u": 0.33098458172753453
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.6164641461800784
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.1294232178479433
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.8861373553518206
+          },
+          {
+            "bad": true,
+            "processed": true,
+            "hidden": false,
+            "u": 0.7703077527694404
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.5421898697968572
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.10320878867059946
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.07724236627109349
+          },
+          {
+            "bad": true,
+            "processed": true,
+            "hidden": false,
+            "u": 0.5105865322984755
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.6599792975466698
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.472295418381691
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.7531737184617668
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.6698378785513341
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": true,
+            "u": 0.9121472926344723
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.88952252920717
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.8153012220282108
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.6057523642666638
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.7668304040562361
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.7086763512343168
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.279897183412686
+          },
+          {
+            "bad": true,
+            "processed": true,
+            "hidden": false,
+            "u": 0.19688314152881503
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.9588926283176988
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.09819841850548983
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.3144523233640939
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.22246771911159158
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.42712023365311325
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.9019643776118755
+          },
+          {
+            "bad": false,
+            "processed": true,
+            "hidden": false,
+            "u": 0.08746825740672648
+          }
+        ]
+      },
+      "sweepParameter": "detect",
+      "sweep": [
+        {
+          "value": 20,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 93
+        },
+        {
+          "value": 30,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 93
+        },
+        {
+          "value": 40,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 92
+        },
+        {
+          "value": 50,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 91
+        },
+        {
+          "value": 60,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 90
+        },
+        {
+          "value": 70,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 90
+        },
+        {
+          "value": 80,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 87
+        },
+        {
+          "value": 90,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 86
+        },
+        {
+          "value": 100,
+          "status": "complete",
+          "reason": "Inspection complete; food safety remains unverified",
+          "t": 50.00000000000044,
+          "output": 86
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "baseline": {
+        "t": 86100,
+        "progress": 1,
+        "output": 0.8141017235921745,
+        "status": "complete",
+        "reason": "Illustrative moisture target reached",
+        "metrics": {
+          "Rail stress (MPa)": 0.2644101562500001,
+          "Rail deflection (mm)": 0.116560810546875,
+          "Moisture wet basis (%)": 13.99695448190921,
+          "Water removed (kg)": 0.8141017235921745,
+          "Dry solids (kg)": 3.5999999999999996,
+          "Effective k (1/h)": 0.08
+        },
+        "visual": []
+      },
+      "sweepParameter": "equilibrium",
+      "sweep": [
+        {
+          "value": 5,
+          "status": "complete",
+          "reason": "Illustrative moisture target reached",
+          "t": 50400,
+          "output": 0.8155560380878978
+        },
+        {
+          "value": 9,
+          "status": "complete",
+          "reason": "Illustrative moisture target reached",
+          "t": 68100,
+          "output": 0.8141031918491587
+        },
+        {
+          "value": 13,
+          "status": "complete",
+          "reason": "Illustrative moisture target reached",
+          "t": 129900,
+          "output": 0.8139984691779251
+        },
+        {
+          "value": 16,
+          "status": "incomplete",
+          "reason": "Target not reached within horizon; equilibrium may prevent drying",
+          "t": 259200,
+          "output": 0.7120349202868252
+        },
+        {
+          "value": 20,
+          "status": "incomplete",
+          "reason": "Target not reached within horizon; equilibrium may prevent drying",
+          "t": 259200,
+          "output": 0.4984244442007774
+        },
+        {
+          "value": 24,
+          "status": "incomplete",
+          "reason": "Target not reached within horizon; equilibrium may prevent drying",
+          "t": 259200,
+          "output": 0.2623286548425137
+        },
+        {
+          "value": 28,
+          "status": "incomplete",
+          "reason": "Target not reached within horizon; equilibrium may prevent drying",
+          "t": 259200,
+          "output": 0
+        },
+        {
+          "value": 31,
+          "status": "incomplete",
+          "reason": "Target not reached within horizon; equilibrium may prevent drying",
+          "t": 259200,
+          "output": -0.21670628008729495
+        },
+        {
+          "value": 35,
+          "status": "incomplete",
+          "reason": "Target not reached within horizon; equilibrium may prevent drying",
+          "t": 259200,
+          "output": -0.5367647860623762
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "baseline": {
+        "t": 2.3999999999999995,
+        "progress": 1,
+        "output": 4.145833333333334,
+        "status": "complete",
+        "reason": "Screen contacts complete",
+        "metrics": {
+          "Contacts": 16,
+          "Sound grain retained (kg)": 4.145833333333334,
+          "Sound grain outside product (kg)": 0.27083333333333337,
+          "Debris in product (kg)": 0.125
+        },
+        "visual": [
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 6.4009804804315955
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 4.275506625554237
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 10.127100968735176
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 6.759331310283019
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.548633705896573
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.288742472787995
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 11.288685943749464
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.291196069933168
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.035349121184528
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.839211728143876
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.723192269338597
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.106245249114236
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.197134907773545
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 6.5367227143127185
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 6.853678585298075
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 5.907594442096877
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.851943433906021
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.266424207323904
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.158824771306627
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.94984465210457
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 5.75035745955139
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.413790723667308
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.63671997344701
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.844792232447844
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 3.8193493757968024
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 10.229421332047515
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.922470932713248
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.640840657838877
+          },
+          {
+            "phase": 0,
+            "debris": true,
+            "size": 21.178740184754133
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 5.969509416561824
+          },
+          {
+            "phase": 0,
+            "debris": false,
+            "size": 7.988133704023561
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.612693727986752
+          },
+          {
+            "phase": 0,
+            "debris": true,
+            "size": 17.647876653820276
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 5.7938493197028045
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.589755864568305
+          },
+          {
+            "phase": 0,
+            "debris": false,
+            "size": 10.572142181386878
+          },
+          {
+            "phase": 1,
+            "debris": true,
+            "size": 3.3109232583083212
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 5.703659103381203
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.521276895285805
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.265819922333419
+          },
+          {
+            "phase": 2,
+            "debris": true,
+            "size": 2.5317595968954265
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 5.983742699352016
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 6.335119386457536
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.065580533364514
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.260439560062634
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 11.49547209683906
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.188469007821663
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.631775027364071
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.279677561658496
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.320437458959915
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.592810502608416
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.604666186274313
+          },
+          {
+            "phase": 2,
+            "debris": true,
+            "size": 1.590649424586445
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 9.361927613103703
+          },
+          {
+            "phase": 0,
+            "debris": false,
+            "size": 9.19833807398096
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 6.951449553202851
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.523450067057317
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 7.765234811909858
+          },
+          {
+            "phase": 0,
+            "debris": false,
+            "size": 9.02920518610633
+          },
+          {
+            "phase": 1,
+            "debris": false,
+            "size": 8.88923229568089
+          }
+        ]
+      },
+      "sweepParameter": "fine",
+      "sweep": [
+        {
+          "value": 1,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 4.145833333333334
+        },
+        {
+          "value": 2,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 4.145833333333334
+        },
+        {
+          "value": 3,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 4.145833333333334
+        },
+        {
+          "value": 3.5,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 4.145833333333334
+        },
+        {
+          "value": 4.5,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 4.104166666666666
+        },
+        {
+          "value": 5.5,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 3.9791666666666665
+        },
+        {
+          "value": 6.5,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 3.8125
+        },
+        {
+          "value": 7,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 3.5625
+        },
+        {
+          "value": 8,
+          "status": "complete",
+          "reason": "Screen contacts complete",
+          "t": 2.3999999999999995,
+          "output": 2.7708333333333335
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "baseline": {
+        "t": 2.000000000000001,
+        "progress": 1,
+        "output": 30,
+        "status": "complete",
+        "reason": "Static load proxy reached",
+        "metrics": {
+          "Slat stress (MPa)": 4.9663125,
+          "Deflection (mm)": 2.68180875,
+          "Load per slat (N)": 73.575,
+          "Moisture (%)": 13
+        },
+        "visual": []
+      },
+      "sweepParameter": "mass",
+      "sweep": [
+        {
+          "value": 1,
+          "status": "complete",
+          "reason": "Static load proxy reached",
+          "t": 2.000000000000001,
+          "output": 1
+        },
+        {
+          "value": 10,
+          "status": "complete",
+          "reason": "Static load proxy reached",
+          "t": 2.000000000000001,
+          "output": 10
+        },
+        {
+          "value": 18,
+          "status": "complete",
+          "reason": "Static load proxy reached",
+          "t": 2.000000000000001,
+          "output": 18
+        },
+        {
+          "value": 27,
+          "status": "complete",
+          "reason": "Static load proxy reached",
+          "t": 2.000000000000001,
+          "output": 27
+        },
+        {
+          "value": 36,
+          "status": "failed",
+          "reason": "Assumed slat stress or deflection limit exceeded",
+          "t": 1.900000000000001,
+          "output": 33.30000000000002
+        },
+        {
+          "value": 44,
+          "status": "failed",
+          "reason": "Assumed slat stress or deflection limit exceeded",
+          "t": 1.5500000000000007,
+          "output": 33.000000000000014
+        },
+        {
+          "value": 53,
+          "status": "failed",
+          "reason": "Assumed slat stress or deflection limit exceeded",
+          "t": 1.3000000000000005,
+          "output": 33.125000000000014
+        },
+        {
+          "value": 61,
+          "status": "failed",
+          "reason": "Assumed slat stress or deflection limit exceeded",
+          "t": 1.1500000000000004,
+          "output": 33.55000000000001
+        },
+        {
+          "value": 70,
+          "status": "failed",
+          "reason": "Assumed slat stress or deflection limit exceeded",
+          "t": 1.0000000000000002,
+          "output": 33.25000000000001
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "baseline": {
+        "t": 1390,
+        "progress": 1,
+        "output": 90.03278481835852,
+        "status": "complete",
+        "reason": "Demonstration temperature reached",
+        "metrics": {
+          "Small pocket clearance (mm)": 2.5,
+          "Large pocket clearance (mm)": 2.5,
+          "Temperature (°C)": 90.03278481835852,
+          "Input energy (kWh)": 0.7722222222222124,
+          "Net heat rate (W)": 715.3204130896305,
+          "Estimated volume (L)": 5.5
+        },
+        "visual": []
+      },
+      "sweepParameter": "power",
+      "sweep": [
+        {
+          "value": 0.3,
+          "status": "incomplete",
+          "reason": "Time horizon reached",
+          "t": 7200,
+          "output": 45.689475233790965
+        },
+        {
+          "value": 0.8,
+          "status": "incomplete",
+          "reason": "Time horizon reached",
+          "t": 7200,
+          "output": 80.17193395677612
+        },
+        {
+          "value": 1.2,
+          "status": "complete",
+          "reason": "Demonstration temperature reached",
+          "t": 3222,
+          "output": 90.00953078594637
+        },
+        {
+          "value": 1.7,
+          "status": "complete",
+          "reason": "Demonstration temperature reached",
+          "t": 1752,
+          "output": 90.01624107288355
+        },
+        {
+          "value": 2.2,
+          "status": "complete",
+          "reason": "Demonstration temperature reached",
+          "t": 1224,
+          "output": 90.06673231022998
+        },
+        {
+          "value": 2.6,
+          "status": "complete",
+          "reason": "Demonstration temperature reached",
+          "t": 988,
+          "output": 90.04266671393307
+        },
+        {
+          "value": 3.1,
+          "status": "complete",
+          "reason": "Demonstration temperature reached",
+          "t": 798,
+          "output": 90.08115045703846
+        },
+        {
+          "value": 3.5,
+          "status": "complete",
+          "reason": "Demonstration temperature reached",
+          "t": 692,
+          "output": 90.10928695760116
+        },
+        {
+          "value": 4,
+          "status": "complete",
+          "reason": "Demonstration temperature reached",
+          "t": 594,
+          "output": 90.17069151220761
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "baseline": {
+        "t": 6.879999999999941,
+        "progress": 1,
+        "output": 2.9,
+        "status": "complete",
+        "reason": "Residual liquid threshold reached",
+        "metrics": {
+          "Plate stress proxy (MPa)": 71.53125,
+          "Plate deflection proxy (mm)": 2.5223310664939556,
+          "Flow (L/s)": 0.1302434711682374,
+          "Remaining liquid (L)": 0.10006891223732098,
+          "Collected (L)": 2.899931087762679,
+          "Head (mm)": 1.6678152039553498
+        },
+        "visual": []
+      },
+      "sweepParameter": "block",
+      "sweep": [
+        {
+          "value": 0,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 4.12,
+          "output": 2.9
+        },
+        {
+          "value": 13,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 4.739999999999987,
+          "output": 2.9
+        },
+        {
+          "value": 25,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 5.499999999999971,
+          "output": 2.9
+        },
+        {
+          "value": 38,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 6.639999999999946,
+          "output": 2.9
+        },
+        {
+          "value": 50,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 8.239999999999913,
+          "output": 2.9
+        },
+        {
+          "value": 63,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 11.139999999999851,
+          "output": 2.9
+        },
+        {
+          "value": 75,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 16.499999999999737,
+          "output": 2.9
+        },
+        {
+          "value": 88,
+          "status": "complete",
+          "reason": "Residual liquid threshold reached",
+          "t": 34.379999999999775,
+          "output": 2.9
+        },
+        {
+          "value": 100,
+          "status": "failed",
+          "reason": "Mesh fully blocked",
+          "t": 0.02,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "baseline": {
+        "t": 266.9200000000472,
+        "progress": 1,
+        "output": 1,
+        "status": "complete",
+        "reason": "Batch feed processed",
+        "metrics": {
+          "Hand torque (N m)": 5.4,
+          "Grinding demand (N m)": 3.983098861837907,
+          "Board stress proxy (MPa)": 0.895104,
+          "Board root moment (N m)": 9.324,
+          "Speed (rpm)": 45,
+          "Crank angle (rad)": 1256.7024408444179,
+          "Processed (kg)": 1
+        },
+        "visual": []
+      },
+      "sweepParameter": "energy",
+      "sweep": [
+        {
+          "value": 1,
+          "status": "complete",
+          "reason": "Batch feed processed",
+          "t": 266.76000000004734,
+          "output": 1
+        },
+        {
+          "value": 11,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 21,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 31,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 41,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 50,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 60,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 70,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        },
+        {
+          "value": 80,
+          "status": "failed",
+          "reason": "Mill stalls at assumed grinding demand",
+          "t": 0.02,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "baseline": {
+        "t": 4.999999999999981,
+        "progress": 1,
+        "output": 49,
+        "status": "complete",
+        "reason": "Dose within chosen tolerance",
+        "metrics": {
+          "Cup fill (mL)": 50,
+          "Delivered (mL)": 49,
+          "Spilled (mL)": 0,
+          "Dose error (mL)": -1
+        },
+        "visual": []
+      },
+      "sweepParameter": "bias",
+      "sweep": [
+        {
+          "value": -8,
+          "status": "failed",
+          "reason": "Dose error exceeds chosen tolerance",
+          "t": 4.199999999999998,
+          "output": 41.16
+        },
+        {
+          "value": -6,
+          "status": "failed",
+          "reason": "Dose error exceeds chosen tolerance",
+          "t": 4.399999999999994,
+          "output": 43.12
+        },
+        {
+          "value": -4,
+          "status": "failed",
+          "reason": "Dose error exceeds chosen tolerance",
+          "t": 4.59999999999999,
+          "output": 45.08
+        },
+        {
+          "value": -2,
+          "status": "complete",
+          "reason": "Dose within chosen tolerance",
+          "t": 4.799999999999986,
+          "output": 47.04
+        },
+        {
+          "value": 0,
+          "status": "complete",
+          "reason": "Dose within chosen tolerance",
+          "t": 4.999999999999981,
+          "output": 49
+        },
+        {
+          "value": 2,
+          "status": "complete",
+          "reason": "Dose within chosen tolerance",
+          "t": 5.199999999999977,
+          "output": 49.26017280828796
+        },
+        {
+          "value": 4,
+          "status": "complete",
+          "reason": "Dose within chosen tolerance",
+          "t": 5.399999999999973,
+          "output": 49.26017280828796
+        },
+        {
+          "value": 6,
+          "status": "complete",
+          "reason": "Dose within chosen tolerance",
+          "t": 5.599999999999969,
+          "output": 49.26017280828796
+        },
+        {
+          "value": 8,
+          "status": "complete",
+          "reason": "Dose within chosen tolerance",
+          "t": 5.799999999999964,
+          "output": 49.26017280828796
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "baseline": {
+        "t": 30.000000000000156,
+        "progress": 1,
+        "output": 507.0533692473883,
+        "status": "complete",
+        "reason": "All modeled portions within tolerance",
+        "metrics": {
+          "Portions": 10,
+          "Mean mass (g)": 50.70533692473883,
+          "Minimum mass (g)": 50.066053345991584,
+          "Maximum mass (g)": 51.42284369739917,
+          "Retained mass (g)": 10.348027943824263
+        },
+        "visual": [
+          50.066053345991584,
+          50.57480582910907,
+          50.663347289195265,
+          50.47134332277844,
+          51.38123538273449,
+          50.71013287629081,
+          50.617950460195296,
+          51.42284369739917,
+          50.16340500104044,
+          50.9822520426538
+        ]
+      },
+      "sweepParameter": "variation",
+      "sweep": [
+        {
+          "value": 0,
+          "status": "complete",
+          "reason": "All modeled portions within tolerance",
+          "t": 30.000000000000156,
+          "output": 514.4788380178234
+        },
+        {
+          "value": 3,
+          "status": "complete",
+          "reason": "All modeled portions within tolerance",
+          "t": 30.000000000000156,
+          "output": 507.0533692473883
+        },
+        {
+          "value": 6,
+          "status": "complete",
+          "reason": "All modeled portions within tolerance",
+          "t": 30.000000000000156,
+          "output": 499.6279004769533
+        },
+        {
+          "value": 9,
+          "status": "complete",
+          "reason": "All modeled portions within tolerance",
+          "t": 30.000000000000156,
+          "output": 492.2024317065185
+        },
+        {
+          "value": 13,
+          "status": "complete",
+          "reason": "All modeled portions within tolerance",
+          "t": 30.000000000000156,
+          "output": 482.30180667927175
+        },
+        {
+          "value": 16,
+          "status": "failed",
+          "reason": "One or more portions exceed tolerance",
+          "t": 30.000000000000156,
+          "output": 474.8763379088368
+        },
+        {
+          "value": 19,
+          "status": "failed",
+          "reason": "One or more portions exceed tolerance",
+          "t": 30.000000000000156,
+          "output": 467.45086913840186
+        },
+        {
+          "value": 22,
+          "status": "failed",
+          "reason": "One or more portions exceed tolerance",
+          "t": 30.000000000000156,
+          "output": 460.025400367967
+        },
+        {
+          "value": 25,
+          "status": "failed",
+          "reason": "One or more portions exceed tolerance",
+          "t": 30.000000000000156,
+          "output": 452.59993159753185
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "baseline": {
+        "t": 1200,
+        "progress": 1,
+        "output": 30,
+        "status": "complete",
+        "reason": "Modeled surface film removed; sanitation unverified",
+        "metrics": {
+          "Rod stress proxy (MPa)": 9.541338838359126,
+          "Waste volume (L)": 5,
+          "Film remaining (g)": 0
+        },
+        "visual": []
+      },
+      "sweepParameter": "load",
+      "sweep": [
+        {
+          "value": 0.5,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 2.5,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 4,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 6,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 8,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 9.5,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 11.5,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 13,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        },
+        {
+          "value": 15,
+          "status": "complete",
+          "reason": "Modeled surface film removed; sanitation unverified",
+          "t": 1200,
+          "output": 30
+        }
+      ]
+    }
+  ]
+}

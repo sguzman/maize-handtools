@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design laboratory · Maize Handtools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="../index.html">Maize Handtools</a><span>Design laboratory</span><a href="../docs/simulation-specs.html">Model specifications</a></header>
+<main>
+  <h1>Design laboratory</h1>
+  <p class="lead">Inspect the actual CAD meshes, run a reduced-order simulation and vary its assumptions. Results are predictions of the stated model. They do not establish real-world strength, food safety or productivity.</p>
+  <div class="toolbar">
+    <label>Design <select id="design"></select></label>
+    <a id="designDoc" href="../docs/process.html">Design documentation</a>
+  </div>
+  <section class="panel">
+    <h2 id="title">Loading designs…</h2>
+    <div class="specgrid">
+      <div><h3>Input state</h3><p id="inputSpec"></p></div>
+      <div><h3>Expected output</h3><p id="outputSpec"></p></div>
+      <div><h3>Physical mechanism</h3><p id="mechanism"></p></div>
+    </div>
+    <p class="equation" id="equation"></p>
+    <details open><summary>Assumptions and failure conditions</summary><p id="assumptions"></p><p id="failure"></p></details>
+    <details><summary>Measurements needed for validation</summary><p id="calibrate"></p></details>
+  </section>
+  <div class="workspace">
+    <section class="panel meshpanel">
+      <h2>3D mesh inspector</h2>
+      <div class="controls">
+        <label>View <select id="part"></select></label>
+        <label class="check"><input id="wire" type="checkbox"> Wireframe</label>
+        <button id="resetView" type="button">Reset view</button>
+      </div>
+      <canvas id="mesh" tabindex="0" aria-label="Interactive 3D mesh. Drag to orbit, shift-drag to pan, scroll to zoom. Arrow keys orbit and plus or minus zoom."></canvas>
+      <p id="meshInfo" class="muted" aria-live="polite"></p>
+      <p class="muted">Drag to orbit. Shift-drag or right-drag to pan. Scroll to zoom. Focus the view for keyboard controls. Assembly views show modeled parts only. Purchased hardware and workpieces are omitted.</p>
+      <a id="downloadMesh" hidden>Download STL</a>
+    </section>
+    <section class="panel simpanel">
+      <h2>Mechanism simulation</h2>
+      <p class="muted">Illustrative cross-section driven by the simulation state.</p>
+      <canvas id="diagram" aria-label="Animated schematic of the modeled mechanism"></canvas>
+      <div class="controls">
+        <button id="play" type="button">Play</button>
+        <button id="step" type="button">Step</button>
+        <button id="rewind" type="button">Rewind</button>
+        <span id="clock" class="muted"></span>
+      </div>
+      <label class="wide">Simulation timeline <input type="range" id="timeline" min="0" max="1" value="0" step="1"></label>
+      <div id="result" class="result" aria-live="polite"></div>
+      <h3>Current state</h3>
+      <dl id="metrics" class="metrics"></dl>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Inputs and assumptions</h2>
+    <p class="muted">Values start as illustrative assumptions. Adjust them to explore sensitivity. They are not measured maize or material properties.</p>
+    <div id="params" class="paramgrid"></div>
+    <div class="controls">
+      <label>Random seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="1701"></label>
+      <button id="run" type="button">Run simulation</button>
+      <button id="defaults" type="button">Restore defaults</button>
+      <button id="export" type="button">Export run JSON</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Stress scenario sweep</h2>
+    <p id="sweepText"></p>
+    <button id="sweep" type="button">Run nine scenarios</button>
+    <div class="table"><table><thead><tr><th>Input</th><th>Model result</th><th>Reason</th><th></th></tr></thead><tbody id="sweepRows"></tbody></table></div>
+    <p class="muted">Each scenario changes one input while holding the others fixed. This is a sensitivity test of the model, not a physical stress test.</p>
+    <h3>Two-input stress matrix</h3>
+    <div class="controls">
+      <label>Columns <select id="gridX"></select></label>
+      <label>Rows <select id="gridY"></select></label>
+      <button id="gridRun" type="button">Run 25 scenarios</button>
+    </div>
+    <p id="gridInfo" class="muted" aria-live="polite"></p>
+    <div class="table"><table id="gridTable"></table></div>
+  </section>
+</main>
+<footer>Model version 1.0 · <a href="../docs/validation-plan.html">Future physical validation</a> · <a href="../index.html">Project home</a></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

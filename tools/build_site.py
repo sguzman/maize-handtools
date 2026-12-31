@@ -94,6 +94,7 @@ def main():
     shutil.copytree(ROOT / "drawings", OUT / "drawings")
     shutil.copytree(ROOT / "models", OUT / "models")
     shutil.copytree(ROOT / "data", OUT / "data")
+    shutil.copytree(ROOT / "web" / "lab", OUT / "lab")
     shutil.copy2(ROOT / "tools" / "site.css", OUT / "site.css")
     for page in PAGES:
         rel = page.relative_to(ROOT).as_posix()
@@ -109,11 +110,16 @@ def main():
             active = ' aria-current="page"' if item == page else ""
             nav.append(f'<a href="{href}"{active}>{escape(title)}</a>')
         content = render(page.read_text())
+        if rel.startswith("designs/"):
+            design_id = page.name.split("-")[0]
+            lab = posixpath.relpath("lab/index.html", folder)
+            content = f'<p><a href="{lab}?design={design_id}">Open 3D viewer and simulation</a></p>\n' + content
+        lab = posixpath.relpath("lab/index.html", folder)
         title = escape(page.read_text().splitlines()[0].lstrip("# "))
         html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Maize Handtools</title><link rel="stylesheet" href="{css}"></head>
-<body><header><strong>Maize Handtools</strong><span>White maize · concept library</span></header>
+<body><header><strong>Maize Handtools</strong><span>White maize · concept library</span><a href="{lab}">Design laboratory</a></header>
 <div class="layout"><nav aria-label="Project pages">{''.join(nav)}</nav><main>{content}</main></div>
 <footer>Concept designs · dimensions in millimetres unless specified</footer></body></html>
 """

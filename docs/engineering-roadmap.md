@@ -44,6 +44,7 @@ This is the complete initial work breakdown. Later designs remain planned until 
 | P02 blunt husk opener | Concept CAD and drawing | Compare with hand peeling and existing husking tools |
 | P03 rubbing board | Concept CAD and drawing | Test kernel release and breakage, compare with tubular sheller |
 | P04 tubular sheller | R0 CAD, meshes, drawings and cost worksheet | Measure local ears, verify stock, obtain shop quote, build and test |
+| P04 R1 small-bore sheller | R1 alternate CAD, drawing and cost allowance | Compare modeled fit and measure actual force and recovery |
 | P05 palm husker | R0 CAD, DXF, drawing and cost worksheet | Compare with hand peeling and P02; investigate strap snagging |
 | P06 ear-grip pliers | R0 CAD, DXF, drawings and cost worksheet | Assess grip, pad retention, hand span and pivot wear later |
 | P07 | R0 grip CAD, drawing and cost worksheet | Check crate compatibility and grip retention later |

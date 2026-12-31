@@ -36,4 +36,4 @@ Keep each revision with its CAD, drawing, bill of materials, cost and evidence. 
 - P16: weigh repeated portions and record sticking, release time and cleaning effort.
 - P17: inspect weld finish and cleanability. Verify the waste container and local disposal route for the actual liquid.
 
-No loads, temperatures, food safety outcomes or productivity gains have been validated by these plans.
+The [digital simulation](simulation-specs.md) explores assumed limits and [records failures](simulation-findings.md). No loads, temperatures, food safety outcomes or productivity gains have been physically validated.

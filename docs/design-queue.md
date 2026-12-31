@@ -15,3 +15,7 @@ The initial digital design register covers the complete route. Each linked page 
 | Portion and clean | [P16 portion form](../designs/P16-portion-form.md), [P17 wash and waste station](../designs/P17-wash-waste-station.md) |
 
 See the [roadmap](engineering-roadmap.md) for design gates and [future validation](validation-plan.md) for work deferred until testing is requested.
+
+## Sheller revision
+
+[P04 R1](../designs/P04R1-small-bore-sheller.md) is a smaller-bore alternative prompted by the [digital stress study](simulation-findings.md). Its physical fit and performance remain unverified.

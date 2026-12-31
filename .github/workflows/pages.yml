@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: actions/configure-pages@v5
       - name: Check sources
         run: |
@@ -28,6 +31,12 @@ jobs:
           python3 tools/cost_field.py
           python3 tools/cost_stations.py
           python3 tools/check_field_profiles.py
+          python3 tools/draw_p04r1.py --check
+          python3 tools/make_lab_specs.py --check
+          python3 tools/build_lab_docs.py --check
+          node tools/test_lab.mjs
+          node tools/simulate.mjs --check-report
+          node tools/stress_study.mjs --check
       - name: Build site
         run: |
           python3 tools/build_site.py
