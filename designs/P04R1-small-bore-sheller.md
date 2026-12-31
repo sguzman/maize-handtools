@@ -19,7 +19,7 @@ The [P04 R0](P04-tubular-sheller.md) simulation bypasses the teeth with a 30 mm 
 
 ## Input and output
 
-Start with a dry ear whose actual diameter and core fit the selected tube. Turn the ear while applying light axial pressure. Fixed ramps engage the kernels and transmit force into the tube. The desired output is kernels separated from the cob. The numerical model only predicts whether an assumed contact and push can advance a stroke. It does not predict actual kernel recovery, breakage or cob fracture.
+Start with a dry ear whose actual diameter and core fit the selected tube. Turn the ear while applying light axial pressure. Fixed ramps engage the kernels and transmit force into the tube. The desired output is kernels separated from the cob. The numerical model estimates stroke and recovery from assumed contact, push and release rate. It estimates recovery using an assumed exponential release rate. It does not validate actual recovery, breakage or cob fracture.
 
 The [design laboratory](https://sguzman.github.io/maize-handtools/lab/?design=P04R1) compares assumed force and geometry. At 30 mm and default assumptions, R1 gives 1.95 mm radial interference, 23.4 N normal force and 38.19 N push demand. The modeled stroke completes in 6.12 s. R0 bypasses at that diameter. R1 also excludes ears above the bare opening, and its assumed stiffness and force have no measured calibration.
 

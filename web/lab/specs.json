@@ -211,11 +211,11 @@
     "title": "Rubbing board",
     "family": "rub",
     "input": "A dry ear, normal force and a sliding stroke across the ribs.",
-    "output": "A modeled fraction of kernels released along the stroke, or a slip or damage warning.",
+    "output": "Estimated released kernel mass and residual mass after a stroke, or a slip or damage warning.",
     "mechanism": "Normal force and rib contact generate tangential traction. The ear is rolled between strokes.",
-    "equation": "Available tangential force = mu N. A stroke advances only when it exceeds the assumed local release force.",
-    "assumptions": "Rib engagement is represented by friction alone. Uniform kernels, one 280 mm stroke and an assumed damage threshold.",
-    "failure": "Low traction stalls release. Excess normal force triggers the assumed damage threshold.",
+    "equation": "Available tangential force = mu N. When traction exceeds release demand, R = 1 − exp(−k x) estimates the released fraction over stroke x.",
+    "assumptions": "Rib engagement is represented by friction alone. Release rate k is assumed per mm, with uniform kernels and one 280 mm stroke. No measured damage model.",
+    "failure": "Low traction stalls release. Excess force or recovery below the chosen target stops the model.",
     "calibrate": "Measure force versus kernel release, breakage and time over multiple strokes and ears.",
     "params": [
       {
@@ -262,6 +262,33 @@
         "max": 250,
         "step": 10,
         "value": 100
+      },
+      {
+        "key": "rate",
+        "label": "Assumed release rate",
+        "unit": "1/mm",
+        "min": 0.001,
+        "max": 0.08,
+        "step": 0.001,
+        "value": 0.025
+      },
+      {
+        "key": "kernel",
+        "label": "Available kernel mass",
+        "unit": "g",
+        "min": 40,
+        "max": 350,
+        "step": 5,
+        "value": 160
+      },
+      {
+        "key": "target",
+        "label": "Required recovery",
+        "unit": "%",
+        "min": 50,
+        "max": 100,
+        "step": 1,
+        "value": 95
       }
     ],
     "sweep": "normal",
@@ -277,11 +304,11 @@
     "title": "Tubular sheller",
     "family": "shell",
     "input": "A dry ear with a measured diameter, an axial push and internal tooth contact.",
-    "output": "A completed travel stroke under assumed contact, or bypass, jam or force-limit failure.",
+    "output": "Estimated released and residual kernel mass after travel, or bypass, jam or force-limit failure.",
     "mechanism": "Four fixed ramps engage kernels as the ear advances and turns. Opposed crowns leave a nominal 38.8 mm opening.",
-    "equation": "Radial interference = (diameter - 38.8)/2. Normal force = k times interference. Push demand = mu N + release force.",
-    "assumptions": "Square opening is approximated by a circular throat. Stiffness, release force and engagement tolerance are assumptions. Rotation is implicit.",
-    "failure": "An ear over 46.8 mm cannot enter the bare flats. Excess interference, push demand or tooth load stops the model.",
+    "equation": "Radial interference = (diameter - 38.8)/2. Normal force = stiffness × interference. Push demand = mu N + release force. Released fraction = 1 − exp(−rate × travel).",
+    "assumptions": "Square opening is approximated by a circular throat. Stiffness, release force and release rate per mm are assumptions. Rotation and breakage are unresolved.",
+    "failure": "An ear over 46.8 mm cannot enter the bare flats. Excess force or recovery below the chosen target stops the model.",
     "calibrate": "Measure ear and core diameters, torque, axial force, kernel damage and tooth retention. Fit stiffness from observations.",
     "params": [
       {
@@ -346,6 +373,33 @@
         "max": 250,
         "step": 5,
         "value": 180
+      },
+      {
+        "key": "rate",
+        "label": "Assumed release rate",
+        "unit": "1/mm",
+        "min": 0.001,
+        "max": 0.08,
+        "step": 0.001,
+        "value": 0.025
+      },
+      {
+        "key": "kernel",
+        "label": "Available kernel mass",
+        "unit": "g",
+        "min": 40,
+        "max": 350,
+        "step": 5,
+        "value": 160
+      },
+      {
+        "key": "target",
+        "label": "Required recovery",
+        "unit": "%",
+        "min": 50,
+        "max": 100,
+        "step": 1,
+        "value": 95
       }
     ],
     "sweep": "diam",
@@ -362,11 +416,11 @@
     "title": "Small-bore tubular sheller",
     "family": "shell",
     "input": "A smaller dry ear, an axial push and contact with four fixed teeth.",
-    "output": "A modeled shelling stroke for smaller ears or a bypass, jam or force-limit warning.",
+    "output": "Estimated released and residual kernel mass for smaller ears, or a bypass, jam or force-limit warning.",
     "mechanism": "The R1 tube has a smaller bore than R0. The same tooth geometry engages the ear as it turns and advances.",
     "equation": "Bare opening = 34.1 mm; opposing crowns = 26.1 mm. Interference = (diameter - 26.1)/2. Push demand = mu k interference + release force.",
-    "assumptions": "Same circular throat and linear stiffness assumptions as R0. This is an alternate size, not a universal fit. Rotation and kernel damage are unresolved.",
-    "failure": "An ear above 34.1 mm cannot enter the bare flats. A diameter at or below 26.1 mm bypasses the crowns.",
+    "assumptions": "Same circular throat, linear stiffness and assumed release rate as R0. Rotation and kernel damage are unresolved.",
+    "failure": "An ear above 34.1 mm cannot enter the bare flats. A diameter at or below 26.1 mm bypasses the crowns. Recovery below the chosen target also fails.",
     "calibrate": "Verify local tube stock, actual clearances, tooth retention and force versus recovery on matched ears.",
     "params": [
       {
@@ -431,6 +485,33 @@
         "max": 250,
         "step": 5,
         "value": 180
+      },
+      {
+        "key": "rate",
+        "label": "Assumed release rate",
+        "unit": "1/mm",
+        "min": 0.001,
+        "max": 0.08,
+        "step": 0.001,
+        "value": 0.025
+      },
+      {
+        "key": "kernel",
+        "label": "Available kernel mass",
+        "unit": "g",
+        "min": 40,
+        "max": 350,
+        "step": 5,
+        "value": 160
+      },
+      {
+        "key": "target",
+        "label": "Required recovery",
+        "unit": "%",
+        "min": 50,
+        "max": 100,
+        "step": 1,
+        "value": 95
       }
     ],
     "sweep": "diam",

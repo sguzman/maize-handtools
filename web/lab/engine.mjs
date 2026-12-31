@@ -58,6 +58,13 @@ function initial(spec, p, seed) {
 function fail(s, reason) { s.status="failed"; s.reason=reason; }
 function done(s, reason="Model target reached") { s.status="complete"; s.reason=reason; s.progress=1; }
 function progress(s, x) { s.progress=clamp(x,0,1); }
+function releaseEstimate(p,s,x){
+  const fraction=-Math.expm1(-p.rate*x);
+  s.output=p.kernel*fraction;
+  Object.assign(s.metrics,{"Recovered kernel mass (g)":s.output,
+    "Residual kernel mass (g)":p.kernel-s.output,"Modeled recovery (%)":100*fraction});
+  return 100*fraction>=p.target;
+}
 
 function tick(spec, p, s, dt) {
   const a=s.aux, m=s.metrics, r=a.random;
@@ -103,8 +110,12 @@ function tick(spec, p, s, dt) {
       if(p.normal>p.damage){fail(s,"Assumed kernel damage threshold exceeded");break;}
       if(traction<=p.release){fail(s,"Insufficient traction to release kernels");break;}
       a.x=Math.min(280,a.x+p.speed*(1-p.release/traction)*dt);
-      s.output=a.x/280*100; m["Stroke (mm)"]=a.x;progress(s,a.x/280);
-      if(a.x>=280)done(s,"Representative stroke complete"); break;
+      m["Stroke (mm)"]=a.x;progress(s,a.x/280);
+      const recovered=releaseEstimate(p,s,a.x);
+      if(a.x>=280){
+        if(recovered)done(s,"Stroke and modeled recovery target reached");
+        else fail(s,"Modeled recovery below the chosen target");
+      } break;
     }
     case "shell": {
       const bore=spec.id==="P04R1"?34.1:46.8, crown=bore-8;
@@ -116,8 +127,12 @@ function tick(spec, p, s, dt) {
       if(n>p.limit){fail(s,"Assumed tooth load limit exceeded");break;}
       if(req>=p.hand){fail(s,"Axial force insufficient");break;}
       a.x=Math.min(p.travel,a.x+60*(1-req/p.hand)*dt);
-      s.output=100*a.x/p.travel; m["Travel (mm)"]=a.x;progress(s,a.x/p.travel);
-      if(a.x>=p.travel)done(s,"Modeled shelling travel complete"); break;
+      m["Travel (mm)"]=a.x;progress(s,a.x/p.travel);
+      const recovered=releaseEstimate(p,s,a.x);
+      if(a.x>=p.travel){
+        if(recovered)done(s,"Stroke and modeled recovery target reached");
+        else fail(s,"Modeled recovery below the chosen target");
+      } break;
     }
     case "carry": {
       const lift=clamp(s.t/1,0,1), f=p.mass*G/2*lift;

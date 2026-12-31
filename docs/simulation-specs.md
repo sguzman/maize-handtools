@@ -28,8 +28,8 @@ The default seed is 1701. Use `--seed` for another unsigned 32-bit seed. Each ru
 | --- | --- |
 | Grip | Constant friction and resisting torque, 0.04 kg m² inertia and 60° detachment angle. |
 | Wedge | Coulomb friction and a rectangular cantilever root. Constant resistance and an assumed 50 mm/s unloaded insertion speed. |
-| Rub | Friction-limited stroke with a prescribed speed and damage threshold. |
-| Shell | Circular approximation to a square throat, linear contact stiffness and 60 mm/s unloaded feed. Rotation is implicit. |
+| Rub | Friction-limited stroke, assumed damage threshold and exponential release with travel. |
+| Shell | Circular approximation to a square throat, linear contact stiffness, 60 mm/s unloaded feed and exponential release with travel. Rotation is implicit. |
 | Carry | Equal load sharing, 10 mm sleeve eccentricity and a simply supported 8 mm bar over 100 mm. |
 | Sort | Seeded independent defect and detection draws. Hidden hazards are independent of visible defects. |
 | Dry | Exponential dry-basis moisture exchange with constant equilibrium; four timber rails share the load. |
@@ -144,15 +144,15 @@ Meshes `opener.stl`.
 
 **Input state** — A dry ear, normal force and a sliding stroke across the ribs.
 
-**Expected output** — A modeled fraction of kernels released along the stroke, or a slip or damage warning.
+**Expected output** — Estimated released kernel mass and residual mass after a stroke, or a slip or damage warning.
 
 **Mechanism** — Normal force and rib contact generate tangential traction. The ear is rolled between strokes.
 
-**Equation** — Available tangential force = mu N. A stroke advances only when it exceeds the assumed local release force.
+**Equation** — Available tangential force = mu N. When traction exceeds release demand, R = 1 − exp(−k x) estimates the released fraction over stroke x.
 
-**Assumptions** — Rib engagement is represented by friction alone. Uniform kernels, one 280 mm stroke and an assumed damage threshold.
+**Assumptions** — Rib engagement is represented by friction alone. Release rate k is assumed per mm, with uniform kernels and one 280 mm stroke. No measured damage model.
 
-**Failure conditions** — Low traction stalls release. Excess normal force triggers the assumed damage threshold.
+**Failure conditions** — Low traction stalls release. Excess force or recovery below the chosen target stops the model.
 
 **Measurements needed** — Measure force versus kernel release, breakage and time over multiple strokes and ears.
 
@@ -165,6 +165,9 @@ Integration step 0.02 s. Horizon 20 s. Stress sweep `normal`.
 | Local release force (`release`) | 2–90 N | 20 N | 1 N |
 | Assumed damage threshold (`damage`) | 10–220 N | 110 N | 5 N |
 | Stroke speed (`speed`) | 20–250 mm/s | 100 mm/s | 10 mm/s |
+| Assumed release rate (`rate`) | 0.001–0.08 1/mm | 0.025 1/mm | 0.001 1/mm |
+| Available kernel mass (`kernel`) | 40–350 g | 160 g | 5 g |
+| Required recovery (`target`) | 50–100 % | 95 % | 1 % |
 
 Meshes `board.stl`.
 
@@ -172,15 +175,15 @@ Meshes `board.stl`.
 
 **Input state** — A dry ear with a measured diameter, an axial push and internal tooth contact.
 
-**Expected output** — A completed travel stroke under assumed contact, or bypass, jam or force-limit failure.
+**Expected output** — Estimated released and residual kernel mass after travel, or bypass, jam or force-limit failure.
 
 **Mechanism** — Four fixed ramps engage kernels as the ear advances and turns. Opposed crowns leave a nominal 38.8 mm opening.
 
-**Equation** — Radial interference = (diameter - 38.8)/2. Normal force = k times interference. Push demand = mu N + release force.
+**Equation** — Radial interference = (diameter - 38.8)/2. Normal force = stiffness × interference. Push demand = mu N + release force. Released fraction = 1 − exp(−rate × travel).
 
-**Assumptions** — Square opening is approximated by a circular throat. Stiffness, release force and engagement tolerance are assumptions. Rotation is implicit.
+**Assumptions** — Square opening is approximated by a circular throat. Stiffness, release force and release rate per mm are assumptions. Rotation and breakage are unresolved.
 
-**Failure conditions** — An ear over 46.8 mm cannot enter the bare flats. Excess interference, push demand or tooth load stops the model.
+**Failure conditions** — An ear over 46.8 mm cannot enter the bare flats. Excess force or recovery below the chosen target stops the model.
 
 **Measurements needed** — Measure ear and core diameters, torque, axial force, kernel damage and tooth retention. Fit stiffness from observations.
 
@@ -195,6 +198,9 @@ Integration step 0.02 s. Horizon 30 s. Stress sweep `diam`.
 | Axial push force (`hand`) | 10–200 N | 75 N | 5 N |
 | Ear length (`travel`) | 80–260 mm | 180 mm | 5 mm |
 | Assumed tooth normal limit (`limit`) | 10–250 N | 180 N | 5 N |
+| Assumed release rate (`rate`) | 0.001–0.08 1/mm | 0.025 1/mm | 0.001 1/mm |
+| Available kernel mass (`kernel`) | 40–350 g | 160 g | 5 g |
+| Required recovery (`target`) | 50–100 % | 95 % | 1 % |
 
 Meshes `tooth.stl`, `tube.stl`.
 
@@ -202,15 +208,15 @@ Meshes `tooth.stl`, `tube.stl`.
 
 **Input state** — A smaller dry ear, an axial push and contact with four fixed teeth.
 
-**Expected output** — A modeled shelling stroke for smaller ears or a bypass, jam or force-limit warning.
+**Expected output** — Estimated released and residual kernel mass for smaller ears, or a bypass, jam or force-limit warning.
 
 **Mechanism** — The R1 tube has a smaller bore than R0. The same tooth geometry engages the ear as it turns and advances.
 
 **Equation** — Bare opening = 34.1 mm; opposing crowns = 26.1 mm. Interference = (diameter - 26.1)/2. Push demand = mu k interference + release force.
 
-**Assumptions** — Same circular throat and linear stiffness assumptions as R0. This is an alternate size, not a universal fit. Rotation and kernel damage are unresolved.
+**Assumptions** — Same circular throat, linear stiffness and assumed release rate as R0. Rotation and kernel damage are unresolved.
 
-**Failure conditions** — An ear above 34.1 mm cannot enter the bare flats. A diameter at or below 26.1 mm bypasses the crowns.
+**Failure conditions** — An ear above 34.1 mm cannot enter the bare flats. A diameter at or below 26.1 mm bypasses the crowns. Recovery below the chosen target also fails.
 
 **Measurements needed** — Verify local tube stock, actual clearances, tooth retention and force versus recovery on matched ears.
 
@@ -225,6 +231,9 @@ Integration step 0.02 s. Horizon 30 s. Stress sweep `diam`.
 | Axial push force (`hand`) | 10–200 N | 75 N | 5 N |
 | Ear length (`travel`) | 80–260 mm | 180 mm | 5 mm |
 | Assumed tooth normal limit (`limit`) | 10–250 N | 180 N | 5 N |
+| Assumed release rate (`rate`) | 0.001–0.08 1/mm | 0.025 1/mm | 0.001 1/mm |
+| Available kernel mass (`kernel`) | 40–350 g | 160 g | 5 g |
+| Required recovery (`target`) | 50–100 % | 95 % | 1 % |
 
 Meshes `tooth.stl`, `tube.stl`.
 

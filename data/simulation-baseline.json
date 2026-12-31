@@ -290,14 +290,17 @@
       "baseline": {
         "t": 8.41999999999991,
         "progress": 1,
-        "output": 100,
+        "output": 159.8540988855113,
         "status": "complete",
-        "reason": "Representative stroke complete",
+        "reason": "Stroke and modeled recovery target reached",
         "metrics": {
           "Available traction (N)": 30,
           "Release demand (N)": 20,
           "Normal force (N)": 60,
-          "Stroke (mm)": 280
+          "Stroke (mm)": 280,
+          "Recovered kernel mass (g)": 159.8540988855113,
+          "Residual kernel mass (g)": 0.14590111448870857,
+          "Modeled recovery (%)": 99.90881180344455
         },
         "visual": []
       },
@@ -320,23 +323,23 @@
         {
           "value": 55,
           "status": "complete",
-          "reason": "Representative stroke complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 10.27999999999987,
-          "output": 100
+          "output": 159.8540988855113
         },
         {
           "value": 80,
           "status": "complete",
-          "reason": "Representative stroke complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 5.599999999999969,
-          "output": 100
+          "output": 159.8540988855113
         },
         {
           "value": 105,
           "status": "complete",
-          "reason": "Representative stroke complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 4.539999999999991,
-          "output": 100
+          "output": 159.8540988855113
         },
         {
           "value": 125,
@@ -373,14 +376,17 @@
       "baseline": {
         "t": 5.579999999999969,
         "progress": 1,
-        "output": 100,
+        "output": 158.22256055388124,
         "status": "complete",
-        "reason": "Modeled shelling travel complete",
+        "reason": "Stroke and modeled recovery target reached",
         "metrics": {
           "Radial interference (mm)": 1.1000000000000014,
           "Normal load (N)": 13.200000000000017,
           "Required push (N)": 34.620000000000005,
-          "Travel (mm)": 180
+          "Travel (mm)": 180,
+          "Recovered kernel mass (g)": 158.22256055388124,
+          "Residual kernel mass (g)": 1.7774394461187626,
+          "Modeled recovery (%)": 98.88910034617578
         },
         "visual": []
       },
@@ -410,23 +416,23 @@
         {
           "value": 39,
           "status": "complete",
-          "reason": "Modeled shelling travel complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 5.05999999999998,
-          "output": 100
+          "output": 158.22256055388124
         },
         {
           "value": 43,
           "status": "complete",
-          "reason": "Modeled shelling travel complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 6.219999999999955,
-          "output": 100
+          "output": 158.22256055388124
         },
         {
           "value": 46,
           "status": "complete",
-          "reason": "Modeled shelling travel complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 7.539999999999927,
-          "output": 100
+          "output": 158.22256055388124
         },
         {
           "value": 49,
@@ -456,14 +462,17 @@
       "baseline": {
         "t": 6.1199999999999575,
         "progress": 1,
-        "output": 100,
+        "output": 158.22256055388124,
         "status": "complete",
-        "reason": "Modeled shelling travel complete",
+        "reason": "Stroke and modeled recovery target reached",
         "metrics": {
           "Radial interference (mm)": 1.9499999999999993,
           "Normal load (N)": 23.39999999999999,
           "Required push (N)": 38.19,
-          "Travel (mm)": 180
+          "Travel (mm)": 180,
+          "Recovered kernel mass (g)": 158.22256055388124,
+          "Residual kernel mass (g)": 1.7774394461187626,
+          "Modeled recovery (%)": 98.88910034617578
         },
         "visual": []
       },
@@ -486,30 +495,30 @@
         {
           "value": 27,
           "status": "complete",
-          "reason": "Modeled shelling travel complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 5.219999999999977,
-          "output": 100
+          "output": 158.22256055388124
         },
         {
           "value": 29,
           "status": "complete",
-          "reason": "Modeled shelling travel complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 5.799999999999964,
-          "output": 100
+          "output": 158.22256055388124
         },
         {
           "value": 31,
           "status": "complete",
-          "reason": "Modeled shelling travel complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 6.499999999999949,
-          "output": 100
+          "output": 158.22256055388124
         },
         {
           "value": 33,
           "status": "complete",
-          "reason": "Modeled shelling travel complete",
+          "reason": "Stroke and modeled recovery target reached",
           "t": 7.379999999999931,
-          "output": 100
+          "output": 158.22256055388124
         },
         {
           "value": 36,

@@ -19,7 +19,7 @@ All 19 default models reach their stated model targets. Across 171 one-input sce
 | P15 | 70 mL requested | 19.73 mL spills and 49.26 mL is delivered | Use multiple calibrated fills or a larger cup |
 | P17 | 20 L waste and 1 L container | Capacity warning | Provide sufficient separate collection capacity |
 
-The R1 change replaces the 50.8 mm outer tube with a proposed 38.1 mm tube. The tooth profile remains the same. The [R1 record](../designs/P04R1-small-bore-sheller.md) contains the CAD, drawing, cost assumptions and remaining checks. A completed stroke does not demonstrate kernel recovery.
+The R1 change replaces the 50.8 mm outer tube with a proposed 38.1 mm tube. The tooth profile remains the same. The [R1 record](../designs/P04R1-small-bore-sheller.md) contains the CAD, drawing, cost assumptions and remaining checks. At the default assumed release rate, the model also estimates kernel recovery. This rate is unmeasured and must be calibrated. A completed stroke does not demonstrate actual kernel recovery.
 
 ## Repeatability studies
 
