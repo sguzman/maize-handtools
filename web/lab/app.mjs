@@ -3,7 +3,9 @@ import {MeshViewer} from "./viewer.mjs";
 import {assembly} from "./assemblies.mjs";
 import {drawDiagram} from "./diagram.mjs";
 const $=id=>document.getElementById(id);
-const specs=await (await fetch("./specs.json")).json();
+const version=new URL(import.meta.url).searchParams.get("v")||"dev";
+const asset=url=>url+(url.includes("?")?"&":"?")+"v="+encodeURIComponent(version);
+const specs=await (await fetch(asset("./specs.json"))).json();
 const docNames={
  P01:"P01-ear-grip",P02:"P02-husk-opener",P03:"P03-rubbing-board",P04:"P04-tubular-sheller",P04R1:"P04R1-small-bore-sheller",
  P05:"P05-palm-husker",P06:"P06-ear-grip-pliers",P07:"P07-crate-grip",P08:"P08-sorting-tray",
@@ -51,10 +53,10 @@ function choosePart(){
   if(!spec.parts.length){viewer.serial++;$("meshInfo").textContent="Crop survey has no CAD mesh.";return;}
   const choice=$("part").value,base=`../models/${spec.id}/`;
   if(choice==="assembly"){
-    viewer.loadScene(assembly(spec.id).map(p=>({url:base+p.file,matrix:p.matrix})));
+    viewer.loadScene(assembly(spec.id).map(p=>({url:asset(base+p.file),matrix:p.matrix})));
     $("downloadMesh").hidden=true;
   }else{
-    viewer.load(base+choice);$("downloadMesh").href=base+choice;$("downloadMesh").download=choice;$("downloadMesh").hidden=false;
+    viewer.load(asset(base+choice));$("downloadMesh").href=asset(base+choice);$("downloadMesh").download=choice;$("downloadMesh").hidden=false;
   }
 }
 function selectDesign(id){

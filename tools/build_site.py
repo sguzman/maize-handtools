@@ -1,6 +1,7 @@
 """Render the repository's limited Markdown subset to a static site."""
 from pathlib import Path
 from html import escape
+import hashlib
 from urllib.parse import urlsplit, urlunsplit
 import posixpath
 import re
@@ -95,6 +96,24 @@ def main():
     shutil.copytree(ROOT / "models", OUT / "models")
     shutil.copytree(ROOT / "data", OUT / "data")
     shutil.copytree(ROOT / "web" / "lab", OUT / "lab")
+    # Version every lab asset, including transitive modules and STL requests.
+    # Pages and browsers may cache individual files across deployments.
+    digest = hashlib.sha256()
+    for path in sorted([*(ROOT / "web" / "lab").rglob("*"), *(ROOT / "models").rglob("*.stl")]):
+        if path.is_file():
+            digest.update(path.relative_to(ROOT).as_posix().encode())
+            digest.update(path.read_bytes())
+    version = digest.hexdigest()[:12]
+    lab = OUT / "lab"
+    html = (lab / "index.html").read_text()
+    html = html.replace('href="style.css"', f'href="style.css?v={version}"')
+    html = html.replace('src="app.mjs"', f'src="app.mjs?v={version}"')
+    html = html.replace("BUILD_VERSION", version)
+    (lab / "index.html").write_text(html)
+    for module in lab.glob("*.mjs"):
+        source = module.read_text()
+        source = re.sub(r'(\./[\w.-]+\.mjs)(["\'])', lambda m: m[1] + "?v=" + version + m[2], source)
+        module.write_text(source)
     shutil.copy2(ROOT / "tools" / "site.css", OUT / "site.css")
     for page in PAGES:
         rel = page.relative_to(ROOT).as_posix()
