@@ -6,7 +6,7 @@ The [design laboratory](https://sguzman.github.io/maize-handtools/lab/) runs det
 
 A completed run establishes that the stated equations and thresholds reach the stated output under the selected assumptions. A failed run identifies a modeled limit. An incomplete run reached the time horizon. None establishes that a fabricated device works, that its materials are safe, or that food is safe. No measured reliability or throughput is available.
 
-The meshes are actual exported CAD components. Assembly placement follows the OpenSCAD reference where modeled. Purchased hardware and workpieces are omitted. The animated cross-section is illustrative and driven by numerical state; it is not a contact solver or a moving CAD assembly. The simulation does not import mesh geometry into a physics solver. Dimensions used in equations are stated below or in the engine.
+The meshes are actual exported CAD components. WebGL renders them when available. A perspective canvas renderer provides orbit, pan, zoom and wireframe when WebGL is unavailable. Assembly placement follows the OpenSCAD reference where modeled. Purchased hardware and workpieces are omitted. The animated cross-section is illustrative and driven by numerical state; it is not a contact solver or a moving CAD assembly. The simulation does not import mesh geometry into a physics solver. Dimensions used in equations are stated below or in the engine.
 
 ## Reproduce a run
 

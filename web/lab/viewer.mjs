@@ -73,7 +73,8 @@ export class MeshViewer {
   constructor(canvas, message) {
     this.canvas=canvas;this.message=message;this.wire=false;this.serial=0;
     const gl=this.gl=canvas.getContext("webgl",{antialias:true});
-    if(!gl){message.textContent="WebGL is unavailable. Download the STL to inspect it.";return;}
+    if(!gl)this.ctx=canvas.getContext("2d");
+    if(gl){
     const compile=(type,src)=>{
       const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
       if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;
@@ -92,6 +93,7 @@ export class MeshViewer {
     this.pos=gl.createBuffer();this.norm=gl.createBuffer();this.lines=gl.createBuffer();
     this.posLoc=gl.getAttribLocation(program,"position");this.normLoc=gl.getAttribLocation(program,"normal");
     this.mvp=gl.getUniformLocation(program,"mvp");this.wireLoc=gl.getUniformLocation(program,"wire");
+    }
     this.reset();
     let drag=null;
     canvas.addEventListener("contextmenu",e=>e.preventDefault());
@@ -124,13 +126,18 @@ export class MeshViewer {
   async load(url){return this.loadScene([{url,matrix:ID}]);}
   async loadScene(parts){
     const serial=++this.serial;this.count=0;
-    if(!this.gl){this.message.textContent="WebGL is unavailable. Select an individual STL to download it.";return;}
+    if(!this.gl&&!this.ctx){this.message.textContent="Canvas rendering is unavailable. Select an individual STL to download it.";return;}
     this.message.textContent="Loading mesh…";this.draw();
     try{
       const loaded=await Promise.all(parts.map(async p=>({mesh:await getMesh(p.url),matrix:p.matrix})));
       if(serial!==this.serial)return;
       const mesh=mergeScene(loaded);
       const gl=this.gl;
+      if(!gl){
+        this.software=mesh;this.count=mesh.triangles;
+        this.message.textContent=mesh.triangles+" triangles · "+mesh.size.map(v=>v.toFixed(2)).join(" × ")+" mm bounds · software rendering";
+        this.reset();return;
+      }
       gl.bindBuffer(gl.ARRAY_BUFFER,this.pos);gl.bufferData(gl.ARRAY_BUFFER,mesh.pos,gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER,this.norm);gl.bufferData(gl.ARRAY_BUFFER,mesh.normal,gl.STATIC_DRAW);
       const lines=new Float32Array(mesh.triangles*18);
@@ -144,7 +151,7 @@ export class MeshViewer {
     }catch(e){if(serial===this.serial)this.message.textContent=e.message;}
   }
   draw(){
-    const gl=this.gl;if(!gl||!this.program)return;
+    const gl=this.gl;if(!gl){this.drawSoftware();return;}if(!this.program)return;
     const c=this.canvas,ratio=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(c.clientWidth*ratio)),h=Math.max(1,Math.round(c.clientHeight*ratio));
     if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
     gl.viewport(0,0,w,h);gl.clearColor(0.065,0.10,0.12,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -156,5 +163,35 @@ export class MeshViewer {
     if(this.wire){gl.disableVertexAttribArray(this.normLoc);gl.vertexAttrib3f(this.normLoc,0,0,1);}
     else {gl.bindBuffer(gl.ARRAY_BUFFER,this.norm);gl.enableVertexAttribArray(this.normLoc);gl.vertexAttribPointer(this.normLoc,3,gl.FLOAT,false,0,0);}
     gl.drawArrays(this.wire?gl.LINES:gl.TRIANGLES,0,this.count*(this.wire?6:3));
+  }
+  // Perspective projection and depth sorting keep the real STL inspectable
+  // when WebGL is disabled or unavailable.
+  drawSoftware(){
+    const ctx=this.ctx,c=this.canvas;if(!ctx)return;
+    const ratio=Math.min(2,devicePixelRatio||1),w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight);
+    const pw=Math.round(w*ratio),ph=Math.round(h*ratio);
+    if(c.width!==pw||c.height!==ph){c.width=pw;c.height=ph;}
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle="#101a1f";ctx.fillRect(0,0,w,h);
+    if(!this.count||!this.software)return;
+    const eye=this.eye(),z=norm(sub(eye,this.target)),right=norm(cross([0,0,1],z)),up=cross(z,right);
+    const focal=h/(2*Math.tan(Math.PI/8)),{pos,normal,triangles}=this.software,faces=[];
+    for(let i=0;i<triangles;i++){
+      const points=[];let depth=0;
+      for(let j=0;j<3;j++){
+        const k=i*9+j*3,v=[pos[k]-eye[0],pos[k+1]-eye[1],pos[k+2]-eye[2]],d=-dot(v,z);
+        if(d<=0.05)break;
+        depth+=d;points.push([w/2+dot(v,right)*focal/d,h/2-dot(v,up)*focal/d]);
+      }
+      if(points.length!==3)continue;
+      const k=i*9,light=0.35+0.65*Math.abs((normal[k]*0.4-normal[k+1]*0.6+normal[k+2])/Math.sqrt(1.52));
+      faces.push({points,depth,color:"rgb("+[0.35,0.74,0.72].map(v=>Math.round(255*(v*light+0.12))).join(",")+")"});
+    }
+    faces.sort((a,b)=>b.depth-a.depth);
+    ctx.lineWidth=this.wire?0.8:0.5;
+    for(const face of faces){
+      const [a,b,d]=face.points;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();
+      if(!this.wire){ctx.fillStyle=face.color;ctx.fill();}
+      ctx.strokeStyle=this.wire?"#a8d8d3":face.color;ctx.stroke();
+    }
   }
 }
