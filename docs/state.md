@@ -2,23 +2,23 @@
 
 ## Completed
 
-- Mapped the mature white-maize-to-fresh-masa process and documented the engineering gates in the [roadmap](engineering-roadmap.md).
-- Created P01–P03 concept drawings and parametric CAD with individual STL meshes.
-- Researched tubular shelling and created P04 R0 CAD, drawings, separate meshes and a cost worksheet.
-- Added material and tool estimates, fabrication notes and trial records.
+- Mapped the mature white-maize-to-fresh-masa process and recorded design gates in the [engineering roadmap](engineering-roadmap.md).
+- Created P01–P06 editable CAD, dimensioned drawings and nine individual STL meshes.
+- Added P05 and P06 nominal DXF cutting profiles, bills of materials, fabrication steps and [field cost estimates](field-costs.md).
+- Researched a tubular sheller for P04 and documented its cost worksheet.
 
-## Pending
+## In progress
 
-- Measure local ears and compare hand work and commercial shellers.
-- Verify purchased stock and hardware, obtain a fabrication quote and review fit.
-- Build and inspect a non-food prototype before grain trials.
-- Record real costs, throughput, losses, comfort and cleaning time.
-- Develop later designs only after the relevant research and decision gates.
+Field-tool R0 designs are digitally documented. The models are proposals. Their effectiveness, strength, retention and suitability for local ears remain unverified.
+
+## Deferred
+
+Physical QA and stress testing are deferred at the user's request. The [future validation plan](validation-plan.md) records the work and evidence needed when requested.
+
+## Next work
+
+Continue digital research and design for P07 receiving and transport, P08 sorting and P09 drying. Develop CAD, drawings, cost worksheets and fabrication plans. Then proceed through P10–P17 in roadmap order, revising designs when evidence warrants.
 
 ## Verification
 
-CAD export and mesh checks establish digital geometry only. No physical trial, manufacturing release or food-contact validation has been performed. Published Pages builds do not establish tool performance.
-
-## Next action
-
-Measure at least 30 representative dry ears and their cores. Use the observed range to decide whether the P04 opening fits before paying for machining.
+Local source, site, mesh topology, DXF bounds and cost calculations have been checked. The P06 reference assembly rendered at −5°, 0° and 12°. These are digital geometry checks. No physical or stress tests have been performed.

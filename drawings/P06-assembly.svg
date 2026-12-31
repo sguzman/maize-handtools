@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 445" role="img">
+<title>P06 · Reference assembly</title>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#17667c"/></marker></defs>
+<rect width="920" height="445" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="24" y="30" font-size="21" fill="#193044">P06 · Reference assembly</text>
+<text x="24" y="51" font-size="12" fill="#17667c">R0 · dimensions in mm · untested</text>
+<text x="80" y="79" font-size="14" fill="#193044">Plan view at 0° · opposite plates are stacked</text>
+<polygon points="112.00,323.00 112.00,289.20 346.00,268.40 392.80,224.20 418.80,211.20 470.80,208.60 520.20,206.00 564.40,133.20 632.00,133.20 632.00,180.00 572.20,180.00 530.60,237.20 486.40,273.60 418.80,278.80 346.00,299.60" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<polygon points="112.00,167.00 112.00,200.80 346.00,221.60 392.80,265.80 418.80,278.80 470.80,281.40 520.20,284.00 564.40,356.80 632.00,356.80 632.00,310.00 572.20,310.00 530.60,252.80 486.40,216.40 418.80,211.20 346.00,190.40" fill="#e4ab58" stroke="#193044" stroke-width="1.4"/>
+<circle cx="450" cy="245" r="13.26" fill="#b8d4de" stroke="#193044" stroke-width="1.4"/>
+<circle cx="598.2" cy="161.8" r="23.400000000000002" fill="#687b84" stroke="#193044" stroke-width="1.4"/>
+<circle cx="598.2" cy="161.8" r="8.450000000000001" fill="white" stroke="#193044" stroke-width="1.4"/>
+<circle cx="598.2" cy="328.2" r="23.400000000000002" fill="#687b84" stroke="#193044" stroke-width="1.4"/>
+<circle cx="598.2" cy="328.2" r="8.450000000000001" fill="white" stroke="#193044" stroke-width="1.4"/>
+<line x1="598.2" y1="185.2" x2="665" y2="185.2" stroke="#193044" stroke-width="1.2"/>
+<line x1="598.2" y1="304.8" x2="665" y2="304.8" stroke="#193044" stroke-width="1.2"/>
+<line x1="660" y1="185.2" x2="660" y2="304.8" stroke="#17667c" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="670" y="249" font-size="13" fill="#17667c">46 nominal</text>
+<text x="710" y="110" font-size="14" fill="#193044">Rubber pads Ø18</text>
+<text x="710" y="135" font-size="14" fill="#193044">Two plates, 4.76 each</text>
+<text x="710" y="160" font-size="14" fill="#193044">1 mm spacer gap</text>
+<text x="710" y="185" font-size="14" fill="#193044">M8 pivot sleeve</text>
+<text x="710" y="210" font-size="14" fill="#193044">M6 pad bolts</text>
+<text x="24" y="420" font-size="12" fill="#17667c">No physical angle stop is included. Pad gap varies with lever angle and rubber compression.</text>
+</g></svg>

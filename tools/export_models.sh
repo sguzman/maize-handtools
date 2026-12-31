@@ -7,4 +7,10 @@ openscad --hardwarnings --export-format binstl -o models/P02/opener.stl models/P
 openscad --hardwarnings --export-format binstl -o models/P03/board.stl models/P03/board.scad
 openscad --hardwarnings --export-format binstl -D 'part="tube"' -o models/P04/tube.stl models/P04/sheller.scad
 openscad --hardwarnings --export-format binstl -D 'part="tooth"' -o models/P04/tooth.stl models/P04/sheller.scad
+openscad --hardwarnings --export-format binstl -D 'part="body"' -o models/P05/body.stl models/P05/palm-husker.scad
+openscad --hardwarnings --export-format binstl -D 'part="tongue"' -o models/P05/tongue.stl models/P05/palm-husker.scad
+openscad --hardwarnings -D 'part="tongue_profile"' -o models/P05/tongue-profile.dxf models/P05/palm-husker.scad
+openscad --hardwarnings --export-format binstl -D 'part="plate"' -o models/P06/lever.stl models/P06/ear-grip-pliers.scad
+openscad --hardwarnings -D 'part="profile"' -o models/P06/lever-profile.dxf models/P06/ear-grip-pliers.scad
 python3 tools/check_meshes.py
+python3 tools/check_field_profiles.py

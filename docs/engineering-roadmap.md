@@ -11,9 +11,9 @@ This is the complete initial work breakdown. Later designs remain planned until 
 | Milestone | Research and decision | Intended deliverable | Acceptance evidence |
 | --- | --- | --- | --- |
 | M00 Crop survey | Measure local varieties, ear and core sizes, maturity and moisture | Sampling sheet and size distributions | Representative lot and recorded measurement method |
-| M01 Harvest | Compare bare-hand twisting, grip aids and field conditions | Revise P01 as P06 or reject it; CAD and cost for the best grip | Ears per labor hour, drops, stalk damage and discomfort |
+| M01 Harvest | Compare bare-hand twisting, grip aids and field conditions | Compare P01 and the P06 padded-lever alternative; revise or reject both if needed | Ears per labor hour, drops, stalk damage and discomfort |
 | M02 Carry | Measure load sizes and field distances | P07 ventilated tote and handle layout | Safe handling trial and measured load time |
-| M03 Husk | Compare hand peeling, blunt opener and husking-peg mechanisms | Revise P02 and model P05 if a better design is justified | Removal time, remaining silk, kernel damage and hand comfort |
+| M03 Husk | Compare hand peeling, blunt opener and husking-peg mechanisms | Compare P02 with the P05 palm husker; revise or reject based on evidence | Removal time, remaining silk, kernel damage and hand comfort |
 | M04 Inspect | Identify defects, lighting and rejection rules | P08 sorting tray and separate reject container | Repeatable sorting and recorded rejects |
 | M05 Dry | Measure moisture change and local weather | P09 covered ventilated rack and tray drawings | Moisture readings across trays and drying time |
 | M06 Shell | Compare hand shelling, purchased tubular sheller, P03 and P04 | P04 tube and tooth CAD, drawings and cost worksheet, followed by revisions | Recovery, breakage, labor, comfort and fastener retention |
@@ -44,7 +44,9 @@ This is the complete initial work breakdown. Later designs remain planned until 
 | P02 blunt husk opener | Concept CAD and drawing | Compare with hand peeling and existing husking tools |
 | P03 rubbing board | Concept CAD and drawing | Test kernel release and breakage, compare with tubular sheller |
 | P04 tubular sheller | R0 CAD, meshes, drawings and cost worksheet | Measure local ears, verify stock, obtain shop quote, build and test |
-| P05–P17 | Planned | Research, size, select materials, price, model and test as each stage warrants |
+| P05 palm husker | R0 CAD, DXF, drawing and cost worksheet | Compare with hand peeling and P02; investigate strap snagging |
+| P06 ear-grip pliers | R0 CAD, DXF, drawings and cost worksheet | Assess grip, pad retention, hand span and pivot wear later |
+| P07–P17 | Planned | Research, size, select materials, price and model the remaining fixtures |
 
 ## Cost and procurement rules
 
@@ -53,3 +55,5 @@ For each design, separate material consumed, cash needed for minimum purchase le
 ## Decision criteria
 
 Measure total labor per kilogram of recovered grain and fresh masa, with moisture states recorded. Include setup, cleaning, rework and losses. Track elapsed time separately for drying and steeping. Compare capital and operating costs at the user's batch size. A design earns adoption only after a safe, repeatable trial shows a worthwhile benefit.
+
+Physical stress testing is deferred. The [future validation plan](validation-plan.md) records the evidence required before performance or strength claims. Continue the remaining digital designs while that work is deferred.

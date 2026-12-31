@@ -20,3 +20,10 @@ Consult a qualified food-safety professional for a process intended for sale. Re
 - [Pongen and Temjennungsang, 2020](https://ndpublisher.in/files/html/PerformanceEvaluationofTubularMaizeShellerunderFrontlineDemonstration.html) report a field demonstration of a tubular sheller in Nagaland. DOI 10.30954/0974-1712.02.2020.13. The reported results apply to the studied tool and setting.
 - [Historic Bethlehem Museums, husking pegs](https://www.historicbethlehem.org/about-us/blog-post/husking-pegs) documents a historical hand husking aid. Evaluate its ergonomics and risks before selecting a field design.
 - [Marinos del Golfo stainless square tube](https://marinosdelgolfo.com/collections/ptr-de-acero-inoxidable), [Aceros Online flat bar](https://acerosonline.com/tienda/largos/perfiles/solera/solera-t304-1-4-x-1-1-4/) and [Tornillos TOREC M4 screw](https://www.torec.mx/products/apmin4x16) are procurement leads. The [P04 worksheet](P04-cost.md) distinguishes listed prices from assumptions.
+
+## Field tools and stock
+
+- [FAO harvest methods](https://www.fao.org/4/t0522e/t0522e05.htm) describes hand harvesting by pulling ears from stalks. This is the P06 baseline.
+- [Historic Bethlehem Museums](https://www.historicbethlehem.org/about-us/blog-post/husking-pegs) documents a leather-loop husking peg. P05 adapts the retention idea with a blunt replaceable tongue.
+- [RIDGID strap wrenches](https://www.ridgid.com/mx/en/strap-wrenches) illustrate friction gripping. P06 uses a different lever mechanism and has no measured grip capacity.
+- [Surtiaceros A36 1/8 × 1 inch](https://surtiaceros.com/en/producto/so-00181000-20/) and [A36 3/16 × 5 inch](https://surtiaceros.com/en/producto/so-03165000-20/) list full-length stock prices. The [field cost worksheet](field-costs.md) records allocations and assumptions.

@@ -25,6 +25,8 @@ jobs:
           python3 tools/check.py
           python3 tools/check_meshes.py
           python3 tools/cost_p04.py
+          python3 tools/cost_field.py
+          python3 tools/check_field_profiles.py
       - name: Build site
         run: |
           python3 tools/build_site.py

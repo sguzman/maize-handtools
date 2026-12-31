@@ -11,6 +11,10 @@ Open design workspace for one-person harvesting and processing of white maize in
 - [P02 husk opener](designs/P02-husk-opener.md)
 - [P03 rubbing board](designs/P03-rubbing-board.md)
 - [P04 tubular sheller](designs/P04-tubular-sheller.md)
+- [P05 palm husker](designs/P05-palm-husker.md)
+- [P06 ear-grip pliers](designs/P06-ear-grip-pliers.md)
+- [Field-tool costs](docs/field-costs.md)
+- [Future validation plan](docs/validation-plan.md)
 - [Engineering roadmap](docs/engineering-roadmap.md)
 - [P04 cost worksheet](docs/P04-cost.md)
 - [Earlier fabrication estimates](docs/fabrication-estimates.md)
@@ -52,6 +56,8 @@ Run `python3 tools/check.py` and `python3 tools/build_site.py`. Then run `python
 | P02 | Open loosened husk leaves | Concept, untested |
 | P03 | Rub kernels from dry ears | Concept, untested |
 | P04 | Test a researched tubular sheller mechanism | R0 CAD and cost worksheet, untested |
+| P05 | Lift loosened husks with a palm tool | R0 CAD and cost worksheet, untested |
+| P06 | Grip an ear with padded levers | R0 CAD and cost worksheet, untested |
 
 The [engineering roadmap](docs/engineering-roadmap.md) tracks research, fabrication, costs and validation for the complete process. No manufacturing release or food-contact certification is implied. See each drawing and test plan before making a prototype.
 
@@ -61,6 +67,8 @@ No license has been selected. Public visibility alone does not grant reuse right
 
 ## CAD and fabrication
 
-The [engineering roadmap](docs/engineering-roadmap.md) records the full process, design gates and remaining work. P01–P04 have editable OpenSCAD files and exported STL meshes in their design pages. P04 includes a [fabrication dossier](designs/P04-tubular-sheller.md) and [cost worksheet](docs/P04-cost.md).
+The [engineering roadmap](docs/engineering-roadmap.md) records the full process, design gates and remaining work. P01–P06 have editable OpenSCAD files and exported STL meshes in their design pages. P04 includes a [fabrication dossier](designs/P04-tubular-sheller.md) and [cost worksheet](docs/P04-cost.md).
 
 Run `python3 tools/check_meshes.py` for basic mesh checks and `python3 tools/cost_p04.py` to recalculate the P04 estimate. To regenerate meshes with OpenSCAD, run `sh tools/export_models.sh`. The board export can take about a minute. Mesh checks do not establish strength, food safety or field effectiveness.
+
+P05 and P06 also include nominal DXF cutting profiles. Run `python3 tools/cost_field.py` for their cost ranges and `python3 tools/check_field_profiles.py` for profile bounds.
