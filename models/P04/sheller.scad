@@ -65,28 +65,30 @@ module tooth() {
 
 // Simplified hardware envelopes for assembly inspection only.
 module hardware() {
+    // Small display clearances keep separate reference parts from sharing faces.
+    washer_top = -wall-0.2;
     color("silver") {
         translate([0,0,tooth_h-screw_len])
-            cylinder(h=screw_len-sink,d=4);
-        translate([0,0,tooth_h-sink])
-            cylinder(h=sink,d1=4,d2=head_d);
-        translate([0,0,-wall-0.8])
+            cylinder(h=screw_len-sink,d=3.8);
+        translate([0,0,tooth_h-sink-0.1])
+            cylinder(h=sink+0.05,d1=3.8,d2=head_d-0.5);
+        translate([0,0,washer_top-0.8])
             difference() {
                 cylinder(h=0.8,d=9);
                 translate([0,0,-eps]) cylinder(h=0.8+2*eps,d=4.3);
             }
-        for (z=[-wall-0.8-3.2, -wall-0.8-6.4])
-            translate([0,0,z])
+        for (i=[0:1])
+            translate([0,0,washer_top-0.8-0.05-3.2-i*3.25])
                 difference() {
                     cylinder(h=3.2,r=7/sqrt(3),$fn=6);
-                    translate([0,0,-eps]) cylinder(h=3.2+2*eps,d=4);
+                    translate([0,0,-eps]) cylinder(h=3.2+2*eps,d=4.2);
                 }
     }
 }
 
-module fitted_tooth(a, offset=0) {
+module fitted_tooth(a) {
     rotate([0,0,a])
-        translate([0,-inside/2+offset,length/2])
+        translate([0,-inside/2+0.1,length/2])
             rotate([-90,0,0]) {
                 color("orange") tooth();
                 for (j=[-1,1])
@@ -98,6 +100,7 @@ if (part == "tube") tube();
 else if (part == "tooth") tooth();
 else if (part == "assembly" || part == "exploded") {
     color("lightsteelblue") tube();
-    for (a=[0:90:270]) fitted_tooth(a,part == "exploded" ? 12 : 0);
+    translate([0,0,part == "exploded" ? length+20 : 0])
+        for (a=[0:90:270]) fitted_tooth(a);
 }
 else assert(false,"Unknown part");
