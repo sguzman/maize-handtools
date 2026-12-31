@@ -1,14 +1,10 @@
 # Downstream design queue
 
-These are candidate fixtures and equipment interfaces for later design work. Their dimensions are estimates for layout trials. None has a manufacturing drawing or a validated capacity.
+These are candidate fixtures and equipment interfaces. P07–P09 now have separate R0 design pages and cost worksheets. Later dimensions are estimates for layout work. No capacity has been validated.
 
-## M02 and M04 — receiving and sorting
+## M02, M04 and M05
 
-Start with a 400 × 300 × 120 mm ventilated tote and a removable 350 × 250 mm light-colored sorting tray. Provide two rounded handles on opposite ends. Keep a separate reject container within reach. Test the filled weight, handle comfort and ease of removing debris.
-
-## M05 — drying rack
-
-Use a stable rack with removable 600 × 400 mm mesh trays. Start with one ear layer and enough space above each tray to permit air movement. Fit finer mesh for shelled grain. Measure moisture at multiple locations and record weather and drying time. Protect against rain, insects and rodents. The rack size and spacing depend on the site.
+See [P07](../designs/P07-crate-grip.md), [P08](../designs/P08-sorting-tray.md) and [P09](../designs/P09-drying-rack.md) for the current designs. The earlier tote and tray dimensions have been superseded by the R0 layout.
 
 ## M07 — screen stack
 

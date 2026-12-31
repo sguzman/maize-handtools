@@ -36,3 +36,6 @@ print("OK: SVG drawings match their generator")
 
 subprocess.run([sys.executable, str(ROOT / "tools" / "field_drawings.py"), "--check"], check=True)
 print("OK: field drawings match their generator")
+
+subprocess.run([sys.executable, str(ROOT / "tools" / "station_drawings.py"), "--check"], check=True)
+print("OK: station drawings match their generator")

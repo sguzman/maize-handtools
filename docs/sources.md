@@ -27,3 +27,10 @@ Consult a qualified food-safety professional for a process intended for sale. Re
 - [Historic Bethlehem Museums](https://www.historicbethlehem.org/about-us/blog-post/husking-pegs) documents a leather-loop husking peg. P05 adapts the retention idea with a blunt replaceable tongue.
 - [RIDGID strap wrenches](https://www.ridgid.com/mx/en/strap-wrenches) illustrate friction gripping. P06 uses a different lever mechanism and has no measured grip capacity.
 - [Surtiaceros A36 1/8 × 1 inch](https://surtiaceros.com/en/producto/so-00181000-20/) and [A36 3/16 × 5 inch](https://surtiaceros.com/en/producto/so-03165000-20/) list full-length stock prices. The [field cost worksheet](field-costs.md) records allocations and assumptions.
+
+## Receiving, sorting and drying
+
+- [FAO natural and solar drying](https://www.fao.org/4/T1838E/T1838E0V.HTM) explains the influence of humidity and airflow on cob drying.
+- [WHO mycotoxins](https://www.who.int/news-room/fact-sheets/detail/mycotoxins) describes visual inspection and prevention measures. Visual sorting cannot certify a lot.
+- [NOM-251-SSA1-2009](https://dof.gob.mx/normasOficiales/3980/salud.htm) sets out Mexican food hygiene practices. Assess applicability for the intended operation.
+- [E4 Solutions crates](https://e4solutions.com.mx/cajas-de-plastico/agricolas/), [Home Depot México pine](https://www.homedepot.com.mx/p/tabla-de-pino-cepillado-2-x-2-x-8-440055-440055) and [Healthy Living Wares mesh trays](https://hlw.com.mx/products/charola-acero-inoxidable-p-deshidratador-excalibur-ss-tray) provide price references. See [station costs](station-costs.md) for limitations.

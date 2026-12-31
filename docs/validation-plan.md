@@ -18,3 +18,9 @@ OpenSCAD exported the individual P05 and P06 parts. The mesh checker verified cl
 ## Decision records
 
 Keep each revision with its CAD, drawing, bill of materials, cost and evidence. Record the reason for keeping, changing or rejecting it. Preserve failed tests and the assumptions used in calculations.
+
+## Station evidence for later
+
+- P07: verify actual handle geometry, sleeve retention, clearance and crate manufacturer's limits. Compare handling time and comfort with the original handle.
+- P08: check insert retention and disassembly, residue at seams and sorting time. Visual inspection cannot certify mycotoxin safety.
+- P09: obtain a site-specific anchoring and roof assessment. Check tray support, stability and moisture distribution across tiers. Record weather, loading depth, drying time and losses. Stop if a lot heats or develops mould.

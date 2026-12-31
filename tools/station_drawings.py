@@ -1,0 +1,167 @@
+"""Generate dimensioned field-tool reference drawings from the R0 design coordinates."""
+from pathlib import Path
+from html import escape
+import math
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+INK, DIM, FILL = "#193044", "#17667c", "#dcebf0"
+
+class Sheet:
+    def __init__(self, title, height):
+        self.s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 {height}" role="img">',
+            f'<title>{escape(title)}</title>',
+            '<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#17667c"/></marker></defs>',
+            f'<rect width="920" height="{height}" fill="white"/>',
+            '<g font-family="Arial,sans-serif">']
+        self.text(24,30,title,21)
+        self.text(24,51,"R0 · dimensions in mm · untested",12,DIM)
+
+    def text(self,x,y,t,size=14,color=INK):
+        self.s.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}">{escape(t)}</text>')
+
+    def line(self,x1,y1,x2,y2,dim=False,dash=False):
+        extra = ' marker-start="url(#a)" marker-end="url(#a)"' if dim else ''
+        if dash: extra += ' stroke-dasharray="4 4"'
+        self.s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{DIM if dim else INK}" stroke-width="1.2"{extra}/>')
+
+    def rect(self,x,y,w,h,fill=FILL,r=0,dash=False):
+        extra = ' stroke-dasharray="5 4"' if dash else ''
+        self.s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{INK}" stroke-width="1.4"{extra}/>')
+
+    def circle(self,x,y,r,fill="white"):
+        self.s.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{INK}" stroke-width="1.4"/>')
+
+    def poly(self,points,fill=FILL):
+        pts = " ".join(f"{x:.2f},{y:.2f}" for x,y in points)
+        self.s.append(f'<polygon points="{pts}" fill="{fill}" stroke="{INK}" stroke-width="1.4"/>')
+
+    def hd(self,x1,x2,y,b1,b2,label):
+        self.line(x1,b1,x1,y+4)
+        self.line(x2,b2,x2,y+4)
+        self.line(x1,y,x2,y,True)
+        self.text((x1+x2)/2-4*len(label),y-6,label,13,DIM)
+
+    def save(self,name):
+        path=ROOT/"drawings"/name
+        value="\n".join(self.s+["</g></svg>",""])
+        if "--check" in sys.argv:
+            if not path.exists() or path.read_text()!=value:
+                raise SystemExit(f"Outdated drawing: {name}")
+        else:
+            path.write_text(value)
+
+d=Sheet("P07 · Crate grip sleeve",515)
+d.text(75,85,"Plan · upper half",15)
+X=lambda x: 75+5*(x+50)
+Y=lambda y: 200-5*y
+d.rect(X(-50),Y(18),500,180,FILL,12)
+d.line(X(-50),Y(0),X(50),Y(0),dash=True)
+for x in [-34,34]:
+    for y in [-10,10]:
+        d.circle(X(x),Y(y),21.25)
+        d.circle(X(x),Y(y),11.25)
+d.line(X(-50),Y(4.25),X(50),Y(4.25),dash=True)
+d.line(X(-50),Y(-4.25),X(50),Y(-4.25),dash=True)
+d.hd(X(-50),X(50),322,Y(-18),Y(-18),"100")
+d.text(610,115,"Two halves per grip")
+d.text(610,143,"Blank 100 × 36 × 32")
+d.text(610,171,"Bore Ø8.5 along length")
+d.text(610,199,"4 holes Ø4.5 through")
+d.text(610,227,"Centers x=±34, y=±10")
+d.text(610,255,"Upper recess Ø8.5 to z=9")
+d.text(610,283,"Lower hex 7.2 AF to z=−11.5")
+d.text(75,367,"End section",15)
+d.rect(110,389,144,128/2,FILL,12)
+d.line(110,421,254,421,dash=True)
+d.circle(182,421,17)
+d.text(300,410,"Split gap 0.5")
+d.text(300,435,"Section through grip axis")
+d.text(300,460,"Bar Ø8 nominal · verify fit")
+d.text(610,355,"Dimensions from grip center")
+d.text(610,382,"M4 × 25 socket screws")
+d.text(610,409,"and M4 nuts · 4 per grip")
+d.save("P07-crate-grip.svg")
+
+d=Sheet("P08 · Sorting tray",665)
+d.text(70,82,"Plan · underside fixing centers",15)
+s=1.1
+X=lambda x:70+s*x
+Y=lambda y:485-s*y
+d.rect(X(0),Y(350),550,385,FILL,8)
+d.rect(X(20),Y(330),506,341,"white",2)
+for x in [40,180,320,460]:
+    for y in [10,340]: d.circle(X(x),Y(y),3)
+for x in [10,490]:
+    for y in [80,270]: d.circle(X(x),Y(y),3)
+d.hd(X(0),X(500),528,Y(0),Y(0),"500")
+d.line(X(500),Y(0),645,Y(0)); d.line(X(500),Y(350),645,Y(350))
+d.line(640,Y(0),640,Y(350),True); d.text(650,300,"350")
+d.text(700,120,"Base 10 thick")
+d.text(700,150,"Rim 20 wide")
+d.text(700,180,"Rim 30 high")
+d.text(700,210,"2 × long rails 500")
+d.text(700,240,"2 × short rails 310")
+d.text(700,270,"12 × M5 fixings")
+d.text(700,300,"Insert bores Ø7.2")
+d.text(700,330,"13.5 deep nominal")
+d.text(70,574,"Section across width",15)
+d.rect(70,620,550,11,FILL)
+d.rect(70,587,22,33,FILL); d.rect(598,587,22,33,FILL)
+d.text(650,600,"Base 10 · rim 30")
+d.text(650,625,"Flush screws underneath")
+d.save("P08-sorting-tray.svg")
+
+d=Sheet("P09 · Drying rack elevations",485)
+s=.48
+d.text(70,82,"Front elevation",15)
+X=lambda x:70+s*x
+Z=lambda z:405-s*z
+for x in [0,960]: d.rect(X(x),Z(600),40*s,600*s)
+for z in [100,360]:
+    d.rect(X(40),Z(z+40),920*s,40*s)
+    for x in [70,430,530,890]: d.rect(X(x),Z(z+80),40*s,40*s)
+    for x in [79.5,539.5]: d.rect(X(x),Z(z+95),381*s,15*s,"#e8eef0")
+d.poly([(X(-50),Z(625.1)),(X(1050),Z(625.1)),(X(1050),Z(626.1)),(X(-50),Z(626.1))])
+d.hd(X(0),X(1000),439,Z(0),Z(0),"1000")
+d.text(70,467,"Four 381 mm trays · two per level",12,DIM)
+d.text(575,82,"Side elevation",15)
+Y=lambda y:575+s*y
+for y in [0,560]: d.rect(Y(y),Z(600),40*s,600*s)
+for z in [100,360]:
+    d.rect(Y(40),Z(z+40),520*s,40*s)
+    d.rect(Y(0),Z(z+80),600*s,40*s)
+    d.rect(Y(109.5),Z(z+95),381*s,15*s,"#e8eef0")
+d.poly([(Y(0),Z(600)),(Y(600),Z(600)),(Y(600),Z(670)),(Y(0),Z(610))])
+d.line(Y(-50),Z(625.1),Y(650),Z(695.1))
+d.hd(Y(0),Y(600),439,Z(0),Z(0),"600")
+d.text(575,467,"Roof slope 1:10 · rear high",12,DIM)
+d.save("P09-rack-elevations.svg")
+
+d=Sheet("P09 · Rack plan and bracing",595)
+d.text(65,84,"Plan at lower tier",15)
+s=.62
+X=lambda x:65+s*x
+Y=lambda y:460-s*y
+d.rect(X(0),Y(600),620,372,"white")
+for x in [0,960]:
+    for y in [0,560]: d.rect(X(x),Y(y+40),40*s,40*s,FILL)
+for y in [0,560]: d.rect(X(40),Y(y+40),920*s,40*s,FILL)
+for x in [70,430,530,890]: d.rect(X(x),Y(600),40*s,600*s,"#c8dce5")
+for x in [79.5,539.5]: d.rect(X(x),Y(490.5),381*s,381*s,"none",4,True)
+d.hd(X(0),X(1000),500,Y(0),Y(0),"1000")
+d.text(65,537,"Dashed outlines show purchased trays",13,DIM)
+d.text(65,560,"Runner centers x=90, 450, 550, 910",13,DIM)
+d.text(715,110,"Rear bracing",15)
+d.rect(715,128,175,100,"white")
+d.line(721,222,884,134); d.line(721,134,884,222)
+d.text(715,255,"2 steel straps")
+d.text(715,279,"Each end has an X")
+d.text(715,303,"M6 through bolts")
+d.text(715,327,"2 mm spacers under")
+d.text(715,351,"outer diagonals")
+d.text(715,400,"Post centers")
+d.text(715,424,"Rear x=19, 981")
+d.text(715,448,"Ends y=19, 581")
+d.text(715,472,"See cut list for sizes")
+d.save("P09-rack-plan.svg")

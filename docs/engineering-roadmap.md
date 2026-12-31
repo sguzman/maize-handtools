@@ -12,10 +12,10 @@ This is the complete initial work breakdown. Later designs remain planned until 
 | --- | --- | --- | --- |
 | M00 Crop survey | Measure local varieties, ear and core sizes, maturity and moisture | Sampling sheet and size distributions | Representative lot and recorded measurement method |
 | M01 Harvest | Compare bare-hand twisting, grip aids and field conditions | Compare P01 and the P06 padded-lever alternative; revise or reject both if needed | Ears per labor hour, drops, stalk damage and discomfort |
-| M02 Carry | Measure load sizes and field distances | P07 ventilated tote and handle layout | Safe handling trial and measured load time |
+| M02 Carry | Measure load sizes and field distances | P07 purchased ventilated crate and optional grip sleeve | Safe handling trial and measured load time |
 | M03 Husk | Compare hand peeling, blunt opener and husking-peg mechanisms | Compare P02 with the P05 palm husker; revise or reject based on evidence | Removal time, remaining silk, kernel damage and hand comfort |
 | M04 Inspect | Identify defects, lighting and rejection rules | P08 sorting tray and separate reject container | Repeatable sorting and recorded rejects |
-| M05 Dry | Measure moisture change and local weather | P09 covered ventilated rack and tray drawings | Moisture readings across trays and drying time |
+| M05 Dry | Measure moisture change and local weather | P09 covered ventilated rack with purchased mesh trays | Moisture readings across trays and drying time |
 | M06 Shell | Compare hand shelling, purchased tubular sheller, P03 and P04 | P04 tube and tooth CAD, drawings and cost worksheet, followed by revisions | Recovery, breakage, labor, comfort and fastener retention |
 | M07 Clean | Measure kernel and debris size distributions | P10 interchangeable screens and catch pan | Foreign material and sound grain loss measured |
 | M08 Store | Determine storage period and safe moisture for conditions | P11 dry storage station and lot labels | Moisture and storage records, contamination checks |
@@ -46,7 +46,10 @@ This is the complete initial work breakdown. Later designs remain planned until 
 | P04 tubular sheller | R0 CAD, meshes, drawings and cost worksheet | Measure local ears, verify stock, obtain shop quote, build and test |
 | P05 palm husker | R0 CAD, DXF, drawing and cost worksheet | Compare with hand peeling and P02; investigate strap snagging |
 | P06 ear-grip pliers | R0 CAD, DXF, drawings and cost worksheet | Assess grip, pad retention, hand span and pivot wear later |
-| P07–P17 | Planned | Research, size, select materials, price and model the remaining fixtures |
+| P07 | R0 grip CAD, drawing and cost worksheet | Check crate compatibility and grip retention later |
+| P08 | R0 CAD, drawing and cost worksheet | Check insert retention and cleaning later |
+| P09 | R0 CAD, cut list, drawings and cost worksheet | Assess site anchoring, tray fit and drying performance later |
+| P10–P17 | Planned | Research, size, select materials, price and model remaining fixtures |
 
 ## Cost and procurement rules
 

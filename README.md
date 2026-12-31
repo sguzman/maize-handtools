@@ -13,6 +13,10 @@ Open design workspace for one-person harvesting and processing of white maize in
 - [P04 tubular sheller](designs/P04-tubular-sheller.md)
 - [P05 palm husker](designs/P05-palm-husker.md)
 - [P06 ear-grip pliers](designs/P06-ear-grip-pliers.md)
+- [P07 receiving grip](designs/P07-crate-grip.md)
+- [P08 sorting tray](designs/P08-sorting-tray.md)
+- [P09 drying rack](designs/P09-drying-rack.md)
+- [Receiving, sorting and drying costs](docs/station-costs.md)
 - [Field-tool costs](docs/field-costs.md)
 - [Future validation plan](docs/validation-plan.md)
 - [Engineering roadmap](docs/engineering-roadmap.md)
@@ -58,6 +62,9 @@ Run `python3 tools/check.py` and `python3 tools/build_site.py`. Then run `python
 | P04 | Test a researched tubular sheller mechanism | R0 CAD and cost worksheet, untested |
 | P05 | Lift loosened husks with a palm tool | R0 CAD and cost worksheet, untested |
 | P06 | Grip an ear with padded levers | R0 CAD and cost worksheet, untested |
+| P07 | Carry ears in a ventilated crate | R0 optional grip and purchased crate, untested |
+| P08 | Inspect and separate material | R0 CAD and cost worksheet, untested |
+| P09 | Dry ears on sheltered ventilated trays | R0 CAD and cost worksheet, untested |
 
 The [engineering roadmap](docs/engineering-roadmap.md) tracks research, fabrication, costs and validation for the complete process. No manufacturing release or food-contact certification is implied. See each drawing and test plan before making a prototype.
 
@@ -72,3 +79,5 @@ The [engineering roadmap](docs/engineering-roadmap.md) records the full process,
 Run `python3 tools/check_meshes.py` for basic mesh checks and `python3 tools/cost_p04.py` to recalculate the P04 estimate. To regenerate meshes with OpenSCAD, run `sh tools/export_models.sh`. The board export can take about a minute. Mesh checks do not establish strength, food safety or field effectiveness.
 
 P05 and P06 also include nominal DXF cutting profiles. Run `python3 tools/cost_field.py` for their cost ranges and `python3 tools/check_field_profiles.py` for profile bounds.
+
+P07–P09 include editable CAD, dimensioned drawings and a [station cost worksheet](docs/station-costs.md). P09 uses purchased food-contact trays. Run `python3 tools/cost_stations.py` to recalculate costs.

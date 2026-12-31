@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 595" role="img">
+<title>P09 · Rack plan and bracing</title>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#17667c"/></marker></defs>
+<rect width="920" height="595" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="24" y="30" font-size="21" fill="#193044">P09 · Rack plan and bracing</text>
+<text x="24" y="51" font-size="12" fill="#17667c">R0 · dimensions in mm · untested</text>
+<text x="65" y="84" font-size="15" fill="#193044">Plan at lower tier</text>
+<rect x="65.0" y="88.0" width="620" height="372" rx="0" fill="white" stroke="#193044" stroke-width="1.4"/>
+<rect x="65.0" y="435.2" width="24.8" height="24.8" rx="0" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<rect x="65.0" y="88.0" width="24.8" height="24.8" rx="0" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<rect x="660.2" y="435.2" width="24.8" height="24.8" rx="0" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<rect x="660.2" y="88.0" width="24.8" height="24.8" rx="0" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<rect x="89.8" y="435.2" width="570.4" height="24.8" rx="0" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<rect x="89.8" y="88.0" width="570.4" height="24.8" rx="0" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<rect x="108.4" y="88.0" width="24.8" height="372.0" rx="0" fill="#c8dce5" stroke="#193044" stroke-width="1.4"/>
+<rect x="331.6" y="88.0" width="24.8" height="372.0" rx="0" fill="#c8dce5" stroke="#193044" stroke-width="1.4"/>
+<rect x="393.6" y="88.0" width="24.8" height="372.0" rx="0" fill="#c8dce5" stroke="#193044" stroke-width="1.4"/>
+<rect x="616.8" y="88.0" width="24.8" height="372.0" rx="0" fill="#c8dce5" stroke="#193044" stroke-width="1.4"/>
+<rect x="114.28999999999999" y="155.89" width="236.22" height="236.22" rx="4" fill="none" stroke="#193044" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="399.49" y="155.89" width="236.22" height="236.22" rx="4" fill="none" stroke="#193044" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="65.0" y1="460.0" x2="65.0" y2="504" stroke="#193044" stroke-width="1.2"/>
+<line x1="685.0" y1="460.0" x2="685.0" y2="504" stroke="#193044" stroke-width="1.2"/>
+<line x1="65.0" y1="500" x2="685.0" y2="500" stroke="#17667c" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="359.0" y="494" font-size="13" fill="#17667c">1000</text>
+<text x="65" y="537" font-size="13" fill="#17667c">Dashed outlines show purchased trays</text>
+<text x="65" y="560" font-size="13" fill="#17667c">Runner centers x=90, 450, 550, 910</text>
+<text x="715" y="110" font-size="15" fill="#193044">Rear bracing</text>
+<rect x="715" y="128" width="175" height="100" rx="0" fill="white" stroke="#193044" stroke-width="1.4"/>
+<line x1="721" y1="222" x2="884" y2="134" stroke="#193044" stroke-width="1.2"/>
+<line x1="721" y1="134" x2="884" y2="222" stroke="#193044" stroke-width="1.2"/>
+<text x="715" y="255" font-size="14" fill="#193044">2 steel straps</text>
+<text x="715" y="279" font-size="14" fill="#193044">Each end has an X</text>
+<text x="715" y="303" font-size="14" fill="#193044">M6 through bolts</text>
+<text x="715" y="327" font-size="14" fill="#193044">2 mm spacers under</text>
+<text x="715" y="351" font-size="14" fill="#193044">outer diagonals</text>
+<text x="715" y="400" font-size="14" fill="#193044">Post centers</text>
+<text x="715" y="424" font-size="14" fill="#193044">Rear x=19, 981</text>
+<text x="715" y="448" font-size="14" fill="#193044">Ends y=19, 581</text>
+<text x="715" y="472" font-size="14" fill="#193044">See cut list for sizes</text>
+</g></svg>

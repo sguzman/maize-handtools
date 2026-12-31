@@ -14,3 +14,13 @@ openscad --hardwarnings --export-format binstl -D 'part="plate"' -o models/P06/l
 openscad --hardwarnings -D 'part="profile"' -o models/P06/lever-profile.dxf models/P06/ear-grip-pliers.scad
 python3 tools/check_meshes.py
 python3 tools/check_field_profiles.py
+for part in upper lower; do
+    openscad --hardwarnings --export-format binstl -D "part=\"$part\"" -o "models/P07/$part.stl" models/P07/crate-grip.scad
+done
+for part in base long short; do
+    openscad --hardwarnings --export-format binstl -D "part=\"$part\"" -o "models/P08/$part.stl" models/P08/sorting-tray.scad
+done
+for part in post long short runner wedge batten edge rearstrap sidestrap; do
+    openscad --hardwarnings --export-format binstl -D "part=\"$part\"" -o "models/P09/$part.stl" models/P09/drying-rack.scad
+done
+python3 tools/check_meshes.py
