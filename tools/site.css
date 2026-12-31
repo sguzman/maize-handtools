@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; --bg: #f6f4ed; --paper: #fffefa; --ink: #20342f; --muted: #53645d; --line: #d8ddd1; --accent: #28624e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161e1b; --paper: #202a25; --ink: #e4ece5; --muted: #adbbb1; --line: #3b4a41; --accent: #9bd1b4; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, sans-serif; }
+header, footer { padding: 1rem max(1.25rem, calc((100vw - 1240px)/2)); }
+header { border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+header strong { font-size: 1.35rem; }
+header span, footer { color: var(--muted); font-size: .9rem; }
+.layout { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 2rem; padding: 1.5rem; }
+nav { display: flex; flex-direction: column; align-items: stretch; gap: .25rem; }
+nav a { padding: .45rem .7rem; border-radius: .35rem; text-decoration: none; font-size: .92rem; }
+nav a[aria-current] { background: var(--paper); border-left: 3px solid var(--accent); font-weight: 650; }
+main { background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; padding: clamp(1.1rem, 3vw, 3rem); min-width: 0; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.025em; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 0; }
+h2 { margin-top: 2rem; }
+a { color: var(--accent); text-underline-offset: .16em; }
+img { width: 100%; height: auto; display: block; background: white; border: 1px solid var(--line); border-radius: .3rem; }
+pre, .table { overflow-x: auto; }
+pre { padding: 1rem; border: 1px solid var(--line); border-radius: .4rem; }
+code { font-size: .88em; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { display: block; padding: .75rem; }
+  nav { flex-direction: row; flex-wrap: wrap; margin-bottom: 1rem; }
+  nav a { border: 1px solid var(--line); }
+}
