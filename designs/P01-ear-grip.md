@@ -32,3 +32,11 @@ The fit depends on ear diameter, husk friction and stalk strength. A strap may t
 Use the block dimensions as the finished envelope. Start with 90 × 55 × 30 mm stock. Center the groove across the width and the handle at 45 × 27.5 mm on the underside. The groove leaves 14 mm of material at its deepest point. The insert must fit within the available depth with adequate remaining wall for the chosen material. Reject this attachment method if the insert supplier cannot support that geometry.
 
 A starting dimensional tolerance of ±1 mm is sufficient for the non-mating field surfaces. Follow the hardware manufacturer's requirements for the insert and stud. Check the handle attachment under a controlled load before field use.
+
+## 3D files
+
+- [Parametric block and handle](../models/P01/grip.scad)
+- [Block mesh](../models/P01/block.stl)
+- [Handle mesh](../models/P01/handle.stl)
+
+The handle stud and insert are simplified envelopes. The strap and buckle are purchased components and are not modeled. See the [fabrication estimates](../docs/fabrication-estimates.md).

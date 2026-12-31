@@ -92,6 +92,8 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "drawings", OUT / "drawings")
+    shutil.copytree(ROOT / "models", OUT / "models")
+    shutil.copytree(ROOT / "data", OUT / "data")
     shutil.copy2(ROOT / "tools" / "site.css", OUT / "site.css")
     for page in PAGES:
         rel = page.relative_to(ROOT).as_posix()

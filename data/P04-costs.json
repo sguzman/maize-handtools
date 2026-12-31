@@ -1,0 +1,13 @@
+{
+  "currency": "MXN",
+  "observed_date": "2026-12-30",
+  "tube_stock": {"price": 2463.00, "length_mm": 6000, "blank_mm": 75, "kerf_mm": 2},
+  "bar_stock": {"price": 429.20, "length_mm": 3050, "pieces": 4, "blank_mm": 20, "kerf_mm": 2},
+  "hardware_assumptions": [
+    {"item": "M4 x 16 countersunk screws", "quantity": 8, "unit_price": 8},
+    {"item": "M4 hex nuts", "quantity": 16, "unit_price": 3},
+    {"item": "M4 washers", "quantity": 8, "unit_price": 1.5},
+    {"item": "Consumables per prototype", "quantity": 1, "unit_price": 30}
+  ],
+  "shop_assumptions": {"hours_low": 2, "hours_high": 4, "rate_low": 150, "rate_high": 350}
+}

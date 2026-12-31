@@ -12,7 +12,7 @@ This route starts with mature white-maize ears and ends with fresh masa. The fie
 | M03 | Remove husks and silk | [P02 husk opener](../designs/P02-husk-opener.md) plus hand peeling | Record husk removal time and kernel damage |
 | M04 | Inspect and segregate | Light-colored sorting tray with reject container | Segregate damaged or suspect ears and record rejects |
 | M05 | Dry when needed | Covered ventilated rack with shallow removable trays | Measure grain moisture before storage and log drying time |
-| M06 | Shell dry ears | [P03 rubbing board](../designs/P03-rubbing-board.md) | Measure kernel recovery, breakage and labor |
+| M06 | Shell dry ears | [P03 rubbing board](../designs/P03-rubbing-board.md) or [P04 tubular sheller](../designs/P04-tubular-sheller.md) | Measure kernel recovery, breakage and labor |
 | M07 | Clean and grade | Interchangeable sieves over catch pan, hand sorting | Measure foreign material and good grain lost |
 | M08 | Store dry grain if needed | Sealed food-grade container after verified drying | Log moisture, lot and storage conditions |
 | M09 | Weigh and nixtamalize | Scale, labeled food-grade lime measure and heat-safe pot | Record grain, water, lime, temperature and cooking time |
@@ -29,7 +29,7 @@ This route starts with mature white-maize ears and ends with fresh masa. The fie
 - Hold suspect lots separately. Visible mold, odor or insect damage merits rejection or qualified assessment. Sorting and cooking cannot establish absence of mycotoxins.
 - Fresh masa is the endpoint. Dried masa flour and tortilla pressing are possible later extensions and are outside the initial acceptance scope.
 
-See the [downstream design queue](design-queue.md) for proposed fixture dimensions and interfaces.
+See the [engineering roadmap](engineering-roadmap.md) for design gates and deliverables. See the [downstream design queue](design-queue.md) for proposed fixture dimensions and interfaces.
 
 ## Later tool concepts
 

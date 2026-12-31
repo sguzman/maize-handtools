@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" role="img">
+<title>P04 replaceable tooth dimensions</title>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#17667c"/></marker></defs>
+<rect width="820" height="400" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#193044">
+<text x="24" y="30" font-size="21">P04 · Replaceable tooth</text>
+<text x="24" y="50" font-size="12" fill="#17667c">Prototype R0 · dimensions in mm</text>
+<text x="95" y="82" font-size="15">Working face</text>
+<rect x="100" y="113" width="100" height="120" fill="#f4d9a7" stroke="#193044" stroke-width="1.5"/>
+<path d="M125 113 V233 M175 113 V233" stroke="#193044" stroke-dasharray="4 4" fill="none"/>
+<g fill="white" stroke="#193044" stroke-width="1.5">
+<circle cx="150" cy="138" r="20"/><circle cx="150" cy="208" r="20"/>
+<circle cx="150" cy="138" r="11.25"/><circle cx="150" cy="208" r="11.25"/>
+</g>
+<g stroke="#17667c" stroke-width="1.2" fill="none">
+<path d="M100 113 V96 M200 113 V96 M100 100 H200" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M100 113 H75 M100 233 H75 M80 113 V233" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M170 138 H240 M170 208 H240 M235 138 V208" marker-start="url(#a)" marker-end="url(#a)"/>
+</g>
+<g font-size="13" fill="#17667c">
+<text x="150" y="95" text-anchor="middle">20</text>
+<text x="63" y="177">24</text>
+<text x="243" y="177">14</text>
+</g>
+<text x="95" y="263" font-size="13">2 × Ø4.5 through</text>
+<text x="95" y="283" font-size="13">90° countersink for M4 head</text>
+<text x="95" y="303" font-size="13">Head diameter up to 8</text>
+<text x="355" y="82" font-size="15">Tangential section</text>
+<path d="M380 205 H540 V197 L500 173 H420 Z" fill="#f4d9a7" stroke="#193044" stroke-width="1.6"/>
+<path d="M380 205 V231 M540 205 V231 M380 225 H540 M540 205 H565 M500 173 H565 M560 173 V205"
+ stroke="#17667c" stroke-width="1.2" fill="none" marker-start="url(#a)" marker-end="url(#a)"/>
+<g font-size="13" fill="#17667c"><text x="460" y="220" text-anchor="middle">20</text><text x="570" y="193">4</text></g>
+<text x="355" y="263" font-size="13">Flat mounting face against tube wall.</text>
+<text x="355" y="283" font-size="13">Crown width 10. Trailing end height 1.</text>
+<text x="355" y="303" font-size="13">Deburr all edges. Keep head flush.</text>
+<text x="24" y="370" font-size="12" fill="#17667c">Make 4 identical teeth. Orient ramps in the same rotational direction.</text>
+</g></svg>

@@ -44,3 +44,10 @@ Rib shape, friction, force and grain breakage need testing. The board may push k
 Begin with food-contact stock at least 280 × 90 × 15 mm. Machine the valleys to leave a 12 mm base and 3 mm ribs. Start with ±0.5 mm for overall dimensions and rib pitch. Use 5.5 mm clearance holes for the M5 bolts and match the countersink angle to the selected flush heads. Check the fastener manufacturer's dimensions before machining. Keep the bolt heads outside the rib field.
 
 Crossbars and clamps must fit the actual pan and bench. The drawing shows a nominal envelope and does not define a universal clamp interface. Inspect for deformation under a non-food test load before use.
+
+## 3D files
+
+- [Parametric board](../models/P03/board.scad)
+- [Board mesh](../models/P03/board.stl)
+
+The board mesh includes the bolt holes. The pan, clamps and crossbars remain fit-up components. See the [fabrication estimates](../docs/fabrication-estimates.md).

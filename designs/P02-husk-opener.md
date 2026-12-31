@@ -29,3 +29,10 @@ The wedge may be unnecessary on loose husks or ineffective on tightly wrapped ea
 ## Prototype fabrication notes
 
 Start with stock at least 150 × 32 × 24 mm. Keep the grip centered on the wedge axis. Taper the wedge in both width and thickness from the grip end toward the rounded tip. Use approximately ±1 mm on non-mating surfaces and preserve the blunt tip. Inspect for splits or stress whitening after each trial.
+
+## 3D files
+
+- [Parametric opener](../models/P02/opener.scad)
+- [Opener mesh](../models/P02/opener.stl)
+
+See the [fabrication estimates](../docs/fabrication-estimates.md).

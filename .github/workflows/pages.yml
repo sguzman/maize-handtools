@@ -21,7 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Check sources
-        run: python3 tools/check.py
+        run: |
+          python3 tools/check.py
+          python3 tools/check_meshes.py
+          python3 tools/cost_p04.py
       - name: Build site
         run: |
           python3 tools/build_site.py

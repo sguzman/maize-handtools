@@ -2,21 +2,23 @@
 
 ## Completed
 
-- Defined the mature white-maize-to-fresh-masa route and milestones M00–M14.
-- Drafted P01, P02 and P03 concept specifications and dimensioned SVG drawings.
-- Added food-handling precautions, a trial plan and a static site workflow.
+- Mapped the mature white-maize-to-fresh-masa process and documented the engineering gates in the [roadmap](engineering-roadmap.md).
+- Created P01–P03 concept drawings and parametric CAD with individual STL meshes.
+- Researched tubular shelling and created P04 R0 CAD, drawings, separate meshes and a cost worksheet.
+- Added material and tool estimates, fabrication notes and trial records.
 
 ## Pending
 
-- Measure actual local ears and establish baseline times and losses.
-- Review and fabricate field prototypes before trials.
-- Refine dimensions from measured results and develop later tools as needed.
-- Validate food-contact materials and the complete food process before consumption.
+- Measure local ears and compare hand work and commercial shellers.
+- Verify purchased stock and hardware, obtain a fabrication quote and review fit.
+- Build and inspect a non-food prototype before grain trials.
+- Record real costs, throughput, losses, comfort and cleaning time.
+- Develop later designs only after the relevant research and decision gates.
 
 ## Verification
 
-Local checks passed for Markdown links, SVG syntax and reproducibility, the site build, and generated site links. All four SVGs were rendered and visually inspected. No physical tests, manufacturing validation or remote deployment have been performed. GitHub Pages requires a published repository and an enabled Pages site.
+CAD export and mesh checks establish digital geometry only. No physical trial, manufacturing release or food-contact validation has been performed. Published Pages builds do not establish tool performance.
 
 ## Next action
 
-Measure a representative set of ears and record the size range and hand-processing baseline using the test plan. Use those measurements to revise P01 and P02 before fabrication.
+Measure at least 30 representative dry ears and their cores. Use the observed range to decide whether the P04 opening fits before paying for machining.

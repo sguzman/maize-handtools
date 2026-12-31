@@ -2,7 +2,7 @@
 
 Open design workspace for one-person harvesting and processing of white maize into fresh masa. The first designs address removing ears, opening husks, and shelling dry ears by hand.
 
-**Status** — Concept drawings only. No tool has been fabricated or tested. Dimensions are starting values in millimetres, subject to measurement and revision.
+**Status** — Experimental designs with editable CAD, meshes and drawings. No tool has been fabricated or tested. Dimensions are starting values in millimetres, subject to measurement and revision.
 
 ## Start here
 
@@ -10,6 +10,10 @@ Open design workspace for one-person harvesting and processing of white maize in
 - [P01 ear grip](designs/P01-ear-grip.md)
 - [P02 husk opener](designs/P02-husk-opener.md)
 - [P03 rubbing board](designs/P03-rubbing-board.md)
+- [P04 tubular sheller](designs/P04-tubular-sheller.md)
+- [Engineering roadmap](docs/engineering-roadmap.md)
+- [P04 cost worksheet](docs/P04-cost.md)
+- [Earlier fabrication estimates](docs/fabrication-estimates.md)
 - [Test plan](docs/testing.md)
 - [Food handling and safety](docs/safety.md)
 - [Downstream design queue](docs/design-queue.md)
@@ -47,9 +51,16 @@ Run `python3 tools/check.py` and `python3 tools/build_site.py`. Then run `python
 | P01 | Grip and detach a husked ear | Concept, untested |
 | P02 | Open loosened husk leaves | Concept, untested |
 | P03 | Rub kernels from dry ears | Concept, untested |
+| P04 | Test a researched tubular sheller mechanism | R0 CAD and cost worksheet, untested |
 
-No manufacturing release or food-contact certification is implied. See each drawing and test plan before making a prototype.
+The [engineering roadmap](docs/engineering-roadmap.md) tracks research, fabrication, costs and validation for the complete process. No manufacturing release or food-contact certification is implied. See each drawing and test plan before making a prototype.
 
 ## License
 
 No license has been selected. Public visibility alone does not grant reuse rights. Choose a suitable hardware and documentation license before inviting reuse.
+
+## CAD and fabrication
+
+The [engineering roadmap](docs/engineering-roadmap.md) records the full process, design gates and remaining work. P01–P04 have editable OpenSCAD files and exported STL meshes in their design pages. P04 includes a [fabrication dossier](designs/P04-tubular-sheller.md) and [cost worksheet](docs/P04-cost.md).
+
+Run `python3 tools/check_meshes.py` for basic mesh checks and `python3 tools/cost_p04.py` to recalculate the P04 estimate. To regenerate meshes with OpenSCAD, run `sh tools/export_models.sh`. The board export can take about a minute. Mesh checks do not establish strength, food safety or field effectiveness.
