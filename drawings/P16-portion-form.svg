@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img">
+<title>P16 · Lift-off portion form</title>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#17667c"/></marker></defs>
+<rect width="920" height="500" fill="white"/>
+<g font-family="Arial,sans-serif">
+<text x="24" y="30" font-size="21" fill="#193044">P16 · Lift-off portion form</text>
+<text x="24" y="51" font-size="12" fill="#17667c">R0 · dimensions in mm · untested</text>
+<text x="70" y="82" font-size="15" fill="#193044">Plan</text>
+<rect x="100" y="110" width="400" height="280" rx="24" fill="#dcebf0" stroke="#193044" stroke-width="1.4"/>
+<rect x="180" y="170" width="240" height="160" rx="16" fill="white" stroke="#193044" stroke-width="1.4"/>
+<line x1="100" y1="390" x2="100" y2="434" stroke="#193044" stroke-width="1.2"/>
+<line x1="500" y1="390" x2="500" y2="434" stroke="#193044" stroke-width="1.2"/>
+<line x1="100" y1="430" x2="500" y2="430" stroke="#17667c" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="288.0" y="424" font-size="13" fill="#17667c">100</text>
+<text x="560" y="115" font-size="14" fill="#193044">Frame 100 × 70 × 20</text>
+<text x="560" y="145" font-size="14" fill="#193044">Opening 60 × 40 · R4</text>
+<text x="560" y="175" font-size="14" fill="#193044">Base 100 × 70 × 6</text>
+<text x="560" y="205" font-size="14" fill="#193044">Nominal 47.73 mL</text>
+<text x="560" y="235" font-size="14" fill="#193044">Weigh portions to calibrate</text>
+<text x="560" y="265" font-size="14" fill="#193044">Lift frame vertically</text>
+</g></svg>

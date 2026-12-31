@@ -49,7 +49,14 @@ This is the complete initial work breakdown. Later designs remain planned until 
 | P07 | R0 grip CAD, drawing and cost worksheet | Check crate compatibility and grip retention later |
 | P08 | R0 CAD, drawing and cost worksheet | Check insert retention and cleaning later |
 | P09 | R0 CAD, cut list, drawings and cost worksheet | Assess site anchoring, tray fit and drying performance later |
-| P10–P17 | Planned | Research, size, select materials, price and model remaining fixtures |
+| P10 | R0 screen frame CAD and cost worksheet | Select apertures from measured grain and debris |
+| P11 | R0 riser CAD and cost worksheet | Assess actual bins, support and moisture |
+| P12 | R0 cold board CAD and equipment worksheet | Select a tested recipe and rated cooking equipment |
+| P13 | R0 stainless cradle CAD and cost worksheet | Assess welds, anchors, fit and safe handling |
+| P14 | R0 mill mount CAD and cost worksheet | Check actual mill clamp and bench loads |
+| P15 | R0 water cup CAD and cost worksheet | Calibrate volume by mass |
+| P16 | R0 portion form CAD and cost worksheet | Measure portion mass and release |
+| P17 | R0 clean rack CAD and cost worksheet | Assess weld finish and waste handling |
 
 ## Cost and procurement rules
 
@@ -59,4 +66,4 @@ For each design, separate material consumed, cash needed for minimum purchase le
 
 Measure total labor per kilogram of recovered grain and fresh masa, with moisture states recorded. Include setup, cleaning, rework and losses. Track elapsed time separately for drying and steeping. Compare capital and operating costs at the user's batch size. A design earns adoption only after a safe, repeatable trial shows a worthwhile benefit.
 
-Physical stress testing is deferred. The [future validation plan](validation-plan.md) records the evidence required before performance or strength claims. Continue the remaining digital designs while that work is deferred.
+All initial milestones have digital design records. Physical stress testing is deferred. The [future validation plan](validation-plan.md) records the evidence required before performance or strength claims. Continue the remaining digital designs while that work is deferred.

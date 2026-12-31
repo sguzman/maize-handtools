@@ -165,3 +165,161 @@ d.text(715,424,"Rear x=19, 981")
 d.text(715,448,"Ends y=19, 581")
 d.text(715,472,"See cut list for sizes")
 d.save("P09-rack-plan.svg")
+
+d=Sheet("P10 · Interchangeable screen frame",575)
+d.text(70,82,"Plan · one ring",15)
+s=1.35
+X=lambda x:70+s*x
+Y=lambda y:510-s*y
+d.rect(X(0),Y(300),400*s,300*s)
+d.rect(X(30),Y(270),340*s,240*s,"white")
+for x in [50,150,250,350]:
+    for y in [10,290]: d.circle(X(x),Y(y),3)
+for x in [10,390]:
+    for y in [100,200]: d.circle(X(x),Y(y),3)
+d.hd(X(0),X(400),550,Y(0),Y(0),"400")
+d.text(640,112,"Ring 400 × 300 × 8")
+d.text(640,142,"Opening 340 × 240")
+d.text(640,172,"12 × Ø4.5 holes")
+d.text(640,202,"Mesh 370 × 270")
+d.text(640,232,"Clamp between rings")
+d.text(640,262,"2 rings per screen")
+d.text(640,292,"See design for centers")
+d.text(640,355,"Pan is purchased")
+d.text(640,385,"Verify rim support")
+d.save("P10-screen-frame.svg")
+
+d=Sheet("P11 · Storage riser",480)
+d.text(70,82,"Plan",15)
+s=.7
+X=lambda x:70+s*x
+Y=lambda y:405-s*y
+for y in [0,51,102,153,204,255,306,360]: d.rect(X(0),Y(y+40),800*s,40*s)
+d.hd(X(0),X(800),440,Y(0),Y(0),"800")
+d.text(665,112,"Slats 800 × 40 × 20")
+d.text(665,142,"8 slats · 11–14 gaps")
+d.text(665,172,"Depth 400")
+d.text(665,202,"Top z=120")
+d.text(665,252,"Bins Ø336 nominal")
+d.text(665,282,"Two bins · centers 200, 600")
+d.text(665,312,"Check actual bases")
+d.text(70,82,"Plan",15)
+d.save("P11-storage-riser.svg")
+
+d=Sheet("P12 · Cold dosing board",555)
+d.text(70,82,"Plan",15)
+s=1.8
+X=lambda x:70+s*x
+Y=lambda y:490-s*y
+d.rect(X(0),Y(220),300*s,220*s,FILL,11)
+d.circle(X(65),Y(110),75*s/2)
+d.circle(X(205),Y(110),95*s/2)
+d.hd(X(0),X(300),520,Y(0),Y(0),"300")
+d.text(650,120,"Board 300 × 220 × 12")
+d.text(650,150,"Pockets 4 deep")
+d.text(650,180,"Ø75 at (65,110)")
+d.text(650,210,"Ø95 at (205,110)")
+d.text(650,250,"Sealed containers only")
+d.text(650,280,"Scale stays separate")
+d.text(650,310,"Keep away from heat")
+d.save("P12-cold-dosing-board.svg")
+
+d=Sheet("P13 · Stainless drain cradle",600)
+d.text(70,82,"Plan",15)
+s=.85
+X=lambda x:70+s*x
+Y=lambda y:450-s*y
+d.rect(X(0),Y(400),400*s,400*s)
+d.circle(X(200),Y(200),135*s,"white")
+d.hd(X(0),X(400),492,Y(0),Y(0),"400")
+d.text(450,115,"Top plate 400 × 400 × 3")
+d.text(450,145,"Opening Ø270 centered")
+d.text(450,175,"4 legs · 25 square tube")
+d.text(450,205,"Wall 2 · length 160")
+d.text(450,235,"Feet 50 × 50 × 3")
+d.text(450,265,"8 triangular gussets")
+d.text(450,295,"Gussets 40 × 40 × 3")
+d.text(450,335,"Pan ≤300 × 300 × 55")
+d.text(450,365,"Basket body Ø≤260")
+d.text(450,395,"Rim Ø≥300 and ≤390")
+d.text(70,535,"Overall height 166. Anchor feet to a suitable bench.",13,DIM)
+d.text(70,561,"Pan and basket dimensions are fit targets. Confirm actual equipment.",13,DIM)
+d.save("P13-drain-cradle.svg")
+
+d=Sheet("P14 · Mill mounting board",550)
+d.text(70,82,"Plan · front edge at y=0",15)
+s=1.05
+X=lambda x:70+s*x
+Y=lambda y:420-s*y
+d.rect(X(0),Y(300),500*s,300*s,FILL,6)
+d.rect(X(0),Y(80),500*s,80*s,"none",0,True)
+d.rect(X(200),Y(70),100*s,70*s,"none",0,True)
+for x in [25,475]:
+    for y in [110,270]: d.circle(X(x),Y(y),4.5*s)
+for x in [210,290]:
+    for y in [10,60]: d.circle(X(x),Y(y),2.75*s)
+d.hd(X(0),X(500),462,Y(0),Y(0),"500")
+d.text(630,112,"Board 500 × 300 × 25")
+d.text(630,142,"Bench edge at y=80")
+d.text(630,172,"4 × Ø9 bench holes")
+d.text(630,202,"4 × Ø5.5 plate holes")
+d.text(630,232,"Backing plate 100 × 70 × 3")
+d.text(630,262,"Mill clamps at front")
+d.text(630,292,"Verify jaw reach and fit")
+d.text(70,515,"Bench attachment and clamp fit require an actual mill and bench assessment.",13,DIM)
+d.save("P14-mill-mount.svg")
+
+d=Sheet("P15 · Water dosing cup",500)
+d.text(70,82,"Plan",15)
+s=3.8
+X=lambda x:175+s*x
+Y=lambda y:220-s*y
+d.circle(X(0),Y(0),25*s,FILL)
+d.rect(X(22),Y(8),91*s,16*s,FILL,25)
+d.circle(X(0),Y(0),20*s,"white")
+d.text(655,120,"Bore Ø40")
+d.text(655,150,"Outer Ø50")
+d.text(655,180,"Height 45")
+d.text(655,210,"Bottom 5")
+d.text(655,240,"Nominal 50.27 mL")
+d.text(70,365,"Section through cup",15)
+d.rect(100,385,110,99,FILL)
+d.rect(111,385,88,88,"white")
+d.text(340,415,"Bore depth 40")
+d.text(340,445,"Calibrate with water by mass")
+d.save("P15-water-cup.svg")
+
+d=Sheet("P16 · Lift-off portion form",500)
+d.text(70,82,"Plan",15)
+s=4
+X=lambda x:100+s*x
+Y=lambda y:390-s*y
+d.rect(X(0),Y(70),100*s,70*s,FILL,24)
+d.rect(X(20),Y(55),60*s,40*s,"white",16)
+d.hd(X(0),X(100),430,Y(0),Y(0),"100")
+d.text(560,115,"Frame 100 × 70 × 20")
+d.text(560,145,"Opening 60 × 40 · R4")
+d.text(560,175,"Base 100 × 70 × 6")
+d.text(560,205,"Nominal 47.73 mL")
+d.text(560,235,"Weigh portions to calibrate")
+d.text(560,265,"Lift frame vertically")
+d.save("P16-portion-form.svg")
+
+d=Sheet("P17 · Clean utensil rack",560)
+d.text(70,82,"Plan · rod centerlines",15)
+s=1.7
+X=lambda x:85+s*x
+Y=lambda y:465-s*y
+for y in [0,40,110,180,220]: d.line(X(0),Y(y),X(300),Y(y))
+for x in [0,30,90,150,210,270,300]: d.line(X(x),Y(0),X(x),Y(220))
+for x in [30,90,150,210,270]:
+    for y in [40,110,180]: d.circle(X(x),Y(y),5,FILL)
+d.hd(X(0),X(300),505,Y(0),Y(0),"300")
+d.text(650,115,"Width 220 centerline")
+d.text(650,145,"All rods Ø6")
+d.text(650,175,"15 pegs · 100 long")
+d.text(650,205,"4 feet · 18 long")
+d.text(650,235,"Weld and finish smooth")
+d.text(650,265,"Use clean catch pan")
+d.text(650,295,"Keep waste separate")
+d.save("P17-clean-rack.svg")

@@ -26,6 +26,7 @@ Open design workspace for one-person harvesting and processing of white maize in
 - [Food handling and safety](docs/safety.md)
 - [Downstream design queue](docs/design-queue.md)
 - [Sources and assumptions](docs/sources.md)
+- [System planning](docs/system-planning.md)
 - [Project state](docs/state.md)
 - [Publishing the site](docs/publishing.md)
 
@@ -65,6 +66,14 @@ Run `python3 tools/check.py` and `python3 tools/build_site.py`. Then run `python
 | P07 | Carry ears in a ventilated crate | R0 optional grip and purchased crate, untested |
 | P08 | Inspect and separate material | R0 CAD and cost worksheet, untested |
 | P09 | Dry ears on sheltered ventilated trays | R0 CAD and cost worksheet, untested |
+| [P10](designs/P10-cleaning-screens.md) | Screen grain and debris | R0, untested |
+| [P11](designs/P11-storage-riser.md) | Raise dry grain bins | R0, untested |
+| [P12](designs/P12-cold-cooking-station.md) | Weigh and cook nixtamal | R0, untested |
+| [P13](designs/P13-drain-station.md) | Support draining | R0, untested |
+| [P14](designs/P14-wet-mill-station.md) | Mount a wet mill | R0, untested |
+| [P15](designs/P15-water-dosing-cup.md) | Measure mixing water | R0, untested |
+| [P16](designs/P16-portion-form.md) | Portion masa | R0, untested |
+| [P17](designs/P17-wash-waste-station.md) | Wash, dry and segregate waste | R0, untested |
 
 The [engineering roadmap](docs/engineering-roadmap.md) tracks research, fabrication, costs and validation for the complete process. No manufacturing release or food-contact certification is implied. See each drawing and test plan before making a prototype.
 
@@ -74,10 +83,10 @@ No license has been selected. Public visibility alone does not grant reuse right
 
 ## CAD and fabrication
 
-The [engineering roadmap](docs/engineering-roadmap.md) records the full process, design gates and remaining work. P01–P06 have editable OpenSCAD files and exported STL meshes in their design pages. P04 includes a [fabrication dossier](designs/P04-tubular-sheller.md) and [cost worksheet](docs/P04-cost.md).
+The [engineering roadmap](docs/engineering-roadmap.md) records the full process, design gates and remaining work. P01–P17 have editable OpenSCAD files and exported STL meshes in their design pages. P04 includes a [fabrication dossier](designs/P04-tubular-sheller.md) and [cost worksheet](docs/P04-cost.md).
 
 Run `python3 tools/check_meshes.py` for basic mesh checks and `python3 tools/cost_p04.py` to recalculate the P04 estimate. To regenerate meshes with OpenSCAD, run `sh tools/export_models.sh`. The board export can take about a minute. Mesh checks do not establish strength, food safety or field effectiveness.
 
 P05 and P06 also include nominal DXF cutting profiles. Run `python3 tools/cost_field.py` for their cost ranges and `python3 tools/check_field_profiles.py` for profile bounds.
 
-P07–P09 include editable CAD, dimensioned drawings and a [station cost worksheet](docs/station-costs.md). P09 uses purchased food-contact trays. Run `python3 tools/cost_stations.py` to recalculate costs.
+P07–P17 include editable CAD, dimensioned drawings and a [station cost worksheet](docs/station-costs.md). P09 uses purchased food-contact trays. Run `python3 tools/cost_stations.py` to recalculate costs.

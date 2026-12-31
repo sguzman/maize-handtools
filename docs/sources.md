@@ -34,3 +34,11 @@ Consult a qualified food-safety professional for a process intended for sale. Re
 - [WHO mycotoxins](https://www.who.int/news-room/fact-sheets/detail/mycotoxins) describes visual inspection and prevention measures. Visual sorting cannot certify a lot.
 - [NOM-251-SSA1-2009](https://dof.gob.mx/normasOficiales/3980/salud.htm) sets out Mexican food hygiene practices. Assess applicability for the intended operation.
 - [E4 Solutions crates](https://e4solutions.com.mx/cajas-de-plastico/agricolas/), [Home Depot México pine](https://www.homedepot.com.mx/p/tabla-de-pino-cepillado-2-x-2-x-8-440055-440055) and [Healthy Living Wares mesh trays](https://hlw.com.mx/products/charola-acero-inoxidable-p-deshidratador-excalibur-ss-tray) provide price references. See [station costs](station-costs.md) for limitations.
+
+## Processing stations
+
+- [FAO grain cleaning](https://www.fao.org/4/t0522e/t0522e0b.htm) describes choosing screens for impurities and grain.
+- [FAO lime cooking](https://www.fao.org/4/t0395e/T0395E05.htm) describes nixtamalization and variation in conditions.
+- [CORONA mill manual](https://coronamill.com/img/Corona%20Mill%20Manual.pdf) describes bench clamping and collection. Follow the manual for the actual mill.
+- [Victoria mill listing](https://ferrepat.com/articulos-de-cocina/molino-de-nixtamal-6507) provides the P14 price reference. [NIOSH](https://www.cdc.gov/NIOSH/NPG/npgd0092.html) describes calcium hydroxide exposure hazards.
+- [Disomex food bins](https://www.disomex.com/product-page/cubeta-20l-con-tapa-y-asa-m) provide a P11 dimensional and price reference.

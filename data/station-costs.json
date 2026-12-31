@@ -3,39 +3,568 @@
   "date": "2026-12-31",
   "P07": {
     "items": [
-      {"name": "California crate reference", "qty": 1, "low": 137.39, "high": 137.39, "basis": "listed"},
-      {"name": "HDPE offcuts, two blocks", "qty": 1, "low": 40, "high": 160, "basis": "allowance"},
-      {"name": "M4 x 25 screws", "qty": 8, "low": 3, "high": 10, "basis": "allowance"},
-      {"name": "M4 hex nuts", "qty": 8, "low": 2, "high": 6, "basis": "allowance"},
-      {"name": "Consumables", "qty": 1, "low": 10, "high": 30, "basis": "allowance"}
+      {
+        "name": "California crate reference",
+        "qty": 1,
+        "low": 137.39,
+        "high": 137.39,
+        "basis": "listed"
+      },
+      {
+        "name": "HDPE offcuts, two blocks",
+        "qty": 1,
+        "low": 40,
+        "high": 160,
+        "basis": "allowance"
+      },
+      {
+        "name": "M4 x 25 screws",
+        "qty": 8,
+        "low": 3,
+        "high": 10,
+        "basis": "allowance"
+      },
+      {
+        "name": "M4 hex nuts",
+        "qty": 8,
+        "low": 2,
+        "high": 6,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 10,
+        "high": 30,
+        "basis": "allowance"
+      }
     ],
-    "hours": [1, 2], "rate": [150, 350]
+    "hours": [
+      1,
+      2
+    ],
+    "rate": [
+      150,
+      350
+    ]
   },
   "P08": {
     "items": [
-      {"name": "Food-contact HDPE base and rail offcuts", "qty": 1, "low": 160, "high": 600, "basis": "allowance"},
-      {"name": "M5 blind inserts", "qty": 12, "low": 6, "high": 20, "basis": "allowance"},
-      {"name": "M5 x 20 countersunk screws", "qty": 12, "low": 2, "high": 6, "basis": "allowance"},
-      {"name": "Covered reject container", "qty": 1, "low": 40, "high": 120, "basis": "allowance"},
-      {"name": "Consumables", "qty": 1, "low": 10, "high": 30, "basis": "allowance"}
+      {
+        "name": "Food-contact HDPE base and rail offcuts",
+        "qty": 1,
+        "low": 160,
+        "high": 600,
+        "basis": "allowance"
+      },
+      {
+        "name": "M5 blind inserts",
+        "qty": 12,
+        "low": 6,
+        "high": 20,
+        "basis": "allowance"
+      },
+      {
+        "name": "M5 x 20 countersunk screws",
+        "qty": 12,
+        "low": 2,
+        "high": 6,
+        "basis": "allowance"
+      },
+      {
+        "name": "Covered reject container",
+        "qty": 1,
+        "low": 40,
+        "high": 120,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 10,
+        "high": 30,
+        "basis": "allowance"
+      }
     ],
-    "hours": [1, 3], "rate": [150, 350]
+    "hours": [
+      1,
+      3
+    ],
+    "rate": [
+      150,
+      350
+    ]
   },
   "P09": {
     "items": [
-      {"name": "Pine 41.5 x 41.5 x 2440 stock", "qty": 8, "low": 89, "high": 89, "basis": "listed"},
-      {"name": "Excalibur SS-TRAY", "qty": 4, "low": 512, "high": 512, "basis": "listed"},
-      {"name": "Wedge stock", "qty": 1, "low": 120, "high": 300, "basis": "allowance"},
-      {"name": "25 x 2 steel strap stock, 6 m", "qty": 1, "low": 150, "high": 350, "basis": "allowance"},
-      {"name": "Roof sheet", "qty": 1, "low": 250, "high": 600, "basis": "allowance"},
-      {"name": "Rail brackets", "qty": 16, "low": 15, "high": 40, "basis": "allowance"},
-      {"name": "M6 bolt sets", "qty": 12, "low": 8, "high": 20, "basis": "allowance"},
-      {"name": "2 mm spacers", "qty": 6, "low": 3, "high": 10, "basis": "allowance"},
-      {"name": "Wedge brackets, structural screws and roof fixings", "qty": 1, "low": 150, "high": 450, "basis": "allowance"},
-      {"name": "Site anchors", "qty": 1, "low": 100, "high": 500, "basis": "allowance"},
-      {"name": "Timber finish", "qty": 1, "low": 60, "high": 200, "basis": "allowance"},
-      {"name": "Consumables", "qty": 1, "low": 40, "high": 120, "basis": "allowance"}
+      {
+        "name": "Pine 41.5 x 41.5 x 2440 stock",
+        "qty": 8,
+        "low": 89,
+        "high": 89,
+        "basis": "listed"
+      },
+      {
+        "name": "Excalibur SS-TRAY",
+        "qty": 4,
+        "low": 512,
+        "high": 512,
+        "basis": "listed"
+      },
+      {
+        "name": "Wedge stock",
+        "qty": 1,
+        "low": 120,
+        "high": 300,
+        "basis": "allowance"
+      },
+      {
+        "name": "25 x 2 steel strap stock, 6 m",
+        "qty": 1,
+        "low": 150,
+        "high": 350,
+        "basis": "allowance"
+      },
+      {
+        "name": "Roof sheet",
+        "qty": 1,
+        "low": 250,
+        "high": 600,
+        "basis": "allowance"
+      },
+      {
+        "name": "Rail brackets",
+        "qty": 16,
+        "low": 15,
+        "high": 40,
+        "basis": "allowance"
+      },
+      {
+        "name": "M6 bolt sets",
+        "qty": 12,
+        "low": 8,
+        "high": 20,
+        "basis": "allowance"
+      },
+      {
+        "name": "2 mm spacers",
+        "qty": 6,
+        "low": 3,
+        "high": 10,
+        "basis": "allowance"
+      },
+      {
+        "name": "Wedge brackets, structural screws and roof fixings",
+        "qty": 1,
+        "low": 150,
+        "high": 450,
+        "basis": "allowance"
+      },
+      {
+        "name": "Site anchors",
+        "qty": 1,
+        "low": 100,
+        "high": 500,
+        "basis": "allowance"
+      },
+      {
+        "name": "Timber finish",
+        "qty": 1,
+        "low": 60,
+        "high": 200,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 40,
+        "high": 120,
+        "basis": "allowance"
+      }
     ],
-    "hours": [4, 8], "rate": [150, 350]
+    "hours": [
+      4,
+      8
+    ],
+    "rate": [
+      150,
+      350
+    ]
+  },
+  "P10": {
+    "items": [
+      {
+        "name": "Food-contact HDPE ring blanks",
+        "qty": 4,
+        "low": 60,
+        "high": 200,
+        "basis": "allowance"
+      },
+      {
+        "name": "Food-contact mesh sheets",
+        "qty": 2,
+        "low": 40,
+        "high": 180,
+        "basis": "allowance"
+      },
+      {
+        "name": "M4 fastener sets",
+        "qty": 24,
+        "low": 5,
+        "high": 15,
+        "basis": "allowance"
+      },
+      {
+        "name": "Compatible catch pan",
+        "qty": 1,
+        "low": 100,
+        "high": 400,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 15,
+        "high": 50,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      2,
+      4
+    ],
+    "rate": [
+      150,
+      350
+    ]
+  },
+  "P11": {
+    "items": [
+      {
+        "name": "Pine 41.5 x 41.5 x 2440 stock",
+        "qty": 4,
+        "low": 89,
+        "high": 89,
+        "basis": "listed"
+      },
+      {
+        "name": "20 L food bins",
+        "qty": 2,
+        "low": 222,
+        "high": 222,
+        "basis": "listed"
+      },
+      {
+        "name": "Rated brackets",
+        "qty": 8,
+        "low": 15,
+        "high": 40,
+        "basis": "allowance"
+      },
+      {
+        "name": "Screws and finish",
+        "qty": 1,
+        "low": 80,
+        "high": 250,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 20,
+        "high": 60,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      2,
+      4
+    ],
+    "rate": [
+      150,
+      350
+    ]
+  },
+  "P12": {
+    "items": [
+      {
+        "name": "Food-contact HDPE board offcut",
+        "qty": 1,
+        "low": 40,
+        "high": 180,
+        "basis": "allowance"
+      },
+      {
+        "name": "Closed dosing containers",
+        "qty": 2,
+        "low": 20,
+        "high": 70,
+        "basis": "allowance"
+      },
+      {
+        "name": "Small scale",
+        "qty": 1,
+        "low": 150,
+        "high": 600,
+        "basis": "allowance"
+      },
+      {
+        "name": "Batch scale",
+        "qty": 1,
+        "low": 200,
+        "high": 800,
+        "basis": "allowance"
+      },
+      {
+        "name": "Rated pot and lid",
+        "qty": 1,
+        "low": 400,
+        "high": 1600,
+        "basis": "allowance"
+      },
+      {
+        "name": "Rated heat source",
+        "qty": 1,
+        "low": 500,
+        "high": 2500,
+        "basis": "allowance"
+      },
+      {
+        "name": "Thermometer",
+        "qty": 1,
+        "low": 100,
+        "high": 500,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 10,
+        "high": 40,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      0.5,
+      1.5
+    ],
+    "rate": [
+      150,
+      350
+    ]
+  },
+  "P13": {
+    "items": [
+      {
+        "name": "304 plate offcuts",
+        "qty": 1,
+        "low": 500,
+        "high": 1600,
+        "basis": "allowance"
+      },
+      {
+        "name": "304 square tube offcut",
+        "qty": 1,
+        "low": 150,
+        "high": 500,
+        "basis": "allowance"
+      },
+      {
+        "name": "Bench anchors",
+        "qty": 4,
+        "low": 15,
+        "high": 60,
+        "basis": "allowance"
+      },
+      {
+        "name": "Basket and catch pan",
+        "qty": 1,
+        "low": 250,
+        "high": 1000,
+        "basis": "allowance"
+      },
+      {
+        "name": "Welding consumables and finish",
+        "qty": 1,
+        "low": 150,
+        "high": 500,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      3,
+      7
+    ],
+    "rate": [
+      250,
+      600
+    ]
+  },
+  "P14": {
+    "items": [
+      {
+        "name": "Plywood board and sealant",
+        "qty": 1,
+        "low": 80,
+        "high": 250,
+        "basis": "allowance"
+      },
+      {
+        "name": "304 backing plate offcut",
+        "qty": 1,
+        "low": 40,
+        "high": 180,
+        "basis": "allowance"
+      },
+      {
+        "name": "M5 and M8 hardware",
+        "qty": 1,
+        "low": 60,
+        "high": 200,
+        "basis": "allowance"
+      },
+      {
+        "name": "Victoria 11548R manual mill",
+        "qty": 1,
+        "low": 589,
+        "high": 589,
+        "basis": "listed"
+      },
+      {
+        "name": "Food-contact bowls",
+        "qty": 2,
+        "low": 50,
+        "high": 200,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 15,
+        "high": 50,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      1,
+      3
+    ],
+    "rate": [
+      150,
+      350
+    ]
+  },
+  "P15": {
+    "items": [
+      {
+        "name": "Food-contact HDPE block",
+        "qty": 1,
+        "low": 80,
+        "high": 350,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 10,
+        "high": 30,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      1.5,
+      3
+    ],
+    "rate": [
+      150,
+      350
+    ]
+  },
+  "P16": {
+    "items": [
+      {
+        "name": "Food-contact HDPE offcuts",
+        "qty": 1,
+        "low": 50,
+        "high": 220,
+        "basis": "allowance"
+      },
+      {
+        "name": "Food-contact scraper",
+        "qty": 1,
+        "low": 30,
+        "high": 100,
+        "basis": "allowance"
+      },
+      {
+        "name": "Covered container",
+        "qty": 1,
+        "low": 40,
+        "high": 120,
+        "basis": "allowance"
+      },
+      {
+        "name": "Consumables",
+        "qty": 1,
+        "low": 10,
+        "high": 30,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      1,
+      2
+    ],
+    "rate": [
+      150,
+      350
+    ]
+  },
+  "P17": {
+    "items": [
+      {
+        "name": "304 stainless rod 6 mm x 6 m",
+        "qty": 1,
+        "low": 150,
+        "high": 500,
+        "basis": "allowance"
+      },
+      {
+        "name": "Wash and rinse basins",
+        "qty": 2,
+        "low": 80,
+        "high": 300,
+        "basis": "allowance"
+      },
+      {
+        "name": "Clean drip pan",
+        "qty": 1,
+        "low": 100,
+        "high": 400,
+        "basis": "allowance"
+      },
+      {
+        "name": "Compatible waste container",
+        "qty": 1,
+        "low": 100,
+        "high": 400,
+        "basis": "allowance"
+      },
+      {
+        "name": "Welding and finishing consumables",
+        "qty": 1,
+        "low": 100,
+        "high": 350,
+        "basis": "allowance"
+      }
+    ],
+    "hours": [
+      2,
+      5
+    ],
+    "rate": [
+      250,
+      600
+    ]
   }
 }

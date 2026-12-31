@@ -1,31 +1,17 @@
-# Downstream design queue
+# Design index
 
-These are candidate fixtures and equipment interfaces. P07–P09 now have separate R0 design pages and cost worksheets. Later dimensions are estimates for layout work. No capacity has been validated.
+The initial digital design register covers the complete route. Each linked page contains the mechanism, dimensions, materials, fabrication tools and remaining uncertainties.
 
-## M02, M04 and M05
+| Stage | Designs |
+| --- | --- |
+| Harvest | [P01 ear grip](../designs/P01-ear-grip.md), [P06 ear-grip pliers](../designs/P06-ear-grip-pliers.md) |
+| Receive | [P07 crate grip](../designs/P07-crate-grip.md) |
+| Husk | [P02 opener](../designs/P02-husk-opener.md), [P05 palm husker](../designs/P05-palm-husker.md) |
+| Inspect and dry | [P08 sorting tray](../designs/P08-sorting-tray.md), [P09 drying rack](../designs/P09-drying-rack.md) |
+| Shell | [P03 rubbing board](../designs/P03-rubbing-board.md), [P04 tubular sheller](../designs/P04-tubular-sheller.md) |
+| Clean and store | [P10 screens](../designs/P10-cleaning-screens.md), [P11 storage riser](../designs/P11-storage-riser.md) |
+| Cook and drain | [P12 cooking station](../designs/P12-cold-cooking-station.md), [P13 drain cradle](../designs/P13-drain-station.md) |
+| Grind and mix | [P14 mill station](../designs/P14-wet-mill-station.md), [P15 water cup](../designs/P15-water-dosing-cup.md) |
+| Portion and clean | [P16 portion form](../designs/P16-portion-form.md), [P17 wash and waste station](../designs/P17-wash-waste-station.md) |
 
-See [P07](../designs/P07-crate-grip.md), [P08](../designs/P08-sorting-tray.md) and [P09](../designs/P09-drying-rack.md) for the current designs. The earlier tote and tray dimensions have been superseded by the R0 layout.
-
-## M07 — screen stack
-
-Use two removable food-contact screens over a 400 × 300 mm catch pan. Select openings after measuring the local kernels and typical debris. Test each screen separately for good-grain loss and blockage. Keep the pan low enough for comfortable handling.
-
-## M08 — storage station
-
-Use labeled food-grade containers on a dry raised shelf. Select container volume from measured bulk density and batch size. Verify moisture before sealing. Log lot, date and condition. Provide a separate location for held lots.
-
-## M09 and M10 — cooking and draining station
-
-Use a commercial heat-rated pot and matching perforated insert. Size them for the weighed batch plus water and adequate headspace. Place the pot on a stable heat-safe surface with a nearby supported draining position. Use a scale and labeled food-grade lime container. Follow a tested recipe and record its actual times and temperatures. Plan safe handling before lifting any hot insert.
-
-## M11 — wet mill station
-
-Select a commercial hand-cranked mill rated for wet nixtamal. Fit it to a stable bench using the manufacturer's mounting instructions. Put a washable receiving bowl below the outlet and a separate feed bowl within reach. Measure crank effort, feed rate and grind texture. Record the mill model and gap setting where available.
-
-## M12 and M13 — mixing and portioning
-
-Use a removable washable bowl, a scale and a measured water dispenser. Start with a bowl large enough to mix one batch without spilling. Record each water addition. Use a washable scoop to portion into covered containers and weigh a sample of portions.
-
-## M14 — cleaning and wastewater
-
-Provide separate dirty and clean areas, a wash basin and a drying rack. Use a compatible labeled container for alkaline liquid. Match cleaning methods to the materials and follow local disposal guidance. Record cleaning labor as part of each batch.
+See the [roadmap](engineering-roadmap.md) for design gates and [future validation](validation-plan.md) for work deferred until testing is requested.

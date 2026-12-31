@@ -1,9 +1,9 @@
-"""Calculate P07–P09 planning costs from purchased quantities and labor ranges."""
+"""Calculate P07–P17 planning costs from purchased quantities and labor ranges."""
 from pathlib import Path
 import json
 
 data = json.loads((Path(__file__).resolve().parents[1] / "data/station-costs.json").read_text())
-for name in ("P07", "P08", "P09"):
+for name in tuple(f"P{i:02}" for i in range(7, 18)):
     spec = data[name]
     for item in spec["items"]:
         assert item["qty"] > 0 and 0 <= item["low"] <= item["high"]

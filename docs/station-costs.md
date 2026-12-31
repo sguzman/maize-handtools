@@ -66,3 +66,115 @@ Materials total 3,984–6,220. Shop time is assumed at 4–8 hours at 150–350 
 ## Exclusions and decision
 
 Shipping, local delivery, extra stock due to defects, specialist structural review and failed parts are excluded. Listed prices may change. Taxes are included only where the supplier explicitly states this. The estimates do not include a moisture meter, labor for operating the equipment or future repairs. Obtain a site-specific anchor and roof fixing specification before building P09.
+
+## P10–P17
+
+Listed prices are Mexican reference prices checked on 31 December 2026. All other unit ranges are unquoted allowances. Shared equipment is counted in each standalone station where listed. Do not add station totals without removing duplicates.
+
+### P10 · Interchangeable screens
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| Food-contact HDPE ring blanks | 4 | 60–200 | allowance |
+| Food-contact mesh sheets | 2 | 40–180 | allowance |
+| M4 fastener sets | 24 | 5–15 | allowance |
+| Compatible catch pan | 1 | 100–400 | allowance |
+| Consumables | 1 | 15–50 | allowance |
+
+Materials 555.00–1,970.00. Labor 2–4 hours at 150–350 MXN/hour gives 300.00–1,400.00. Total 855.00–3,370.00 MXN.
+
+### P11 · Storage riser
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| Pine 41.5 x 41.5 x 2440 stock | 4 | 89 | listed |
+| 20 L food bins | 2 | 222 | listed |
+| Rated brackets | 8 | 15–40 | allowance |
+| Screws and finish | 1 | 80–250 | allowance |
+| Consumables | 1 | 20–60 | allowance |
+
+Materials 1,020.00–1,430.00. Labor 2–4 hours at 150–350 MXN/hour gives 300.00–1,400.00. Total 1,320.00–2,830.00 MXN.
+
+### P12 · Weighing and cooking
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| Food-contact HDPE board offcut | 1 | 40–180 | allowance |
+| Closed dosing containers | 2 | 20–70 | allowance |
+| Small scale | 1 | 150–600 | allowance |
+| Batch scale | 1 | 200–800 | allowance |
+| Rated pot and lid | 1 | 400–1600 | allowance |
+| Rated heat source | 1 | 500–2500 | allowance |
+| Thermometer | 1 | 100–500 | allowance |
+| Consumables | 1 | 10–40 | allowance |
+
+Materials 1,440.00–6,360.00. Labor 0.5–1.5 hours at 150–350 MXN/hour gives 75.00–525.00. Total 1,515.00–6,885.00 MXN.
+
+### P13 · Drain cradle
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| 304 plate offcuts | 1 | 500–1600 | allowance |
+| 304 square tube offcut | 1 | 150–500 | allowance |
+| Bench anchors | 4 | 15–60 | allowance |
+| Basket and catch pan | 1 | 250–1000 | allowance |
+| Welding consumables and finish | 1 | 150–500 | allowance |
+
+Materials 1,110.00–3,840.00. Labor 3–7 hours at 250–600 MXN/hour gives 750.00–4,200.00. Total 1,860.00–8,040.00 MXN.
+
+### P14 · Wet mill mount
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| Plywood board and sealant | 1 | 80–250 | allowance |
+| 304 backing plate offcut | 1 | 40–180 | allowance |
+| M5 and M8 hardware | 1 | 60–200 | allowance |
+| Victoria 11548R manual mill | 1 | 589 | listed |
+| Food-contact bowls | 2 | 50–200 | allowance |
+| Consumables | 1 | 15–50 | allowance |
+
+Materials 884.00–1,669.00. Labor 1–3 hours at 150–350 MXN/hour gives 150.00–1,050.00. Total 1,034.00–2,719.00 MXN.
+
+### P15 · Water cup
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| Food-contact HDPE block | 1 | 80–350 | allowance |
+| Consumables | 1 | 10–30 | allowance |
+
+Materials 90.00–380.00. Labor 1.5–3 hours at 150–350 MXN/hour gives 225.00–1,050.00. Total 315.00–1,430.00 MXN.
+
+### P16 · Portion form
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| Food-contact HDPE offcuts | 1 | 50–220 | allowance |
+| Food-contact scraper | 1 | 30–100 | allowance |
+| Covered container | 1 | 40–120 | allowance |
+| Consumables | 1 | 10–30 | allowance |
+
+Materials 130.00–470.00. Labor 1–2 hours at 150–350 MXN/hour gives 150.00–700.00. Total 280.00–1,170.00 MXN.
+
+### P17 · Wash and waste station
+
+| Item | Qty | Unit MXN | Basis |
+| --- | --- | --- | --- |
+| 304 stainless rod 6 mm x 6 m | 1 | 150–500 | allowance |
+| Wash and rinse basins | 2 | 80–300 | allowance |
+| Clean drip pan | 1 | 100–400 | allowance |
+| Compatible waste container | 1 | 100–400 | allowance |
+| Welding and finishing consumables | 1 | 100–350 | allowance |
+
+Materials 610.00–2,250.00. Labor 2–5 hours at 250–600 MXN/hour gives 500.00–3,000.00. Total 1,110.00–5,250.00 MXN.
+
+## Procurement notes
+
+- P10 assumes individual HDPE and mesh offcuts and a compatible pan. Full-sheet minimum purchases and cutting charges are unknown. Choose apertures after measuring actual kernels and debris.
+- P11 uses four [2440 mm pine boards](https://www.homedepot.com.mx/p/tabla-de-pino-cepillado-2-x-2-x-8-440055-440055) at 89 each and two [20 L food bins](https://www.disomex.com/product-page/cubeta-20l-con-tapa-y-asa-m) at 222 each. Confirm lids, actual dimensions and delivery. With 3 mm kerf per cut, use boards 1–2 for 800, 800, 720; board 3 for 800, 800, 800; board 4 for 800, 320, 320, 100, 100, 100, 100. Rip the eight 800 mm pieces to 20 mm thickness.
+- P12 includes a new heat source, pot, two scales and thermometer as allowances. The optional board can be omitted. Check existing equipment first. Food-grade lime and water are recurring inputs, excluded from equipment totals. [IKEA México](https://www.ikea.com/mx/es/p/ikea-365-olla-con-tapa-ac-inox-30577910/) lists a 10 L stainless pot as a dimensional reference. [Nixtacal](https://crexmax.mx/products/cal-nixtacal-hidroxido-de-calcio) is a food-grade lime sourcing lead. Confirm package size and availability.
+- P13 assumes cut stainless offcuts and specialist welding. Obtain a quote for the finished assembly, including weld finishing and site anchors. No structural assessment is included.
+- P14 uses the [Victoria 11548R](https://ferrepat.com/articulos-de-cocina/molino-de-nixtamal-6507) listing at 589 including IVA. The mill's actual clamp fit and wet-use instructions govern. The board is optional if an existing bench suits the clamp.
+- P15–P16 assume suitable food-contact offcuts. A purchased measure and scoop may cost less than machining. Calibrate by mass before using the proposed volumes.
+- P17 assumes a 6 m stainless rod purchase and specialist welding. Confirm weld finishing and disposal requirements locally. The waste container must be compatible with the actual liquid.
+
+Shipping, unavailable offcuts, full-sheet minimums, shop taxes, failed parts, reusable tools and operating inputs are excluded unless explicitly listed. A listed price is a reference, not a binding quote.

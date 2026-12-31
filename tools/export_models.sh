@@ -24,3 +24,20 @@ for part in post long short runner wedge batten edge rearstrap sidestrap; do
     openscad --hardwarnings --export-format binstl -D "part=\"$part\"" -o "models/P09/$part.stl" models/P09/drying-rack.scad
 done
 python3 tools/check_meshes.py
+openscad --hardwarnings --export-format binstl -D 'part="ring"' -o models/P10/ring.stl models/P10/screen-frame.scad
+for part in leg long short slat; do
+    openscad --hardwarnings --export-format binstl -D "part=\"$part\"" -o "models/P11/$part.stl" models/P11/storage-riser.scad
+done
+openscad --hardwarnings --export-format binstl -o models/P12/board.stl models/P12/cold-dosing-board.scad
+python3 tools/check_meshes.py
+for spec in 'P13 drain-station top leg foot gusset' 'P14 mill-mount board plate' 'P16 portion-form frame base' 'P17 clean-rack long short peg foot'; do
+    set -- $spec
+    dir=$1
+    file=$2
+    shift 2
+    for part do
+        openscad --hardwarnings --export-format binstl -D "part=\"$part\"" -o "models/$dir/$part.stl" "models/$dir/$file.scad"
+    done
+done
+openscad --hardwarnings --export-format binstl -o models/P15/cup.stl models/P15/water-cup.scad
+python3 tools/check_meshes.py

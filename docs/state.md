@@ -1,25 +1,20 @@
 # Project state
 
-## Completed
+## Completed digital scope
 
 - Mapped the mature white-maize-to-fresh-masa process and recorded design gates in the [engineering roadmap](engineering-roadmap.md).
-- Created P01–P09 editable CAD, dimensioned drawings and individual STL meshes.
-- Added P05 and P06 nominal DXF cutting profiles, bills of materials, fabrication steps and [field cost estimates](field-costs.md).
-- Added P07 receiving grip, P08 sorting tray and P09 drying rack with fabrication plans and [station cost estimates](station-costs.md).
-- Researched a tubular sheller for P04 and documented its cost worksheet.
-
-## In progress
-
-P07–P09 station R0 designs are digitally documented. The proposed rack requires site-specific anchoring and roof assessment. The models are proposals. Their effectiveness, strength, retention and suitability for local ears remain unverified.
+- Created P01–P17 design records, editable CAD, dimensioned drawings and individual STL meshes.
+- P04–P17 include bills of materials and cost worksheets. P05–P06 include nominal DXF cutting profiles. See [early estimates](fabrication-estimates.md), [P04 costs](P04-cost.md), [field costs](field-costs.md) and [station costs](station-costs.md).
+- Recorded route selection, shared equipment and future measurements in [system planning](system-planning.md).
 
 ## Deferred
 
-Physical QA and stress testing are deferred at the user's request. The [future validation plan](validation-plan.md) records the work and evidence needed when requested.
+Physical QA, stress testing, food-contact assessment and field trials are deferred. No design has a demonstrated load rating or productivity gain. The [future validation plan](validation-plan.md) records the evidence needed when testing is requested.
 
 ## Next work
 
-Continue digital research and design for P10 cleaning screens, P11 storage and P12 cooking station. Develop CAD, drawings, cost worksheets and fabrication plans. Then proceed through P13–P17 in roadmap order, revising designs when evidence warrants.
+When iteration is requested, select a design and record the measured problem, revision, updated CAD, drawings and cost. P09, P11, P13 and P14 also require site-specific structural or mounting assessment before use.
 
 ## Verification
 
-Local source, site, mesh topology, DXF bounds and cost calculations have been checked. The P06 reference assembly rendered at −5°, 0° and 12°. These are digital geometry checks. No physical or stress tests have been performed.
+Local source, site links, mesh topology, DXF bounds and cost calculations have been checked. The P06 reference assembly rendered at −5°, 0° and 12°. These are digital geometry checks. No physical or stress tests have been performed.
