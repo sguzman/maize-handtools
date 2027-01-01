@@ -36,6 +36,7 @@ jobs:
           python3 tools/build_lab_docs.py --check
           node tools/test_lab.mjs
           node tools/test_viewer.mjs
+          node tools/test_gif.mjs
           node tools/simulate.mjs --check-report
           node tools/stress_study.mjs --check
       - name: Build site

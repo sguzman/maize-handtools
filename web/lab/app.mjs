@@ -2,6 +2,7 @@ import {simulate,sweep,grid,parameters} from "./engine.mjs";
 import {MeshViewer} from "./viewer.mjs";
 import {assembly} from "./assemblies.mjs";
 import {drawDiagram} from "./diagram.mjs";
+import {exportSimulationGif} from "./gif-export.mjs";
 const $=id=>document.getElementById(id);
 const version=new URL(import.meta.url).searchParams.get("v")||"dev";
 const asset=url=>url+(url.includes("?")?"&":"?")+"v="+encodeURIComponent(version);
@@ -14,7 +15,7 @@ const docNames={
  P16:"P16-portion-form",P17:"P17-wash-waste-station"
 };
 const viewer=new MeshViewer($("mesh"),$("meshInfo"));
-let spec,run,params,frame=0,playing=false,last=0,carry=0,timer;
+let spec,run,params,frame=0,playing=false,last=0,carry=0,timer,gifUrl;
 const option=(value,text)=>{const o=document.createElement("option");o.value=value;o.textContent=text;return o;};
 for(const s of specs)$("design").append(option(s.id,`${s.id} · ${s.title}`));
 const fmt=x=>Number(x.toFixed(3)).toLocaleString(undefined,{maximumFractionDigits:3});
@@ -59,7 +60,12 @@ function choosePart(){
     viewer.load(asset(base+choice));$("downloadMesh").href=asset(base+choice);$("downloadMesh").download=choice;$("downloadMesh").hidden=false;
   }
 }
+function clearGif(){
+  if(gifUrl){URL.revokeObjectURL(gifUrl);gifUrl=null;}
+  $("gifDownload").hidden=true;$("gifStatus").textContent="";
+}
 function selectDesign(id){
+  clearGif();
   spec=specs.find(s=>s.id===id)||specs.find(s=>s.id==="P04");
   $("design").value=spec.id;params=parameters(spec);
   $("title").textContent=`${spec.id} · ${spec.title} · ${spec.milestone}`;
@@ -103,6 +109,21 @@ $("rewind").addEventListener("click",()=>{pause();frame=0;render();});
 $("run").addEventListener("click",execute);
 $("seed").addEventListener("change",execute);
 $("defaults").addEventListener("click",()=>{params=parameters(spec);$("seed").value=1701;controls();execute();});
+$("exportGif").addEventListener("click",async()=>{
+  if(!run)return;
+  if(JSON.stringify(run.parameters)!==JSON.stringify(params)||run.seed!==seed())execute();
+  pause();clearGif();
+  const selected=spec,record=run;
+  $("exportGif").disabled=true;$("design").disabled=true;
+  try{
+    const blob=await exportSimulationGif(selected,record,msg=>$("gifStatus").textContent=msg);
+    gifUrl=URL.createObjectURL(blob);
+    const a=$("gifDownload");a.href=gifUrl;a.download=selected.id+"-simulation-seed-"+record.seed+".gif";
+    a.hidden=false;$("gifStatus").textContent="GIF ready · "+selected.id;
+    a.click();
+  }catch(e){$("gifStatus").textContent="GIF export failed · "+e.message;}
+  finally{$("exportGif").disabled=false;$("design").disabled=false;}
+});
 $("export").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify({modelVersion:"1.0",design:spec.id,...run},null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`${spec.id}-simulation.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

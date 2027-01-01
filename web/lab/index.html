@@ -47,8 +47,11 @@
         <button id="play" type="button">Play</button>
         <button id="step" type="button">Step</button>
         <button id="rewind" type="button">Rewind</button>
+        <button id="exportGif" type="button">Export GIF</button>
+        <a id="gifDownload" hidden>Download GIF</a>
         <span id="clock" class="muted"></span>
       </div>
+      <p id="gifStatus" class="muted" role="status" aria-live="polite"></p>
       <label class="wide">Simulation timeline <input type="range" id="timeline" min="0" max="1" value="0" step="1"></label>
       <div id="result" class="result" aria-live="polite"></div>
       <h3>Current state</h3>
@@ -82,7 +85,7 @@
     <div class="table"><table id="gridTable"></table></div>
   </section>
 </main>
-<footer>Model version 1.0 · Build BUILD_VERSION · <a href="../docs/validation-plan.html">Future physical validation</a> · <a href="../index.html">Project home</a></footer>
+<footer>Model version 1.0 · Build BUILD_VERSION · <a href="../docs/gif-export.html">GIF export guide</a> · <a href="../docs/validation-plan.html">Future physical validation</a> · <a href="../index.html">Project home</a></footer>
 <script type="module" src="app.mjs"></script>
 </body>
 </html>

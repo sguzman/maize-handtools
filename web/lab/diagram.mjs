@@ -1,9 +1,9 @@
 // State-driven schematic. Geometry is illustrative and is not a CAD assembly.
 import {cupMl,portionMl} from "./engine.mjs";
-export function drawDiagram(canvas,s,spec,p) {
+export function drawDiagram(canvas,s,spec,p,options={}) {
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-  const ctx=canvas.getContext("2d"), W=700,H=320, dpr=Math.min(2,devicePixelRatio||1);
-  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+  const ctx=canvas.getContext("2d"), W=700,H=320, dpr=options.pixelRatio??Math.min(2,devicePixelRatio||1);
+  const w=Math.max(1,options.width??canvas.clientWidth),h=Math.max(1,options.height??canvas.clientHeight);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
   ctx.clearRect(0,0,W,H);
