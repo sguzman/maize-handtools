@@ -96,6 +96,7 @@ def main():
     shutil.copytree(ROOT / "models", OUT / "models")
     shutil.copytree(ROOT / "data", OUT / "data")
     shutil.copytree(ROOT / "web" / "lab", OUT / "lab")
+    shutil.copytree(ROOT / "web" / "corn", OUT / "corn")
     theme_hash = hashlib.sha256()
     for name in ("theme.js", "theme.css"):
         source = ROOT / "web" / name
@@ -122,6 +123,23 @@ def main():
         source = module.read_text()
         source = re.sub(r'(\./[\w.-]+\.mjs)(["\'])', lambda m: m[1] + "?v=" + version + m[2], source)
         module.write_text(source)
+    corn = OUT / "corn"
+    corn_hash = hashlib.sha256()
+    for source in sorted((ROOT / "web" / "corn").rglob("*")):
+        if source.is_file():
+            corn_hash.update(source.relative_to(ROOT / "web" / "corn").as_posix().encode())
+            corn_hash.update(source.read_bytes())
+    corn_version = corn_hash.hexdigest()[:12]
+    corn_html = (corn / "index.html").read_text()
+    for name in ("theme.js", "theme.css"):
+        corn_html = corn_html.replace(f"../{name}", f"../{name}?v={theme_version}")
+    for name in ("style.css", "app.mjs"):
+        corn_html = corn_html.replace(f'"{name}"', f'"{name}?v={corn_version}"')
+    (corn / "index.html").write_text(corn_html)
+    for module in corn.glob("*.mjs"):
+        source = module.read_text()
+        source = re.sub(r'(\./[\w.-]+\.mjs)(["\'])', lambda m: m[1] + "?v=" + corn_version + m[2], source)
+        module.write_text(source)
     shutil.copy2(ROOT / "tools" / "site.css", OUT / "site.css")
     for page in PAGES:
         rel = page.relative_to(ROOT).as_posix()
@@ -145,10 +163,11 @@ def main():
         title = escape(page.read_text().splitlines()[0].lstrip("# "))
         theme_script = posixpath.relpath("theme.js", folder)
         theme_css = posixpath.relpath("theme.css", folder)
+        corn_link = posixpath.relpath("corn/index.html", folder)
         html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Maize Handtools</title><script src="{theme_script}?v={theme_version}"></script><link rel="stylesheet" href="{theme_css}?v={theme_version}"><link rel="stylesheet" href="{css}"></head>
-<body><header><strong>Maize Handtools</strong><span>White maize · concept library</span><a href="{lab}">Design laboratory</a><label class="theme-control">Theme <select data-theme-select aria-label="Color theme"><option value="system">System</option><option value="day">Day</option><option value="night">Night</option></select></label></header>
+<body><header><strong>Maize Handtools</strong><span>White maize · concept library</span><a href="{lab}">Design laboratory</a><a href="{corn_link}">Corn studies</a><label class="theme-control">Theme <select data-theme-select aria-label="Color theme"><option value="system">System</option><option value="day">Day</option><option value="night">Night</option></select></label></header>
 <div class="layout"><nav aria-label="Project pages">{''.join(nav)}</nav><main>{content}</main></div>
 <footer>Concept designs · dimensions in millimetres unless specified</footer></body></html>
 """

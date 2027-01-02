@@ -4,6 +4,10 @@ Open design workspace for one-person harvesting and processing of white maize in
 
 **Status** — Experimental designs with editable CAD, meshes and drawings. No tool has been fabricated or tested. Dimensions are starting values in millimetres, subject to measurement and revision.
 
+## Corn studies
+
+[Explore the corn at every milestone](https://sguzman.github.io/maize-handtools/corn/). Inspect illustrative material meshes, adjust mechanical and transport assumptions, and compare each stage with its device. The [study notes](docs/corn-studies.md) and [measurement plan](docs/corn-method.md) record the evidence and limitations.
+
 ## Design laboratory
 
 [Open the interactive 3D viewer and simulation](https://sguzman.github.io/maize-handtools/lab/). Select each design to inspect its STL assembly, play its mechanism model, change assumptions and run stress sweeps.

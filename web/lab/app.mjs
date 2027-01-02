@@ -71,6 +71,7 @@ function selectDesign(id){
   $("title").textContent=`${spec.id} · ${spec.title} · ${spec.milestone}`;
   for(const [el,key] of [["inputSpec","input"],["outputSpec","output"],["mechanism","mechanism"],["equation","equation"],["assumptions","assumptions"],["failure","failure"],["calibrate","calibrate"]])$(el).textContent=spec[key];
   $("designDoc").hidden=!docNames[spec.id];
+  $("cornStudy").href=`../corn/?stage=${spec.milestone}${spec.milestone==="M06"?"&view=detail":""}`;
   if(docNames[spec.id])$("designDoc").href=`../designs/${docNames[spec.id]}.html`;
   $("part").replaceChildren();$("part").disabled=!spec.parts.length;
   $("mesh").hidden=!spec.parts.length;$("wire").disabled=!spec.parts.length;$("resetView").disabled=!spec.parts.length;

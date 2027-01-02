@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corn studies · Maize Handtools</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">Maize Handtools</a>
+  <a href="../lab/index.html">Device laboratory</a>
+  <a href="../docs/corn-studies.html">Study notes</a>
+  <label class="theme-control">Theme <select data-theme-select aria-label="Color theme"><option value="system">System</option><option value="day">Day</option><option value="night">Night</option></select></label>
+</header>
+<main>
+  <h1>Corn studies</h1>
+  <p class="lead">Study the maize itself through the complete route from a standing ear to fresh masa. The meshes are illustrative anatomy. The calculations use adjustable assumptions and do not establish local crop properties.</p>
+  <div class="toolbar">
+    <label>Milestone <select id="stage"></select></label>
+    <a id="device" href="../lab/index.html">Related device</a>
+  </div>
+  <section class="panel">
+    <h2 id="title"></h2>
+    <div class="grid">
+      <div><h3>Input state</h3><p id="input"></p></div>
+      <div><h3>Output state</h3><p id="output"></p></div>
+      <div><h3>Material structure</h3><p id="anatomy"></p></div>
+    </div>
+    <h3>Mechanism</h3><p id="mechanism"></p>
+    <p class="equation" id="equation"></p>
+    <h3>Limits</h3><p id="limits"></p>
+    <h3>Measurements needed</h3><p id="measure"></p>
+  </section>
+  <div class="workspace">
+    <section class="panel">
+      <h2>Material mesh</h2>
+      <div class="toolbar">
+        <label>View <select id="view"><option value="overview">Stage overview</option><option value="detail">Material detail</option><option value="kernel">Kernel cutaway</option></select></label>
+        <label><input id="wire" type="checkbox"> Wireframe</label>
+        <button id="resetView" type="button">Reset view</button>
+        <button id="download" type="button">Export OBJ</button>
+      </div>
+      <canvas id="mesh" tabindex="0" aria-label="Interactive illustrative corn mesh. Drag to orbit, shift drag to pan, scroll to zoom. Arrow keys orbit and plus or minus zoom."></canvas>
+      <p class="muted">Drag to orbit. Shift-drag to pan. Scroll to zoom. Geometry is schematic and uses nominal dimensions.</p>
+      <p id="legend" class="legend"></p>
+    </section>
+    <section class="panel">
+      <h2>Material response</h2>
+      <p class="muted">The curve shows the selected conditional calculation. The timeline moves through the scenario.</p>
+      <canvas id="plot" aria-label="Material response curve"></canvas>
+      <div class="toolbar">
+        <button id="play" type="button">Play</button>
+        <button id="rewind" type="button">Rewind</button>
+        <button id="exportGif" type="button">Export GIF</button>
+        <a id="gifDownload" hidden>Download GIF</a>
+        <label class="timeline">Scenario <input id="time" type="range" min="0" max="100" step="1" value="100"></label>
+      </div>
+      <p id="gifStatus" class="muted" role="status" aria-live="polite"></p>
+      <p id="status" class="equation" role="status"></p>
+      <dl id="metrics"></dl>
+    </section>
+  </div>
+  <section id="attachmentNote" class="panel" hidden>
+    <h2>Kernel attachment force path</h2>
+    <img class="force-figure" src="../drawings/sheller-force-path.svg" alt="Conceptual kernel, pedicel and cob showing sideways load and reaction">
+    <p>The model treats the pedicel as a circular section. Change the load direction, root area, lever arm and assumed strengths to see the threshold. Actual neighboring kernels and tooth bearing can change the load path.</p>
+    <p><a href="../docs/sheller-mechanics.html">Device force path</a> · <a href="../docs/corn-method.html">Measurement and calibration plan</a></p>
+  </section>
+  <section class="panel">
+    <h2>Material parameters</h2>
+    <p class="muted">Defaults are illustrative. Change them to explore sensitivity. Values are not measurements of your maize.</p>
+    <div id="fields" class="fields"></div>
+    <button id="defaults" type="button">Restore defaults</button>
+  </section>
+  <section class="panel">
+    <h2>Research and evidence</h2>
+    <p class="muted">Studies describe their own specimens and methods. Their results do not automatically calibrate these models.</p>
+    <ul id="sources"></ul>
+  </section>
+</main>
+<footer><a href="../docs/stage-audit.html">Device stage audit</a> · <a href="../docs/corn-studies.html">Full corn study notes</a> · <a href="../index.html">Project home</a></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
