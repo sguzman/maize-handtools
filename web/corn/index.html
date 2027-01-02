@@ -17,7 +17,7 @@
 </header>
 <main>
   <h1>Corn studies</h1>
-  <p class="lead">Study the maize itself through the complete route from a standing ear to fresh masa. The meshes are illustrative anatomy. The calculations use adjustable assumptions and do not establish local crop properties.</p>
+  <p class="lead">Explore white maize through each processing stage. The meshes are procedural approximations of white dent and flint forms. They are not scans of a particular ear. The calculations use adjustable assumptions.</p>
   <div class="toolbar">
     <label>Milestone <select id="stage"></select></label>
     <a id="device" href="../lab/index.html">Related device</a>
@@ -38,13 +38,14 @@
     <section class="panel">
       <h2>Material mesh</h2>
       <div class="toolbar">
-        <label>View <select id="view"><option value="overview">Stage overview</option><option value="detail">Material detail</option><option value="kernel">Kernel cutaway</option></select></label>
+        <label>White maize form <select id="variety"><option value="dent">Dent</option><option value="flint">Flint</option></select></label>
+        <label>View <select id="view"><option value="overview">Stage overview</option><option value="detail">Material detail</option><option value="kernel">Cross-section</option></select></label>
         <label><input id="wire" type="checkbox"> Wireframe</label>
         <button id="resetView" type="button">Reset view</button>
         <button id="download" type="button">Export OBJ</button>
       </div>
       <canvas id="mesh" tabindex="0" aria-label="Interactive illustrative corn mesh. Drag to orbit, shift drag to pan, scroll to zoom. Arrow keys orbit and plus or minus zoom."></canvas>
-      <p class="muted">Drag to orbit. Shift-drag to pan. Scroll to zoom. Geometry is schematic and uses nominal dimensions.</p>
+      <p class="muted">Drag to orbit. Shift-drag to pan. Scroll to zoom. <span id="rendererMode"></span> Geometry uses nominal dimensions.</p>
       <p id="legend" class="legend"></p>
     </section>
     <section class="panel">
@@ -78,6 +79,7 @@
   <section class="panel">
     <h2>Research and evidence</h2>
     <p class="muted">Studies describe their own specimens and methods. Their results do not automatically calibrate these models.</p>
+    <p>Visual references · <a href="https://www.cimmyt.org/research/genetic-resources/maize-and-wheat-genebanks/">CIMMYT maize genebanks</a> · <a href="https://revistalacampina.mx/2023/08/28/conoce-al-grupo-de-maices-dentados-tropicales/">Mexican tropical dent ears</a> · <a href="../docs/white-maize-visuals.html">Model notes</a></p>
     <ul id="sources"></ul>
   </section>
 </main>

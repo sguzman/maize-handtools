@@ -41,6 +41,7 @@ jobs:
           python3 tools/make_corn_geometry.py --check
           node tools/build_corn_docs.mjs --check
           node tools/test_corn.mjs
+          node tools/test_corn_viewer.mjs
           node tools/simulate.mjs --check-report
           node tools/stress_study.mjs --check
       - name: Build site

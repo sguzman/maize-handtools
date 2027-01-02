@@ -26,7 +26,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .field select{width:100%;margin-top:.4rem}
 .equation{background:var(--soft);padding:.8rem 1rem;border-radius:.4rem}
 canvas{display:block;width:100%;border:1px solid var(--line);border-radius:.45rem}
-#mesh{height:clamp(290px,35vw,510px);background:#111c23;touch-action:none;cursor:grab}
+#mesh{height:clamp(290px,35vw,510px);background:radial-gradient(ellipse at 45% 38%,#344750 0%,#1b2932 62%,#111c23 100%);touch-action:none;cursor:grab}
 #mesh:active{cursor:grabbing}
 #plot{height:clamp(230px,25vw,360px)}
 .timeline{flex:1;min-width:100px}

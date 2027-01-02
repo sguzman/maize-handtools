@@ -6,11 +6,13 @@ import {exportStudyGif} from "./gif-export.mjs";
 const $=id=>document.getElementById(id);
 const format=x=>typeof x==="number"?x.toLocaleString(undefined,{maximumFractionDigits:3}):String(x);
 const viewer=new CornViewer($("mesh"));
+function showMode(mode){$("rendererMode").textContent=mode==="gpu"?"GPU rendering.":"Reduced-detail software rendering.";}
+viewer.onModeChange=showMode;
 const version=new URL(import.meta.url).searchParams.get("v")||"dev";
 const geometryURL=new URL("./geometry.json",import.meta.url);
 geometryURL.searchParams.set("v",version);
 const geometry=await (await fetch(geometryURL)).json();
-let study,params,view="overview",points=[],time=100,playing=false,last=0,carry=0,gifUrl;
+let study,params,activeItems,view="overview",points=[],time=100,playing=false,last=0,carry=0,gifUrl;
 for(const s of studies) {
   const option=document.createElement("option");option.value=s.id;
   option.textContent=s.id+" · "+s.title;$("stage").append(option);
@@ -39,8 +41,13 @@ function fields(){
   }
 }
 function loadView(){
-  const items=geometry.scenes[study.id][view];
-  const mats=viewer.load(geometry,items);
+  const flint=$("variety").value==="flint";
+  activeItems=geometry.scenes[study.id][view].map(item=>({...item,shape:flint?
+    ({kernel:"flint",kernelB:"flint",kernelC:"flint",halfKernel:"halfFlint"}[item.shape]||item.shape):item.shape}));
+  if(activeItems.length<25)activeItems=activeItems.map(item=>({...item,shape:
+    ({kernel:"kernelHi",kernelB:"kernelHi",kernelC:"kernelHi",flint:"flintHi"}[item.shape]||item.shape)}));
+  const mats=viewer.load(geometry,activeItems);
+  showMode(viewer.mode);
   viewer.wire=$("wire").checked;viewer.draw();
   $("legend").replaceChildren();
   for(const mat of mats) {
@@ -91,7 +98,7 @@ function resetFields(){
 }
 function updateURL(){
   const url=new URL(location.href);url.searchParams.set("stage",study.id);
-  url.searchParams.set("view",view);history.replaceState(null,"",url);
+  url.searchParams.set("view",view);url.searchParams.set("form",$("variety").value);history.replaceState(null,"",url);
 }
 function refresh(){
   points=curve(study.id,params);render();
@@ -139,6 +146,7 @@ function drawPlot(state){
 }
 $("stage").addEventListener("change",e=>choose(e.target.value,e.target.value==="M06"?"detail":"overview"));
 $("view").addEventListener("change",e=>{view=e.target.value;loadView();updateURL();});
+$("variety").addEventListener("change",()=>{stop();clearGif();loadView();updateURL();});
 $("wire").addEventListener("change",e=>{viewer.wire=e.target.checked;viewer.draw();});
 $("resetView").addEventListener("click",()=>viewer.reset());
 $("defaults").addEventListener("click",()=>{stop();resetFields();});
@@ -159,7 +167,7 @@ $("exportGif").addEventListener("click",async()=>{
   stop();clearGif();const saved=time,selected=study;
   document.querySelector("main").inert=true;
   try {
-    const blob=await exportStudyGif(selected,t=>{time=t;render();},msg=>$("gifStatus").textContent=msg);
+    const blob=await exportStudyGif(selected,t=>{time=t;render();viewer.drawNow();},msg=>$("gifStatus").textContent=msg);
     gifUrl=URL.createObjectURL(blob);
     const a=$("gifDownload");a.href=gifUrl;a.download=selected.id+"-corn-study.gif";
     a.hidden=false;$("gifStatus").textContent="GIF ready";
@@ -168,7 +176,7 @@ $("exportGif").addEventListener("click",async()=>{
   finally{time=saved;render();document.querySelector("main").inert=false;}
 });
 $("download").addEventListener("click",()=>{
-  const blob=new Blob([exportOBJ(geometry,geometry.scenes[study.id][view])],{type:"text/plain"});
+  const blob=new Blob([exportOBJ(geometry,activeItems)],{type:"text/plain"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download=study.id+"-"+view+".obj";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
@@ -176,5 +184,6 @@ new ResizeObserver(()=>{if(points.length)drawPlot(evaluate(study.id,params,time/
 new MutationObserver(()=>{if(points.length)drawPlot(evaluate(study.id,params,time/100));})
   .observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 const query=new URLSearchParams(location.search);
-const initial=query.get("stage")||"M00";
+$("variety").value=query.get("form")==="flint"?"flint":"dent";
+const initial=query.get("stage")||"M05";
 choose(initial,query.get("view")||(initial==="M06"?"detail":"overview"));

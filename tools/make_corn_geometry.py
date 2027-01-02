@@ -1,4 +1,4 @@
-"""Generate illustrative, unmeasured maize meshes and stage assemblies."""
+"""Procedural white-maize study meshes. Nominal shapes, not scans or measurements."""
 from pathlib import Path
 import json
 import math
@@ -6,183 +6,345 @@ import random
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-meshes = {}
-scenes = {}
-N = 10
+TAU = 2 * math.pi
 
 
-def loft(name, rings, closed=True):
-    """Each ring is a list of 3D vertices. Cap both ends for a closed solid."""
-    vertices = [list(p) for ring in rings for p in ring]
+def signed_power(x, p):
+    return math.copysign(abs(x) ** p, x)
+
+
+def surface(rings, shades=None, close=True, double_sided=False):
     n = len(rings[0])
+    vertices = [list(p) for ring in rings for p in ring]
+    q = [v for row in shades for v in row] if shades else [1.] * len(vertices)
     faces = []
-    for j in range(len(rings) - 1):
-        for i in range(n):
-            a, b = j * n + i, j * n + (i + 1) % n
-            faces.extend([[a, b, b + n], [a, b + n, a + n]])
-    if closed:
-        for j, reverse in ((0, True), (len(rings) - 1, False)):
-            center = [sum(p[k] for p in rings[j]) / n for k in range(3)]
+    for j in range(len(rings)-1):
+        for i in range(n if close else n-1):
+            a, b = j*n+i, j*n+(i+1) % n
+            faces.extend(((a,b,b+n),(a,b+n,a+n)))
+    if close:
+        for j, reverse in ((0, True), (len(rings)-1, False)):
             c = len(vertices)
-            vertices.append(center)
+            vertices.append([sum(p[k] for p in rings[j])/n for k in range(3)])
+            q.append(sum(q[j*n:(j+1)*n])/n)
             for i in range(n):
-                a, b = j * n + i, j * n + (i + 1) % n
-                faces.append([c, b, a] if reverse else [c, a, b])
-    meshes[name] = {"v": [[round(x, 4) for x in p] for p in vertices], "f": faces}
+                a,b=j*n+i,j*n+(i+1)%n
+                faces.append((c,b,a) if reverse else (c,a,b))
+    return {"v": [[round(x,4) for x in p] for p in vertices], "f": faces,
+            "q": [round(x,3) for x in q], "double": double_sided}
 
 
-def ring_z(z, x, y, rx, ry, n=N):
-    return [(x + rx * math.cos(2 * math.pi * i / n),
-             y + ry * math.sin(2 * math.pi * i / n), z) for i in range(n)]
-
-
-def ring_x(x, ry, rz, half=False):
+def kernel(dent=True, low=False, half=False, variant=0, medium=False):
+    # x is radial distance from the pedicel, y is circumferential, z is axial.
+    # Broad, rounded shoulders meet a shallow depression on a dent crown.
+    profile = [(0,.48,.55),(.6,.72,.82),(1.8,1.5,1.5),(3.5,2.35,2.25),
+               (5.5,3.05,2.75),(7.0,3.53,2.98),(7.85,3.65,2.93),
+               (8.35,3.34,2.62),(8.62,2.65,2.0),(8.68,1.65,1.25),
+               (8.69,.65,.52),(8.69,.04,.04)]
+    if low:
+        profile = [profile[i] for i in (0,2,4,6,8,10,11)]
+    elif medium:
+        profile = [profile[i] for i in (0,1,3,4,5,6,7,8,10,11)]
+    n = 8 if low else (16 if medium else 24)
     if half:
-        # A closed half-section with a flat cut at y=0.
-        return [(x, ry * math.sin(math.pi * i / N),
-                 rz * math.cos(math.pi * i / N)) for i in range(N + 1)]
-    return [(x, ry * math.cos(2 * math.pi * i / N),
-             rz * math.sin(2 * math.pi * i / N)) for i in range(N)]
-
-
-kernel = [(0, .45, .65), (.35, .8, 1.1), (1.2, 1.65, 2.0),
-          (2.7, 2.45, 3.05), (4.2, 2.3, 3.2), (5.1, 1.45, 2.1), (5.4, .18, .3)]
-loft("kernel", [ring_x(x, y, z) for x, y, z in kernel])
-loft("halfKernel", [ring_x(x, y, z, True) for x, y, z in kernel])
-loft("pedicel", [ring_x(x, r, r * .85) for x, r in
-                 [(0, 1.0), (.35, .8), (.85, .6), (1.25, .55)]])
-loft("cob", [ring_z(z, 0, 0, r, r, 16) for z, r in
-             [(-80, 5), (-73, 8.5), (-55, 10.2), (-20, 11), (20, 10.8),
-              (55, 9.8), (72, 7.4), (80, 3)]])
-loft("cobSlice", [ring_z(z, 0, 0, 8, 8, 16) for z in [-8, 8]])
-loft("stalk", [ring_z(z, x, 0, r, r * .8) for z, x, r in
-               [(-140, -18, 8), (-100, -17, 7), (-45, -15, 6), (15, -13, 5), (60, -12, 4)]])
-loft("leaf", [ring_z(z, x, 0, t, w) for z, x, t, w in
-              [(-85, 5, .3, 1), (-72, 12, .5, 5), (-48, 17, .7, 8),
-               (-10, 18, .7, 9), (30, 17, .6, 8), (60, 12, .5, 5),
-               (79, 4, .25, .5)]])
-loft("openLeaf", [ring_z(z, x, 0, t, w) for z, x, t, w in
-                  [(-85, 5, .3, 1), (-72, 13, .5, 5), (-48, 25, .7, 8),
-                   (-10, 38, .7, 9), (30, 52, .6, 8), (60, 63, .5, 5),
-                   (79, 70, .25, .5)]])
-# Rounded, slightly irregular generic solids for germ, fragments and dough.
-rng = random.Random(41)
-def blob(name, rx, ry, rz, rough=0):
-    rings = []
-    for j in range(9):
-        a = -math.pi / 2 + .025 + (math.pi - .05) * j / 8
-        ring = []
-        for i in range(14):
-            b = 2 * math.pi * i / 14
-            d = 1 + rough * (2 * rng.random() - 1)
-            ring.append((rx * math.cos(a) * math.cos(b) * d,
-                         ry * math.cos(a) * math.sin(b) * d,
-                         rz * math.sin(a) * d))
+        n = 5 if low else 13
+    rings, shades = [], []
+    for x, ry, rz in profile:
+        ring, q = [], []
+        for i in range(n):
+            # Half section retains y >= 0 and exposes the longitudinal plane.
+            a = math.pi*i/(n-1) if half else TAU*i/n
+            y = ry*signed_power(math.sin(a), .50 if dent else .78)
+            z = rz*signed_power(math.cos(a), .54 if dent else .82)
+            crown = max(0., min(1., (x-7.5)/1.15))
+            denting = ((.38+.12*variant) if dent else .07)*crown*math.exp(-((y/(1.1+.12*variant))**2+(z/2.5)**2))
+            # Slight asymmetric crown and a flatter germ-facing side.
+            xx = x-denting + (.08+.035*variant)*crown*(z/3)
+            ring.append((xx,y,z))
+            q.append((.62+.38*min(1.,x/4.0))*(1-.045*crown*math.exp(-((y/1.5)**2+(z/2.5)**2))))
         rings.append(ring)
-    loft(name, rings)
+        shades.append(q)
+    mesh=surface(rings, shades, not half, half)
+    mesh["f"]=[tuple(reversed(f)) for f in mesh["f"]]
+    return mesh
 
-blob("germ", 1.8, .28, 2.0)
-blob("fragment", 2.3, 1.7, 2.0, .35)
-blob("dough", 35, 26, 12, .045)
-blob("portion", 24, 24, 12, .035)
-blob("drop", 1.8, 1.8, 2.6)
-blob("debris", 4.5, 2.5, 1.0, .4)
 
-def instance(shape, pos=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1), mat="kernel", motion=None):
-    d = {"shape": shape, "p": list(pos), "r": list(rot), "s": list(scale), "mat": mat}
-    if motion:
-        d["motion"] = motion
+def tip_taper(t):
+    return max(0.,min(1.,(t-.86)/.14))
+
+
+def bow(t):
+    return (2.0*math.sin(math.pi*t)**2, .65*math.sin(2*math.pi*t))
+
+
+def core_radius(t):
+    return 10.6*(.90+.10*math.sin(math.pi*t))*(1-.58*t**5)*(1-.62*tip_taper(t)**1.4)
+
+
+def cob(low=False, sliced=False):
+    n = 16 if low else 64
+    zs = [-86,-82,-75,-60,-40,-20,0,20,40,60,75,83,87]
+    if sliced:
+        zs=[-10,-8,0,8,10]
+    rings, shades = [], []
+    for z in zs:
+        t = max(0.,min(1.,(z+86)/173))
+        r = core_radius(t)
+        if sliced:
+            r=10.6
+        ring,q=[],[]
+        for i in range(n):
+            a=TAU*i/n
+            ridge=math.cos(14*a+.18*math.sin(z*.2))
+            pits=math.cos(z*TAU/6.25)*.5+.5
+            rr=r*(1+.035*ridge-.018*pits)
+            bx,by=(0,0) if sliced else bow(t)
+            ring.append((bx+rr*math.cos(a),by+rr*math.sin(a),z))
+            q.append(.83+.10*ridge-.07*pits)
+        rings.append(ring); shades.append(q)
+    return surface(rings,shades)
+
+
+def cob_sector(low=False):
+    # A shallow radial section exposes the recessed sockets beneath the kernels.
+    n=9 if low else 41
+    zs=[-11,-6,0,6,11] if low else [-11+22*j/48 for j in range(49)]
+    rings,shades=[],[]
+    for z in zs:
+        ring,q=[],[]
+        for i in range(n):
+            a=math.radians(-55+110*i/(n-1))
+            ridge=math.cos(14*a)
+            socket=(.5+.5*math.cos(14*a))**5*(.5+.5*math.cos(TAU*z/6.05))**4
+            r=10.6*(1+.025*ridge-.07*socket)
+            ring.append((r*math.cos(a),r*math.sin(a),z))
+            q.append(.92+.045*ridge-.20*socket)
+        for i in reversed(range(n)):
+            a=math.radians(-55+110*i/(n-1));r=8.2
+            ring.append((r*math.cos(a),r*math.sin(a),z));q.append(.78)
+        rings.append(ring);shades.append(q)
+    return surface(rings,shades,True,True)
+
+
+def blade(opened=False, low=False):
+    # A thin, curved leaf with a raised midrib and parallel venation.
+    along=9 if low else 27
+    across=5 if low else 19
+    rings, shades=[],[]
+    for j in range(along):
+        t=j/(along-1)
+        width=(.4+11.5*math.sin(math.pi*t)**.72)*(1-.25*t)
+        if opened:
+            z=-85-68*t+12*math.sin(math.pi*t)
+            radius=10+55*math.sin(math.pi*t/2)
+        else:
+            z=-89+184*t
+            radius=11+9*math.sin(math.pi*t)**.65-5*t**5
+        ring,q=[],[]
+        for i in range(across):
+            u=2*i/(across-1)-1
+            vein=math.cos(u*math.pi*8)
+            x=radius-2.2*u*u+.75*math.exp(-u*u*45)+.12*vein
+            y=width*u
+            ring.append((x,y,z+.65*u*u))
+            q.append(.83+.09*vein+.08*math.exp(-u*u*55))
+        rings.append(ring);shades.append(q)
+    return surface(rings,shades,False,True)
+
+
+def stalk_leaf(low=False):
+    along=8 if low else 25
+    across=5 if low else 13
+    rings,shades=[],[]
+    for j in range(along):
+        t=j/(along-1)
+        x=86*t
+        z=38*math.sin(math.pi*t*.83)-25*t*t
+        width=.15+8*math.sin(math.pi*t)**.72
+        row,q=[],[]
+        for i in range(across):
+            u=2*i/(across-1)-1
+            row.append((x,3*math.sin(math.pi*t)+width*u,
+                        z+1.8*abs(u)**.7+.12*math.cos(u*math.pi*6)))
+            q.append(.87+.06*math.cos(u*math.pi*6)+.07*math.exp(-u*u*40))
+        rings.append(row);shades.append(q)
+    return surface(rings,shades,False,True)
+
+
+def rod(profile, low=False):
+    n=8 if low else 20
+    rings=[]
+    for z,x,rx,ry in profile:
+        rings.append([(x+rx*math.cos(TAU*i/n),ry*math.sin(TAU*i/n),z) for i in range(n)])
+    return surface(rings)
+
+
+def lump(rx,ry,rz,seed,low=False,rough=.08,flat=False):
+    rng=random.Random(seed)
+    n=8 if low else 32
+    count=5 if low else 15
+    rings,shades=[],[]
+    phase=rng.random()*TAU
+    for j in range(count):
+        a=-math.pi/2+.012+(math.pi-.024)*j/(count-1)
+        ring,q=[],[]
+        for i in range(n):
+            b=TAU*i/n
+            wobble=1+rough*(.55*math.sin(3*b+phase)*math.cos(a*3)+.3*math.cos(7*b-4*a))
+            r=math.cos(a)**(.65 if flat else 1)
+            x=rx*r*math.cos(b)*wobble
+            y=ry*r*math.sin(b)*wobble
+            z=rz*signed_power(math.sin(a),.65 if flat else 1)*wobble
+            ring.append((x,y,z));q.append(.91+.07*math.cos(a)+.025*math.sin(5*b+a))
+        rings.append(ring);shades.append(q)
+    return surface(rings,shades)
+
+
+def section_plane(scale=1., offset=-.035, low=False):
+    # Longitudinal section in the x-z plane, facing negative y.
+    outline=[(0,.52),(.6,.82),(1.8,1.5),(3.5,2.25),(5.5,2.75),(7.0,2.98),
+             (7.85,2.93),(8.35,2.62),(8.62,2.0),(8.62,-2.0),(8.35,-2.62),
+             (7.85,-2.93),(7.,-2.98),(5.5,-2.75),(3.5,-2.25),(1.8,-1.5),(.6,-.82),(0,-.52)]
+    v=[(4.3+(x-4.3)*scale,offset,z*scale) for x,z in outline]
+    v.append((4.3,offset,0))
+    # Counterclockwise in x/z gives a negative-y normal.
+    c=len(v)-1
+    faces=[(c,(i+1)%c,i) for i in range(c)]
+    return {"v":v,"f":faces,"q":[1.]*len(v),"double":True}
+
+
+def make_meshes(low=False):
+    return {
+        "kernel":kernel(True,low,medium=True), "kernelB":kernel(True,low,variant=1,medium=True),
+        "kernelC":kernel(True,low,variant=2,medium=True), "flint":kernel(False,low,medium=True),
+        "kernelHi":kernel(True,low), "flintHi":kernel(False,low),
+        "halfKernel":kernel(True,low,True), "halfFlint":kernel(False,low,True),
+        "section":section_plane(1,-.02,low),
+        "sectionInner":section_plane(.94,-.045,low),
+        "germ":lump(1.8,.22,1.15,6,low,.04),
+        "cob":cob(low), "cobSlice":cob(low,True), "cobSector":cob_sector(low),
+        "pedicel":rod([(0,0,.6,.55),(.5,0,.8,.65),(1.2,0,.8,.7)],low),
+        "leaf":blade(False,low), "openLeaf":blade(True,low), "stalkLeaf":stalk_leaf(low),
+        "stalk":rod([(-160,-44,7,6),(-115,-43,7,6),(-90,-42,6,5),(-35,-41,6,5),(-30,-41,6.7,5.5),(25,-40,5,4.5),(30,-40,5.8,5),(90,-38,4,3.5),(115,-37,2,2)],low),
+        "shank":rod([(-105,-42,3,3),(-100,-30,3.5,3),(-93,-18,4,3.5),(-85,0,4,3.5),(-80,0,3,3)],low),
+        "fragment":lump(2.2,1.6,1.7,9,low,.30),
+        "debris":lump(4,2.2,.8,3,low,.34),
+        "dough":lump(36,27,13,42,low,.17,True),
+        "portion":lump(24,24,8,13,low,.08,True),
+        "doughSection":lump(30,21,11,16,low,.12,True),
+        "drop":lump(1.2,1.2,1.8,20,low,.04),
+        "silk":rod([(-6,0,.16,.16),(-3,.8,.13,.13),(0,1.4,.1,.1),(4,2,.04,.04)],low),
+    }
+
+
+def inst(shape,p=(0,0,0),r=(0,0,0),s=(1,1,1),mat="kernel",tone=1,motion=None):
+    d={"shape":shape,"p":[round(x,4) for x in p],"r":[round(x,4) for x in r],
+       "s":[round(x,4) for x in s],"mat":mat,"tone":round(tone,3)}
+    if motion: d["motion"]=motion
     return d
 
 
-def ear(husk=None, stalk=False, dry=False, damaged=False):
-    out = [instance("cob", mat="cob")]
-    for row in range(16):
-        z = -70 + row * 140 / 15
-        # Approximation to the cob loft, with smaller kernels near the tips.
-        radius = 11 - 3.0 * (abs(z) / 80) ** 3
-        size = (1 - .22 * (abs(z) / 80) ** 3) * (.97 if dry else 1)
+def ear(husk=None, stalk=False, dry=False, damaged=False, flint=False):
+    rng=random.Random(72)
+    out=[inst("cob",mat="cob")]
+    for row in range(28):
+        z=-79+row*6.05
+        t=(z+86)/173
+        core=core_radius(t)
+        radial=(.84+.16*math.sin(math.pi*t))*(1-.23*t**5)*(1-.46*tip_taper(t)**1.1)*(.97 if dry else 1)
         for col in range(12):
-            a = 30 * col + .7 * math.sin(row * .7)
-            rad = math.radians(a)
-            out.append(instance("pedicel", (radius * math.cos(rad), radius * math.sin(rad), z),
-                                (0, 0, a), (size, size, size), "root"))
-            mat = "damaged" if damaged and row == 7 and col in (0, 1, 2) else "kernel"
-            out.append(instance("kernel", ((radius + .85 * size) * math.cos(rad),
-                                           (radius + .85 * size) * math.sin(rad), z),
-                                (0, 0, a), (size, size, size), mat))
+            count=12 if row<24 else (11,9,7,4)[row-24]
+            if col>=count: continue
+            a=360*col/count+2.6*math.sin(row*.30)+rng.uniform(-1.1,1.1)
+            angle=math.radians(a)
+            zz=z+(col%2-.5)*.9+rng.uniform(-.38,.38)
+            radius=core-.25
+            # Tangential width follows the local circumference.
+            sy=(core+7.4*radial)*math.tan(math.pi/count)/3.65*.98*rng.uniform(.96,1.045)
+            mat="damaged" if damaged and row in (11,12) and col in (1,2) else "kernel"
+            if damaged and row==12 and col==3: continue
+            shape="flint" if flint else rng.choices(["kernel","kernelB","kernelC"],[.55,.30,.15])[0]
+            bx,by=bow(t)
+            out.append(inst(shape,
+                (bx+radius*math.cos(angle),by+radius*math.sin(angle),zz),
+                (rng.uniform(-3.2,3.2),rng.uniform(-1.8,1.8),a),
+                (radial*rng.uniform(.98,1.02),sy, rng.uniform(.99,1.025)),mat,
+                rng.uniform(.94,1.035)))
     if husk:
-        for a in range(0, 360, 60):
-            out.append(instance("openLeaf" if husk == "open" else "leaf",
-                                rot=(0, 0, a), mat="husk"))
+        for a in range(0,360,60):
+            out.append(inst("openLeaf" if husk=="open" else "leaf",r=(0,0,a),
+                            mat="dryHusk" if dry else "husk",tone=rng.uniform(.93,1.06)))
+        if husk=="open":
+            for a in range(0,360,45):
+                out.append(inst("silk",(2*math.cos(math.radians(a)),2*math.sin(math.radians(a)),87),
+                                (20,25,a),mat="silk"))
     if stalk:
-        out.append(instance("stalk", (0, 0, 0), mat="stalk"))
+        out.extend([inst("stalk",mat="stalk"),inst("shank",mat="stalk")])
+        for z,a in [(-35,160),(25,220),(85,120)]:
+            out.append(inst("stalkLeaf",(-41,0,z),r=(0,0,a),mat="stalk"))
     return out
 
 
-def transform_scene(parts, pos=(0, 0, 0), scale=1):
-    # Uniform scale and translation preserve the component orientation.
-    return [{**p, "p": [round(pos[i] + p["p"][i] * scale, 4) for i in range(3)],
-             "s": [round(x * scale, 4) for x in p["s"]]} for p in parts]
-
-
-def pile(seed, count=30, swollen=1, kind="kernel", debris=False):
-    r = random.Random(seed)
-    out = []
+def pile(seed,count=45,kind="kernel",swollen=1,debris=False):
+    rng=random.Random(seed)
+    out=[]
+    # Overlapping layers create a loose heap without a uniform scatter.
     for i in range(count):
-        x, y = r.uniform(-33, 33), r.uniform(-23, 23)
-        z = (1 - min(1, (x / 40) ** 2 + (y / 32) ** 2)) * r.uniform(0, 7)
-        sc = swollen * r.uniform(.87, 1.1)
-        shape = "debris" if debris and i % 7 == 0 else kind
-        mat = "debris" if shape == "debris" else ("fragment" if kind == "fragment" else "kernel")
-        out.append(instance(shape, (x, y, z), (r.uniform(-25, 25), r.uniform(-15, 15), r.uniform(0, 360)),
-                            (sc, sc, sc), mat))
+        a=rng.random()*TAU
+        r=math.sqrt(rng.random())
+        x,y=40*r*math.cos(a),31*r*math.sin(a)
+        z=(1-r*r)*rng.uniform(0,9)+rng.uniform(-1,1)
+        shape="debris" if debris and i%9==0 else kind
+        mat="debris" if shape=="debris" else ("fragment" if kind=="fragment" else "kernel")
+        size=swollen*rng.uniform(.89,1.09)
+        out.append(inst(shape,(x,y,z),(rng.uniform(-85,85),rng.uniform(-32,32),rng.uniform(0,360)),
+                        (size,size,size),mat,rng.uniform(.94,1.04)))
     return out
 
-scenes["M00"] = {"overview": ear("closed", stalk=True), "detail": ear()}
-scenes["M01"] = {"overview": ear("closed"), "detail": ear("open")}
-scenes["M02"] = {"overview": transform_scene(ear("closed"), (-23, 0, 0), .72)
-                + transform_scene(ear("closed"), (23, 0, 8), .72),
-                "detail": ear("closed")}
-scenes["M03"] = {"overview": ear("open"), "detail": ear()}
-scenes["M04"] = {"overview": ear(damaged=True), "detail": pile(4, debris=True)}
-scenes["M05"] = {"overview": ear(dry=True), "detail": pile(5)}
-scenes["M06"] = {"overview": ear(dry=True) + transform_scene(pile(6, 16), (39, 0, -65), .8),
-                "detail": [
-                    instance("cobSlice", mat="cob"),
-                    instance("kernel", (9.05, 0, 0), mat="kernel", motion="loaded"),
-                    instance("pedicel", (7.8, 0, 0), mat="root", motion="root"),
-                    instance("kernel", (8.6, 0, -7), mat="kernel"),
-                    instance("kernel", (8.6, 0, 7), mat="kernel"),
-                    instance("kernel", (5.8, 5.8, 0), (0, 0, 45), mat="kernel")
-                ]}
-scenes["M07"] = {"overview": pile(7, debris=True), "detail": pile(71)}
-scenes["M08"] = {"overview": pile(8, 48), "detail": pile(81, 10)}
-scenes["M09"] = {"overview": pile(9, 32, 1.18), "detail": [
-    instance("halfKernel", scale=(1.18, 1.18, 1.18), mat="kernel"),
-    instance("germ", (2.1, -.12, -.6), scale=(1.18, 1, 1.18), mat="germ")] }
-scenes["M10"] = {"overview": pile(10, 30, 1.18), "detail": pile(101, 10, 1.18)}
-scenes["M11"] = {"overview": pile(11, 80, .65, "fragment"), "detail": pile(111, 20, .65, "fragment")}
-scenes["M12"] = {"overview": [instance("dough", mat="dough")],
-                "detail": pile(12, 55, .45, "fragment")}
-scenes["M13"] = {"overview": [instance("portion", (-24, 0, 0), mat="dough"),
-                              instance("portion", (27, 0, 0), mat="dough")],
-                "detail": [instance("portion", mat="dough")]}
-scenes["M14"] = {"overview": pile(14, 32, .65, "fragment", debris=True),
-                "detail": pile(141, 12, .65, "fragment", debris=True)}
 
-# A separate cutaway is available for every stage where a single kernel matters.
-cut = [instance("halfKernel", mat="pericarp"),
-       instance("halfKernel", (.12, -.02, 0), scale=(.96, 1, .91), mat="endosperm"),
-       instance("germ", (1.8, -.12, -.6), mat="germ")]
-for scene in scenes.values():
-    scene["kernel"] = cut
+def shifted(parts, pos, scale=1):
+    return [{**p,"p":[round(pos[i]+p["p"][i]*scale,4) for i in range(3)],
+             "s":[round(x*scale,4) for x in p["s"]]} for p in parts]
 
-content = json.dumps({"units": "illustrative mm", "meshes": meshes, "scenes": scenes},
-                     separators=(",", ":")) + "\n"
-target = ROOT / "web/corn/geometry.json"
+
+def build():
+    scenes={}
+    scenes["M00"]={"overview":ear("open",True),"detail":ear(dry=True)}
+    scenes["M01"]={"overview":ear("open",True),"detail":ear("open",True)}
+    scenes["M02"]={"overview":shifted(ear("closed"),(-24,0,0),.72)+shifted(ear("closed"),(24,0,8),.72),
+                    "detail":ear("closed")}
+    scenes["M03"]={"overview":ear("open"),"detail":ear(dry=True)}
+    scenes["M04"]={"overview":ear(dry=True,damaged=True),"detail":pile(4,kind="kernel",debris=True)}
+    scenes["M05"]={"overview":ear(dry=True),"detail":pile(5)}
+    scenes["M06"]={"overview":ear(dry=True)+shifted(pile(6,14),(43,0,-65),.8),
+        "detail":[inst("cobSector",mat="cob"),inst("kernel",(12.1,0,0),mat="kernel",motion="loaded"),
+                  inst("pedicel",(10.5,0,0),r=(0,90,0),s=(1,1,1.35),mat="root",motion="root"),
+                  inst("kernel",(10.7,0,-6),mat="kernel",tone=.97),
+                  inst("kernel",(10.7,0,6),mat="kernel",tone=1.02),
+                  inst("kernel",(7.2,7.2,0),r=(0,0,45),mat="kernel")]}
+    scenes["M07"]={"overview":pile(7,50,debris=True),"detail":pile(71,16)}
+    scenes["M08"]={"overview":pile(8,70),"detail":pile(81,18)}
+    scenes["M09"]={"overview":pile(9,40,swollen=1.15),"detail":[inst("halfKernel",s=(1.15,)*3,mat="kernel"),
+         inst("section",s=(1.15,)*3,mat="pericarp"),inst("sectionInner",s=(1.15,)*3,mat="endosperm"),
+         inst("germ",(3.0,-.08,-.3),mat="germ")]}
+    scenes["M10"]={"overview":pile(10,42,swollen=1.17),"detail":pile(101,16,swollen=1.17)}
+    scenes["M11"]={"overview":pile(11,90,"fragment",.85),"detail":pile(111,24,"fragment",.85)}
+    scenes["M12"]={"overview":[inst("dough",mat="dough")],"detail":[inst("doughSection",mat="dough")]}
+    scenes["M13"]={"overview":[inst("portion",(-27,0,0),mat="dough"),inst("portion",(27,0,0),mat="dough",tone=.98)],
+                    "detail":[inst("portion",mat="dough")]}
+    scenes["M14"]={"overview":pile(14,35,"fragment",.75,True),"detail":pile(141,15,"fragment",.75,True)}
+    cut=[inst("halfKernel",mat="pericarp"),inst("section",mat="pericarp"),
+         inst("sectionInner",mat="endosperm"),inst("germ",(3.0,-.08,-.35),mat="germ")]
+    for key,scene in scenes.items():
+        scene["kernel"]=cut if key not in ("M12","M13","M14") else scene["detail"]
+    return {"units":"nominal mm, illustrative white maize","meshes":make_meshes(),
+            "lod":make_meshes(True),"scenes":scenes}
+
+
+content=json.dumps(build(),separators=(",",":"))+"\n"
+target=ROOT/"web/corn/geometry.json"
 if "--check" in sys.argv:
-    if not target.exists() or target.read_text() != content:
+    if not target.exists() or target.read_text()!=content:
         raise SystemExit("Corn geometry is out of date")
 else:
     target.write_text(content)

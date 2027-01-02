@@ -104,3 +104,7 @@ Run `python3 tools/check_meshes.py` for basic mesh checks and `python3 tools/cos
 P05 and P06 also include nominal DXF cutting profiles. Run `python3 tools/cost_field.py` for their cost ranges and `python3 tools/check_field_profiles.py` for profile bounds.
 
 P07–P17 include editable CAD, dimensioned drawings and a [station cost worksheet](docs/station-costs.md). P09 uses purchased food-contact trays. Run `python3 tools/cost_stations.py` to recalculate costs.
+
+## White maize visualization
+
+The [corn studies viewer](https://sguzman.github.io/maize-handtools/corn/) includes white dent and flint forms, rotatable stage meshes and GIF and OBJ export. See the [visual references and rendering notes](docs/white-maize-visuals.md) for assumptions and limitations.
