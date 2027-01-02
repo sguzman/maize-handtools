@@ -1,5 +1,5 @@
 {
-  "modelVersion": "1.0",
+  "modelVersion": "1.1",
   "seed": 1701,
   "designs": [
     {
@@ -374,19 +374,27 @@
     {
       "id": "P04",
       "baseline": {
-        "t": 5.579999999999969,
+        "t": 16.999999999999858,
         "progress": 1,
-        "output": 158.22256055388124,
-        "status": "complete",
-        "reason": "Stroke and modeled recovery target reached",
+        "output": 0,
+        "status": "failed",
+        "reason": "Conditional detachment target not reached",
         "metrics": {
-          "Radial interference (mm)": 1.1000000000000014,
-          "Normal load (N)": 13.200000000000017,
-          "Required push (N)": 34.620000000000005,
-          "Travel (mm)": 180,
-          "Recovered kernel mass (g)": 158.22256055388124,
-          "Residual kernel mass (g)": 1.7774394461187626,
-          "Modeled recovery (%)": 98.88910034617578
+          "Travel (mm)": 204,
+          "Rotation (deg)": 3060.0000000000286,
+          "Active kernel contacts": 4,
+          "Total normal load (N)": 23.154063039922477,
+          "Peak tooth normal load (N)": 5.788515759980854,
+          "Required axial force (N)": 1.9085618121494674,
+          "Required torque (N m)": 0.20998224695747703,
+          "Detached kernels": 0,
+          "Peak axial force (N)": 7.316668424882985,
+          "Peak torque (N m)": 0.8049885868613587,
+          "Peak tooth load so far (N)": 22.190871795914973,
+          "Peak local load so far (N)": 13.19662789286923,
+          "Recovered kernel mass (g)": 0,
+          "Residual kernel mass (g)": 160,
+          "Modeled recovery (%)": 0
         },
         "visual": []
       },
@@ -396,63 +404,63 @@
           "value": 30,
           "status": "failed",
           "reason": "Ear bypasses the tooth crowns",
-          "t": 0.02,
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 33,
           "status": "failed",
           "reason": "Ear bypasses the tooth crowns",
-          "t": 0.02,
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 36,
           "status": "failed",
           "reason": "Ear bypasses the tooth crowns",
-          "t": 0.02,
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 39,
-          "status": "complete",
-          "reason": "Stroke and modeled recovery target reached",
-          "t": 5.05999999999998,
-          "output": 158.22256055388124
+          "status": "failed",
+          "reason": "Conditional detachment target not reached",
+          "t": 16.999999999999858,
+          "output": 0
         },
         {
           "value": 43,
           "status": "complete",
-          "reason": "Stroke and modeled recovery target reached",
-          "t": 6.219999999999955,
-          "output": 158.22256055388124
+          "reason": "Conditional contact screen reached target",
+          "t": 16.999999999999858,
+          "output": 160
         },
         {
           "value": 46,
           "status": "complete",
-          "reason": "Stroke and modeled recovery target reached",
-          "t": 7.539999999999927,
-          "output": 158.22256055388124
+          "reason": "Conditional contact screen reached target",
+          "t": 16.999999999999858,
+          "output": 160
         },
         {
           "value": 49,
           "status": "failed",
-          "reason": "Ear exceeds the bare tube opening",
-          "t": 0.02,
+          "reason": "Circular ear envelope exceeds bare flats",
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 52,
           "status": "failed",
-          "reason": "Ear exceeds the bare tube opening",
-          "t": 0.02,
+          "reason": "Circular ear envelope exceeds bare flats",
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 55,
           "status": "failed",
-          "reason": "Ear exceeds the bare tube opening",
-          "t": 0.02,
+          "reason": "Circular ear envelope exceeds bare flats",
+          "t": 0.01,
           "output": 0
         }
       ]
@@ -460,19 +468,27 @@
     {
       "id": "P04R1",
       "baseline": {
-        "t": 6.1199999999999575,
+        "t": 16.999999999999858,
         "progress": 1,
-        "output": 158.22256055388124,
+        "output": 160,
         "status": "complete",
-        "reason": "Stroke and modeled recovery target reached",
+        "reason": "Conditional contact screen reached target",
         "metrics": {
-          "Radial interference (mm)": 1.9499999999999993,
-          "Normal load (N)": 23.39999999999999,
-          "Required push (N)": 38.19,
-          "Travel (mm)": 180,
-          "Recovered kernel mass (g)": 158.22256055388124,
-          "Residual kernel mass (g)": 1.7774394461187626,
-          "Modeled recovery (%)": 98.88910034617578
+          "Travel (mm)": 204,
+          "Rotation (deg)": 3060.0000000000286,
+          "Active kernel contacts": 0,
+          "Total normal load (N)": 0,
+          "Peak tooth normal load (N)": 0,
+          "Required axial force (N)": 0,
+          "Required torque (N m)": 0,
+          "Detached kernels": 144,
+          "Peak axial force (N)": 15.337246844492444,
+          "Peak torque (N m)": 0.9034384127428257,
+          "Peak tooth load so far (N)": 34.528530822063054,
+          "Peak local load so far (N)": 23.397532604537943,
+          "Recovered kernel mass (g)": 160,
+          "Residual kernel mass (g)": 0,
+          "Modeled recovery (%)": 100
         },
         "visual": []
       },
@@ -482,63 +498,63 @@
           "value": 22,
           "status": "failed",
           "reason": "Ear bypasses the tooth crowns",
-          "t": 0.02,
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 24,
           "status": "failed",
           "reason": "Ear bypasses the tooth crowns",
-          "t": 0.02,
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 27,
-          "status": "complete",
-          "reason": "Stroke and modeled recovery target reached",
-          "t": 5.219999999999977,
-          "output": 158.22256055388124
+          "status": "failed",
+          "reason": "Conditional detachment target not reached",
+          "t": 16.999999999999858,
+          "output": 0
         },
         {
           "value": 29,
           "status": "complete",
-          "reason": "Stroke and modeled recovery target reached",
-          "t": 5.799999999999964,
-          "output": 158.22256055388124
+          "reason": "Conditional contact screen reached target",
+          "t": 16.999999999999858,
+          "output": 160
         },
         {
           "value": 31,
           "status": "complete",
-          "reason": "Stroke and modeled recovery target reached",
-          "t": 6.499999999999949,
-          "output": 158.22256055388124
+          "reason": "Conditional contact screen reached target",
+          "t": 16.999999999999858,
+          "output": 160
         },
         {
           "value": 33,
           "status": "complete",
-          "reason": "Stroke and modeled recovery target reached",
-          "t": 7.379999999999931,
-          "output": 158.22256055388124
+          "reason": "Conditional contact screen reached target",
+          "t": 16.999999999999858,
+          "output": 160
         },
         {
           "value": 36,
           "status": "failed",
-          "reason": "Ear exceeds the bare tube opening",
-          "t": 0.02,
+          "reason": "Circular ear envelope exceeds bare flats",
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 38,
           "status": "failed",
-          "reason": "Ear exceeds the bare tube opening",
-          "t": 0.02,
+          "reason": "Circular ear envelope exceeds bare flats",
+          "t": 0.01,
           "output": 0
         },
         {
           "value": 40,
           "status": "failed",
-          "reason": "Ear exceeds the bare tube opening",
-          "t": 0.02,
+          "reason": "Circular ear envelope exceeds bare flats",
+          "t": 0.01,
           "output": 0
         }
       ]

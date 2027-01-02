@@ -25,7 +25,8 @@ for(const s of specs){
   }
   const a=simulate(s),b=simulate(s);
   assert.deepEqual(a,b,s.id+" deterministic");finite(a);
-  assert.equal(a.final.status,"complete",s.id+" baseline");
+  if(s.id==="P04")assert.equal(a.final.status,"failed","P04 baseline exposes insufficient local traction");
+  else assert.equal(a.final.status,"complete",s.id+" baseline");
   assert.ok(a.trace.length>1&&a.trace.length<=363,s.id+" trace length");
   for(let i=0;i<a.trace.length;i++){
     const t=a.trace[i];assert.ok(t.progress>=0&&t.progress<=1,s.id+" progress");
@@ -56,8 +57,11 @@ assert.throws(()=>grid(spec("P04"),{},1701,"diam","diam"));
 status("P01",{mu:0.1},"failed");
 status("P02",{load:100,hand:5},"failed");
 status("P03",{normal:200},"failed");status("P03",{rate:0.001},"failed");
-status("P04",{rate:0.001},"failed");status("P04",{diam:30},"failed");status("P04",{diam:55},"failed");
+status("P04",{shear:30},"failed");status("P04",{diam:30},"failed");status("P04",{diam:55},"failed");
 status("P04R1",{diam:30},"complete");status("P04R1",{diam:38},"failed");
+status("P04R1",{rpm:0},"failed");status("P04R1",{torque:0},"failed");
+status("P04R1",{core:30},"failed");status("P04R1",{shear:20},"failed");
+status("P04R1",{crush:5},"failed");
 status("P05",{load:100,allow:10},"failed");status("P06",{squeeze:5},"failed");
 status("P07",{mass:30,normal:10},"failed");
 status("P09",{initial:28,equilibrium:20,target:14},"incomplete");
@@ -72,7 +76,7 @@ status("P15",{aim:70},"failed");
 status("P16",{target:75,tol:1},"failed");
 status("P17",{waste:20,capacity:1},"failed");
 assert.throws(()=>parameters(spec("P04"),{diam:999}),RangeError);
-const shell=run("P04").metrics;
+const shell=run("P04R1").metrics;
 assert.ok(Math.abs(shell["Recovered kernel mass (g)"]+shell["Residual kernel mass (g)"]-160)<1e-8,"kernel mass balance");
 const d=run("P09"),m=d.metrics;
 assert.ok(Math.abs(m["Water removed (kg)"]+m["Dry solids (kg)"]/(1-m["Moisture wet basis (%)"]/100)-5)<1e-8,"dry mass balance");

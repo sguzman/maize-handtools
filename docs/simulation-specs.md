@@ -6,7 +6,7 @@ The [design laboratory](https://sguzman.github.io/maize-handtools/lab/) runs det
 
 A completed run establishes that the stated equations and thresholds reach the stated output under the selected assumptions. A failed run identifies a modeled limit. An incomplete run reached the time horizon. None establishes that a fabricated device works, that its materials are safe, or that food is safe. No measured reliability or throughput is available.
 
-The meshes are actual exported CAD components. WebGL renders them when available. A perspective canvas renderer provides orbit, pan, zoom and wireframe when WebGL is unavailable. Assembly placement follows the OpenSCAD reference where modeled. Purchased hardware and workpieces are omitted. The animated cross-section is illustrative and driven by numerical state; it is not a contact solver or a moving CAD assembly. The simulation does not import mesh geometry into a physics solver. Dimensions used in equations are stated below or in the engine.
+The meshes are actual exported CAD components. WebGL renders them when available. A perspective canvas renderer provides orbit, pan, zoom and wireframe when WebGL is unavailable. Assembly placement follows the OpenSCAD reference where modeled. Purchased hardware and workpieces are omitted. The animated cross-section is illustrative and driven by numerical state; it is not a contact solver or a moving CAD assembly. The simulation does not import mesh geometry into a physics solver. Dimensions used in equations are stated below or in the engine. The [stage audit](stage-audit.md) identifies gaps between these proxies and the complete process. The [sheller mechanics review](sheller-mechanics.md) explains the conditional contact screen.
 
 ## Reproduce a run
 
@@ -29,7 +29,7 @@ The default seed is 1701. Use `--seed` for another unsigned 32-bit seed. Each ru
 | Grip | Constant friction and resisting torque, 0.04 kg m² inertia and 60° detachment angle. |
 | Wedge | Coulomb friction and a rectangular cantilever root. Constant resistance and an assumed 50 mm/s unloaded insertion speed. |
 | Rub | Friction-limited stroke, assumed damage threshold and exponential release with travel. |
-| Shell | Circular approximation to a square throat, linear contact stiffness, 60 mm/s unloaded feed and exponential release with travel. Rotation is implicit. |
+| Shell | Circular ear and core envelopes, 144 sampled kernels, four flat crowns, linear local stiffness and Coulomb friction. Rotation and axial feed are prescribed. Detachment requires assumed force and sliding-work thresholds. The screen omits tooth flank bearing and actual fracture. |
 | Carry | Equal load sharing, 10 mm sleeve eccentricity and a simply supported 8 mm bar over 100 mm. |
 | Sort | Seeded independent defect and detection draws. Hidden hazards are independent of visible defects. |
 | Dry | Exponential dry-basis moisture exchange with constant equilibrium; four timber rails share the load. |
@@ -173,32 +173,37 @@ Meshes `board.stl`.
 
 ### P04 · Tubular sheller · M06
 
-**Input state** — A dry ear with a measured diameter, an axial push and internal tooth contact.
+**Input state** — A dry ear envelope, core envelope, hand force and torque, feed and rotation rates, and assumed contact properties.
 
-**Expected output** — Estimated released and residual kernel mass after travel, or bypass, jam or force-limit failure.
+**Expected output** — Conditional detached and residual mass estimates, or a fit, load or detachment warning. Actual recovery is unknown.
 
-**Mechanism** — Four fixed ramps engage kernels as the ear advances and turns. Opposed crowns leave a nominal 38.8 mm opening.
+**Mechanism** — Four fixed crowns contact individual kernel locations as the ear turns and advances. Friction supplies a tangential load in this simplified screen. The real tooth may also apply bearing forces.
 
-**Equation** — Radial interference = (diameter - 38.8)/2. Normal force = stiffness × interference. Push demand = mu N + release force. Released fraction = 1 − exp(−rate × travel).
+**Equation** — Bare flats 46.8 mm and opposed crowns 38.8 mm. For each sampled kernel, N = k max(0, r cos(delta) - crown/2) within the 10 mm crown. Friction = mu N, resolved along axial and circumferential sliding. Sum axial forces and torques. Detach only when tangential force and accumulated sliding-work proxy both exceed assumed thresholds.
 
-**Assumptions** — Square opening is approximated by a circular throat. Stiffness, release force and release rate per mm are assumptions. Rotation and breakage are unresolved.
+**Assumptions** — A staggered 12 by 12 kernel lattice and circular envelopes approximate contact with flat crowns. Stiffness, shear, work and compression limits are unmeasured. Sliding work is only a proxy for energy delivered to the pedicel. Tooth flanks, axial entry, kernel shape, neighbor support, bearing, cob damage and slip are unresolved.
 
-**Failure conditions** — An ear over 46.8 mm cannot enter the bare flats. Excess force or recovery below the chosen target stops the model.
+**Failure conditions** — Reject incompatible envelopes, excessive assumed contact loads or hand force/torque, and insufficient conditional detachment. A passing screen cannot prove shelling or safe loads.
 
-**Measurements needed** — Measure ear and core diameters, torque, axial force, kernel damage and tooth retention. Fit stiffness from observations.
+**Measurements needed** — Measure ear and core profiles, pedicel detachment force in relevant directions, force versus displacement, hand torque and axial force, breakage, residual kernels and repeated-lot variability.
 
-Integration step 0.02 s. Horizon 30 s. Stress sweep `diam`.
+Integration step 0.01 s. Horizon 180 s. Stress sweep `diam`.
 
 | Parameter | Range | Default | Step |
 | --- | --- | --- | --- |
-| Ear diameter (`diam`) | 30–55 mm | 41 mm | 1 mm |
-| Contact stiffness (`stiff`) | 1–60 N/mm | 12 N/mm | 1 N/mm |
-| Friction coefficient (`mu`) | 0.1–0.9 | 0.35 | 0.05 |
-| Kernel release force (`release`) | 5–120 N | 30 N | 5 N |
-| Axial push force (`hand`) | 10–200 N | 75 N | 5 N |
-| Ear length (`travel`) | 80–260 mm | 180 mm | 5 mm |
-| Assumed tooth normal limit (`limit`) | 10–250 N | 180 N | 5 N |
-| Assumed release rate (`rate`) | 0.001–0.08 1/mm | 0.025 1/mm | 0.001 1/mm |
+| Ear envelope diameter (`diam`) | 30–55 mm | 41 mm | 1 mm |
+| Core envelope diameter (`core`) | 10–45 mm | 32 mm | 1 mm |
+| Assumed stiffness per contact (`stiff`) | 1–40 N/mm | 12 N/mm | 1 N/mm |
+| Friction coefficient (`mu`) | 0.1–0.9 | 0.45 | 0.05 |
+| Rotation rate (`rpm`) | 0–90 rpm | 30 rpm | 5 rpm |
+| Axial feed rate (`feed`) | 2–30 mm/s | 12 mm/s | 2 mm/s |
+| Available axial force (`hand`) | 10–200 N | 75 N | 5 N |
+| Available hand torque (`torque`) | 0–10 N m | 4 N m | 0.25 N m |
+| Assumed tangential detachment threshold (`shear`) | 1–30 N | 6 N | 1 N |
+| Assumed contact work threshold (`fracture`) | 1–100 N mm | 20 N mm | 1 N mm |
+| Assumed kernel compression limit (`crush`) | 5–100 N | 45 N | 5 N |
+| Assumed normal limit per tooth (`limit`) | 10–250 N | 180 N | 5 N |
+| Kernel-bearing length (`travel`) | 80–260 mm | 180 mm | 5 mm |
 | Available kernel mass (`kernel`) | 40–350 g | 160 g | 5 g |
 | Required recovery (`target`) | 50–100 % | 95 % | 1 % |
 
@@ -206,32 +211,37 @@ Meshes `tooth.stl`, `tube.stl`.
 
 ### P04R1 · Small-bore tubular sheller · M06
 
-**Input state** — A smaller dry ear, an axial push and contact with four fixed teeth.
+**Input state** — A dry ear envelope, core envelope, hand force and torque, feed and rotation rates, and assumed contact properties.
 
-**Expected output** — Estimated released and residual kernel mass for smaller ears, or a bypass, jam or force-limit warning.
+**Expected output** — Conditional detached and residual mass estimates, or a fit, load or detachment warning. Actual recovery is unknown.
 
-**Mechanism** — The R1 tube has a smaller bore than R0. The same tooth geometry engages the ear as it turns and advances.
+**Mechanism** — Four fixed crowns contact individual kernel locations as the ear turns and advances. Friction supplies a tangential load in this simplified screen. The real tooth may also apply bearing forces.
 
-**Equation** — Bare opening = 34.1 mm; opposing crowns = 26.1 mm. Interference = (diameter - 26.1)/2. Push demand = mu k interference + release force.
+**Equation** — Bare flats 34.1 mm and opposed crowns 26.1 mm. For each sampled kernel, N = k max(0, r cos(delta) - crown/2) within the 10 mm crown. Friction = mu N, resolved along axial and circumferential sliding. Sum axial forces and torques. Detach only when tangential force and accumulated sliding-work proxy both exceed assumed thresholds.
 
-**Assumptions** — Same circular throat, linear stiffness and assumed release rate as R0. Rotation and kernel damage are unresolved.
+**Assumptions** — A staggered 12 by 12 kernel lattice and circular envelopes approximate contact with flat crowns. Stiffness, shear, work and compression limits are unmeasured. Sliding work is only a proxy for energy delivered to the pedicel. Tooth flanks, axial entry, kernel shape, neighbor support, bearing, cob damage and slip are unresolved.
 
-**Failure conditions** — An ear above 34.1 mm cannot enter the bare flats. A diameter at or below 26.1 mm bypasses the crowns. Recovery below the chosen target also fails.
+**Failure conditions** — Reject incompatible envelopes, excessive assumed contact loads or hand force/torque, and insufficient conditional detachment. A passing screen cannot prove shelling or safe loads.
 
-**Measurements needed** — Verify local tube stock, actual clearances, tooth retention and force versus recovery on matched ears.
+**Measurements needed** — Measure ear and core profiles, pedicel detachment force in relevant directions, force versus displacement, hand torque and axial force, breakage, residual kernels and repeated-lot variability.
 
-Integration step 0.02 s. Horizon 30 s. Stress sweep `diam`.
+Integration step 0.01 s. Horizon 180 s. Stress sweep `diam`.
 
 | Parameter | Range | Default | Step |
 | --- | --- | --- | --- |
-| Ear diameter (`diam`) | 22–40 mm | 30 mm | 1 mm |
-| Contact stiffness (`stiff`) | 1–60 N/mm | 12 N/mm | 1 N/mm |
-| Friction coefficient (`mu`) | 0.1–0.9 | 0.35 | 0.05 |
-| Kernel release force (`release`) | 5–120 N | 30 N | 5 N |
-| Axial push force (`hand`) | 10–200 N | 75 N | 5 N |
-| Ear length (`travel`) | 80–260 mm | 180 mm | 5 mm |
-| Assumed tooth normal limit (`limit`) | 10–250 N | 180 N | 5 N |
-| Assumed release rate (`rate`) | 0.001–0.08 1/mm | 0.025 1/mm | 0.001 1/mm |
+| Ear envelope diameter (`diam`) | 22–40 mm | 30 mm | 1 mm |
+| Core envelope diameter (`core`) | 10–34 mm | 22 mm | 1 mm |
+| Assumed stiffness per contact (`stiff`) | 1–40 N/mm | 12 N/mm | 1 N/mm |
+| Friction coefficient (`mu`) | 0.1–0.9 | 0.45 | 0.05 |
+| Rotation rate (`rpm`) | 0–90 rpm | 30 rpm | 5 rpm |
+| Axial feed rate (`feed`) | 2–30 mm/s | 12 mm/s | 2 mm/s |
+| Available axial force (`hand`) | 10–200 N | 75 N | 5 N |
+| Available hand torque (`torque`) | 0–10 N m | 4 N m | 0.25 N m |
+| Assumed tangential detachment threshold (`shear`) | 1–30 N | 6 N | 1 N |
+| Assumed contact work threshold (`fracture`) | 1–100 N mm | 20 N mm | 1 N mm |
+| Assumed kernel compression limit (`crush`) | 5–100 N | 45 N | 5 N |
+| Assumed normal limit per tooth (`limit`) | 10–250 N | 180 N | 5 N |
+| Kernel-bearing length (`travel`) | 80–260 mm | 180 mm | 5 mm |
 | Available kernel mass (`kernel`) | 40–350 g | 160 g | 5 g |
 | Required recovery (`target`) | 50–100 % | 95 % | 1 % |
 

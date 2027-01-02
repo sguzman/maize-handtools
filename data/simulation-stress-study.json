@@ -1,5 +1,5 @@
 {
-  "modelVersion": "1.0",
+  "modelVersion": "1.1",
   "matrixSeed": 1701,
   "ensembleSeeds": "(i + 1) * 2654435761 modulo 2^32, i = 0..99",
   "matrices": [
@@ -26,135 +26,135 @@
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 5.299999999999975
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Conditional detachment target not reached",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
+          },
+          {
+            "status": "failed",
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 6.01999999999996
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 6.95999999999994
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 8.239999999999913
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
+            "t": 0.01
           },
           {
             "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 10.099999999999874
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ]
       ]
@@ -182,135 +182,135 @@
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 5.07999999999998
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 5.359999999999974
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Conditional detachment target not reached",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Conditional detachment target not reached",
+            "t": 16.999999999999858
+          },
+          {
+            "status": "failed",
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
+          },
+          {
+            "status": "failed",
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 5.199999999999977
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 6.219999999999955
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Conditional detachment target not reached",
+            "t": 16.999999999999858
+          },
+          {
+            "status": "complete",
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
+          },
+          {
+            "status": "failed",
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 5.3199999999999745
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 7.439999999999929
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Conditional detachment target not reached",
+            "t": 16.999999999999858
+          },
+          {
+            "status": "complete",
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
+          },
+          {
+            "status": "failed",
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 5.4599999999999715
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 9.219999999999892
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Conditional detachment target not reached",
+            "t": 16.999999999999858
+          },
+          {
+            "status": "complete",
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
+          },
+          {
+            "status": "failed",
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ],
         [
           {
             "status": "failed",
             "reason": "Ear bypasses the tooth crowns",
-            "t": 0.02
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 5.619999999999968
-          },
-          {
-            "status": "complete",
-            "reason": "Stroke and modeled recovery target reached",
-            "t": 12.13999999999983
+            "t": 0.01
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Conditional detachment target not reached",
+            "t": 16.999999999999858
+          },
+          {
+            "status": "complete",
+            "reason": "Conditional contact screen reached target",
+            "t": 16.999999999999858
           },
           {
             "status": "failed",
-            "reason": "Ear exceeds the bare tube opening",
-            "t": 0.02
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
+          },
+          {
+            "status": "failed",
+            "reason": "Circular ear envelope exceeds bare flats",
+            "t": 0.01
           }
         ]
       ]

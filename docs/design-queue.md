@@ -18,4 +18,4 @@ See the [roadmap](engineering-roadmap.md) for design gates and [future validatio
 
 ## Sheller revision
 
-[P04 R1](../designs/P04R1-small-bore-sheller.md) is a smaller-bore alternative prompted by the [digital stress study](simulation-findings.md). Its physical fit and performance remain unverified.
+[P04 R1](../designs/P04R1-small-bore-sheller.md) is a smaller-bore alternative prompted by the [digital stress study](simulation-findings.md). Its physical fit and performance remain unverified. See the [mechanics review](sheller-mechanics.md) and [stage audit](stage-audit.md).

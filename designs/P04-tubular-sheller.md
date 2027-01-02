@@ -10,6 +10,8 @@ Pongen and Temjennungsang reported a field demonstration in Nagaland with a diff
 
 [Read the field study](https://ndpublisher.in/files/html/PerformanceEvaluationofTubularMaizeShellerunderFrontlineDemonstration.html)
 
+The proposed load path and the limits of the conditional contact screen are documented in the [sheller mechanics review](../docs/sheller-mechanics.md). The original exponential recovery estimate was removed because it did not establish pedicel failure. Neither R0 nor R1 has demonstrated kernel removal.
+
 ## Fit before fabrication
 
 Measure at least 30 dry ears from the intended variety. Record maximum kernel diameter, core diameter, length and moisture. P04 has 46.8 mm nominal inside flats and 38.8 mm between opposing tooth crowns. An ear wider than the bare opening will not pass freely. A core near the crown clearance may jam. Small ears may never engage. Test a commercial sheller and revise the tube size or tooth height if the measured range does not fit.

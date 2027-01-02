@@ -8,6 +8,8 @@ Open design workspace for one-person harvesting and processing of white maize in
 
 [Open the interactive 3D viewer and simulation](https://sguzman.github.io/maize-handtools/lab/). Select each design to inspect its STL assembly, play its mechanism model, change assumptions and run stress sweeps.
 
+- [Stage audit and remaining work](docs/stage-audit.md)
+- [Sheller mechanics review](docs/sheller-mechanics.md)
 - [Simulation specifications](docs/simulation-specs.md)
 - [Stress findings and R1 sheller decision](docs/simulation-findings.md)
 - [P04 R1 small-bore sheller](designs/P04R1-small-bore-sheller.md)

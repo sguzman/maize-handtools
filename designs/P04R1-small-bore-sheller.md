@@ -19,9 +19,13 @@ The [P04 R0](P04-tubular-sheller.md) simulation bypasses the teeth with a 30 mm 
 
 ## Input and output
 
-Start with a dry ear whose actual diameter and core fit the selected tube. Turn the ear while applying light axial pressure. Fixed ramps engage the kernels and transmit force into the tube. The desired output is kernels separated from the cob. The numerical model estimates stroke and recovery from assumed contact, push and release rate. It estimates recovery using an assumed exponential release rate. It does not validate actual recovery, breakage or cob fracture.
+Input is a dry ear with measured diameter and core profile, plus operator push and turning torque. The intended output is separated kernels and a cob. Recovery, breakage and labor are unknown.
 
-The [design laboratory](https://sguzman.github.io/maize-handtools/lab/?design=P04R1) compares assumed force and geometry. At 30 mm and default assumptions, R1 gives 1.95 mm radial interference, 23.4 N normal force and 38.19 N push demand. The modeled stroke completes in 6.12 s. R0 bypasses at that diameter. R1 also excludes ears above the bare opening, and its assumed stiffness and force have no measured calibration.
+A kernel is attached to the cob through its pedicel. As the ear turns, a tooth flank can bear against a kernel and friction can transmit tangential force. The force acts above the attachment, producing shear and bending at the base. Neighboring kernels can constrain motion. The kernel can also crush or the cob can break before the attachment fails. The operator and tube provide the opposing force and torque.
+
+The four teeth share one axial station. The CAD has tangential slopes and no designed axial lead-in on the tooth ends. Pushing alone can catch the ear. The square bore, taper and off-center motion affect clearance. The 26.1 mm crown gap establishes only nominal geometry.
+
+The [mechanics review](../docs/sheller-mechanics.md) documents the force path, equations, limitations and required measurements. The [laboratory](https://sguzman.github.io/maize-handtools/lab/?design=P04R1) now uses a conditional contact screen with explicit rotation, torque, force and work thresholds. Those thresholds are unmeasured, and the model omits flank bearing, entry impact and actual fracture. A passing run cannot establish recovery.
 
 ## Fabrication and cost
 

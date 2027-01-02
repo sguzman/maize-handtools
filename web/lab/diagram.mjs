@@ -60,13 +60,28 @@ export function drawDiagram(canvas,s,spec,p,options={}) {
       ear(160+f*365,180,1.05,f*2*Math.PI);
       arrow(110,97,240,97);arrow(310,95,310,145);label(110,80,"Stroke");label(322,111,"Normal force");
       for(let i=0;i<Math.floor(f*16);i++)oval(130+(i*27)%430,252+(i%3)*5,5,3,corn);break;
-    case "shell":
-      rect(230,85,230,23,metal);rect(230,212,230,23,metal);
-      for(let x=245;x<450;x+=48){poly([[x,108],[x+18,108],[x+10,130]],metal);poly([[x,212],[x+18,212],[x+10,190]],metal);}
-      ear(95+f*445,160,0.95,0);
-      arrow(40,70,160,70);label(40,50,"Axial push");
-      for(let i=0;i<Math.floor(f*22);i++)oval(260+(i*31)%190,245+(i%3)*7,5,3,corn);
-      label(245,62,"Tube and tooth crowns");break;
+    case "shell": {
+      // One axial tooth station, plus a separate view across the square tube.
+      rect(180,91,240,18,metal);rect(180,211,240,18,metal);
+      rect(261,109,77,12,metal);rect(261,199,77,12,metal);
+      ear(55+f*385,160,0.82,0);
+      arrow(35,75,135,75);label(35,56,"Axial feed");
+      label(184,76,"One tooth station");
+      const cx=565,cy=158;
+      rect(cx-61,cy-61,122,122,metal);
+      rect(cx-53,cy-53,106,106,light);
+      for(const [x,y,w,h] of [[cx-15,cy-53,30,13],[cx-15,cy+40,30,13],
+        [cx-53,cy-15,13,30],[cx+40,cy-15,13,30]])rect(x,y,w,h,metal);
+      oval(cx,cy,46,46,corn);oval(cx,cy,Math.min(36,46*p.core/p.diam),
+        Math.min(36,46*p.core/p.diam),light);
+      ctx.beginPath();ctx.arc(cx,cy,72,-2.6,-0.7);ctx.strokeStyle=bad;ctx.lineWidth=3;ctx.stroke();
+      arrow(cx+55,cy-46,cx+59,cy-39);label(499,57,"Across tube");
+      const count=m["Detached kernels"]||0;
+      for(let i=0;i<Math.min(22,Math.ceil(count/144*22));i++)
+        oval(225+(i*31)%180,245+(i%3)*7,5,3,corn);
+      label(35,302,`Rotation ${(m["Rotation (deg)"]||0).toFixed(0)}° · ${count} / 144 conditional detachments`);
+      break;
+    }
     case "carry": {
       const y=155-65*f;
       rect(180,y,340,105,light);for(let x=200;x<510;x+=35)line(x,y+12,x,y+95,metal,4);

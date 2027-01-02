@@ -67,4 +67,4 @@ For each design, separate material consumed, cash needed for minimum purchase le
 
 Measure total labor per kilogram of recovered grain and fresh masa, with moisture states recorded. Include setup, cleaning, rework and losses. Track elapsed time separately for drying and steeping. Compare capital and operating costs at the user's batch size. A design earns adoption only after a safe, repeatable trial shows a worthwhile benefit.
 
-All initial milestones have digital design records. Physical stress testing is deferred. The [future validation plan](validation-plan.md) records the evidence required before performance or strength claims. Continue the remaining digital designs while that work is deferred.
+All initial milestones have digital design records. The [stage audit](stage-audit.md) identifies incomplete process models and engineering work. Physical stress testing is deferred. The [future validation plan](validation-plan.md) records the evidence required before performance or strength claims. Continue the remaining digital designs while that work is deferred.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+<title id="title">Kernel attachment and possible tooth force</title>
+<desc id="desc">Conceptual section showing a kernel connected to the cob by a pedicel. A tooth applies a sideways contact force above the attachment, creating a bending moment and shear. The cob provides a reaction.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a33e2a"/></marker>
+<marker id="reaction" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#315d70"/></marker>
+</defs>
+<rect width="760" height="330" rx="12" fill="#f5f4ed"/>
+<g stroke="#34464b" stroke-width="2" stroke-linejoin="round">
+<path d="M40 235 Q210 218 400 235 L400 295 L40 295 Z" fill="#b78b58"/>
+<path d="M190 202 L202 232 L222 232 L236 202 Z" fill="#a97943"/>
+<path d="M167 77 Q212 55 260 78 L249 149 Q242 183 230 205 L196 205 Q172 173 163 130 Z" fill="#e8b751"/>
+<path d="M65 99 Q91 83 126 99 L143 171 L131 221 L93 223 Q70 182 65 99 Z" fill="#f0ce77"/>
+<path d="M292 91 Q323 75 354 97 L365 167 L350 222 L309 224 Q288 170 292 91 Z" fill="#f0ce77"/>
+<path d="M276 31 L390 31 L390 73 L270 99 L253 90 Z" fill="#82a4ae"/>
+</g>
+<g fill="none" stroke-width="3" marker-end="url(#arrow)">
+<path d="M254 105 L122 105"/>
+<path d="M251 168 Q272 194 243 211"/>
+</g>
+<g fill="none" stroke="#315d70" stroke-width="3" marker-end="url(#reaction)"><path d="M210 241 L266 241"/></g>
+<g stroke="#34464b" stroke-width="1.4" fill="none">
+<path d="M222 216 L425 219"/><path d="M325 260 L425 268"/>
+<path d="M330 46 L425 50"/><path d="M200 82 L140 48 L55 48"/>
+<path d="M247 184 L425 154"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#243b42">
+<text x="40" y="38">Kernel</text>
+<text x="40" y="124" fill="#a33e2a">Sideways force</text>
+<text x="425" y="46">Tooth contact</text>
+<text x="425" y="67">above the attachment</text>
+<text x="425" y="150">Bending and shear</text>
+<text x="425" y="171">at the kernel base</text>
+<text x="425" y="214">Pedicel</text>
+<text x="425" y="235">connects kernel to cob</text>
+<text x="425" y="270">Cob reaction</text>
+<text x="40" y="317" font-size="13">Conceptual section · force directions depend on actual contact · not to scale</text>
+</g>
+</svg>

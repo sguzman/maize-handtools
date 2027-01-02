@@ -12,7 +12,7 @@ const ensembles=[["P08","Missed visible defects"],["P08","Accepted hidden hazard
   return {id,metric,runs:100,complete:runs.filter(r=>r.status==="complete").length,
     min:Math.min(...vals),max:Math.max(...vals),mean:vals.reduce((a,b)=>a+b,0)/vals.length};
 });
-const data={modelVersion:"1.0",matrixSeed:1701,ensembleSeeds:"(i + 1) * 2654435761 modulo 2^32, i = 0..99",matrices,ensembles};
+const data={modelVersion:"1.1",matrixSeed:1701,ensembleSeeds:"(i + 1) * 2654435761 modulo 2^32, i = 0..99",matrices,ensembles};
 const content=JSON.stringify(data,null,2)+"\n",path=resolve(root,"data/simulation-stress-study.json");
 if(process.argv.includes("--check")){
   if(readFileSync(path,"utf8")!==content)throw Error("Stress study is out of date");

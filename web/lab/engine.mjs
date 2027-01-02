@@ -27,7 +27,12 @@ function initial(spec, p, seed) {
   switch (spec.family) {
     case "survey": a.values=[]; break;
     case "grip": a.theta=0; a.omega=0; break;
-    case "wedge": case "rub": case "shell": a.x=0; break;
+    case "wedge": case "rub": a.x=0; break;
+    case "shell":
+      a.x=0; a.angle=0; a.maxPush=0; a.maxTorque=0; a.maxTooth=0; a.maxLocal=0;
+      // Twelve rows of twelve kernels are an illustrative sampling lattice.
+      a.cells=Array.from({length:144},()=>({work:0,detached:false}));
+      break;
     case "carry": break;
     case "sort":
       a.items=Array.from({length:Math.round(p.count)},()=>({bad:r()<p.defects/100, hidden:r()<p.hidden/100, u:r()}));
@@ -118,21 +123,77 @@ function tick(spec, p, s, dt) {
       } break;
     }
     case "shell": {
+      // A conditional friction/work screen, not a fracture or solid-contact solver.
+      // Flat tooth crowns occupy 24 mm axially and 10 mm tangentially.
       const bore=spec.id==="P04R1"?34.1:46.8, crown=bore-8;
-      const interference=Math.max(0,(p.diam-crown)/2), n=p.stiff*interference;
-      const req=p.mu*n+p.release;
-      Object.assign(m,{"Radial interference (mm)":interference,"Normal load (N)":n,"Required push (N)":req});
-      if(p.diam>bore){fail(s,"Ear exceeds the bare tube opening");break;}
-      if(interference<=0){fail(s,"Ear bypasses the tooth crowns");break;}
-      if(n>p.limit){fail(s,"Assumed tooth load limit exceeded");break;}
-      if(req>=p.hand){fail(s,"Axial force insufficient");break;}
-      a.x=Math.min(p.travel,a.x+60*(1-req/p.hand)*dt);
-      m["Travel (mm)"]=a.x;progress(s,a.x/p.travel);
-      const recovered=releaseEstimate(p,s,a.x);
-      if(a.x>=p.travel){
-        if(recovered)done(s,"Stroke and modeled recovery target reached");
-        else fail(s,"Modeled recovery below the chosen target");
-      } break;
+      const rmm=p.diam/2, omega=p.rpm*2*Math.PI/60, vt=rmm*omega;
+      const speed=Math.hypot(vt,p.feed), end=p.travel+24;
+      const released=a.cells.filter(c=>c.detached).length;
+      const fraction=released/a.cells.length;
+      const report=(normal,push,torque,peak,contacts)=>{
+        a.maxPush=Math.max(a.maxPush,push);a.maxTorque=Math.max(a.maxTorque,torque);
+        a.maxTooth=Math.max(a.maxTooth,peak);
+        s.output=p.kernel*fraction;
+        Object.assign(m,{"Travel (mm)":a.x,"Rotation (deg)":a.angle*180/Math.PI,
+          "Active kernel contacts":contacts,"Total normal load (N)":normal,
+          "Peak tooth normal load (N)":peak,"Required axial force (N)":push,
+          "Required torque (N m)":torque,"Detached kernels":released,
+          "Peak axial force (N)":a.maxPush,"Peak torque (N m)":a.maxTorque,
+          "Peak tooth load so far (N)":a.maxTooth,"Peak local load so far (N)":a.maxLocal,
+          "Recovered kernel mass (g)":p.kernel*fraction,
+          "Residual kernel mass (g)":p.kernel*(1-fraction),"Modeled recovery (%)":100*fraction});
+      };
+      report(0,0,0,0,0);
+      if(p.diam>bore){fail(s,"Circular ear envelope exceeds bare flats");break;}
+      if(p.core>=crown){fail(s,"Core envelope has no clearance between opposed crowns");break;}
+      if(p.diam<=crown){fail(s,"Ear bypasses the tooth crowns");break;}
+      const xNext=Math.min(end,a.x+p.feed*dt), step=(xNext-a.x)/p.feed;
+      const angle=a.angle+omega*step/2, x=(a.x+xNext)/2;
+      const contacts=[], toothLoads=[0,0,0,0];
+      let normal=0, push=0, torque=0, maxLocal=0;
+      for(let row=0;row<12;row++){
+        const z=x-row*p.travel/11;
+        if(z<0||z>24)continue;
+        for(let col=0;col<12;col++){
+          const cell=a.cells[row*12+col];if(cell.detached)continue;
+          const phi=angle+col*2*Math.PI/12+(row%2)*Math.PI/12;
+          const tooth=((Math.round(phi/(Math.PI/2))%4)+4)%4;
+          const delta=phi-Math.round(phi/(Math.PI/2))*(Math.PI/2);
+          if(Math.abs(rmm*Math.sin(delta))>5)continue;
+          const penetration=Math.max(0,rmm*Math.cos(delta)-crown/2);
+          if(!penetration)continue;
+          const n=p.stiff*penetration, friction=p.mu*n;
+          const tangential=friction*vt/speed;
+          normal+=n;toothLoads[tooth]+=n;maxLocal=Math.max(maxLocal,n);
+          push+=friction*p.feed/speed;torque+=tangential*rmm/1000;
+          contacts.push({cell,tangential});
+        }
+      }
+      const peak=Math.max(...toothLoads);
+      a.maxLocal=Math.max(a.maxLocal,maxLocal);
+      report(normal,push,torque,peak,contacts.length);
+      if(maxLocal>p.crush){fail(s,"Assumed kernel compression limit exceeded");break;}
+      if(peak>p.limit){fail(s,"Assumed per-tooth load limit exceeded");break;}
+      if(push>p.hand){fail(s,"Axial force capacity exceeded");break;}
+      if(torque>p.torque){fail(s,"Hand torque capacity exceeded");break;}
+      for(const {cell,tangential} of contacts){
+        if(tangential>=p.shear){
+          cell.work+=tangential*vt*step;
+          if(cell.work>=p.fracture)cell.detached=true;
+        }
+      }
+      a.x=xNext;a.angle+=omega*step;
+      const count=a.cells.filter(c=>c.detached).length;
+      s.output=p.kernel*count/a.cells.length;
+      Object.assign(m,{"Travel (mm)":a.x,"Rotation (deg)":a.angle*180/Math.PI,
+        "Detached kernels":count,"Recovered kernel mass (g)":s.output,
+        "Residual kernel mass (g)":p.kernel-s.output,"Modeled recovery (%)":100*count/a.cells.length});
+      progress(s,a.x/end);
+      if(a.x>=end){
+        if(100*count/a.cells.length>=p.target)done(s,"Conditional contact screen reached target");
+        else fail(s,"Conditional detachment target not reached");
+      }
+      break;
     }
     case "carry": {
       const lift=clamp(s.t/1,0,1), f=p.mass*G/2*lift;

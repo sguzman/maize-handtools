@@ -303,17 +303,17 @@
     "milestone": "M06",
     "title": "Tubular sheller",
     "family": "shell",
-    "input": "A dry ear with a measured diameter, an axial push and internal tooth contact.",
-    "output": "Estimated released and residual kernel mass after travel, or bypass, jam or force-limit failure.",
-    "mechanism": "Four fixed ramps engage kernels as the ear advances and turns. Opposed crowns leave a nominal 38.8 mm opening.",
-    "equation": "Radial interference = (diameter - 38.8)/2. Normal force = stiffness × interference. Push demand = mu N + release force. Released fraction = 1 − exp(−rate × travel).",
-    "assumptions": "Square opening is approximated by a circular throat. Stiffness, release force and release rate per mm are assumptions. Rotation and breakage are unresolved.",
-    "failure": "An ear over 46.8 mm cannot enter the bare flats. Excess force or recovery below the chosen target stops the model.",
-    "calibrate": "Measure ear and core diameters, torque, axial force, kernel damage and tooth retention. Fit stiffness from observations.",
+    "input": "A dry ear envelope, core envelope, hand force and torque, feed and rotation rates, and assumed contact properties.",
+    "output": "Conditional detached and residual mass estimates, or a fit, load or detachment warning. Actual recovery is unknown.",
+    "mechanism": "Four fixed crowns contact individual kernel locations as the ear turns and advances. Friction supplies a tangential load in this simplified screen. The real tooth may also apply bearing forces.",
+    "equation": "Bare flats 46.8 mm and opposed crowns 38.8 mm. For each sampled kernel, N = k max(0, r cos(delta) - crown/2) within the 10 mm crown. Friction = mu N, resolved along axial and circumferential sliding. Sum axial forces and torques. Detach only when tangential force and accumulated sliding-work proxy both exceed assumed thresholds.",
+    "assumptions": "A staggered 12 by 12 kernel lattice and circular envelopes approximate contact with flat crowns. Stiffness, shear, work and compression limits are unmeasured. Sliding work is only a proxy for energy delivered to the pedicel. Tooth flanks, axial entry, kernel shape, neighbor support, bearing, cob damage and slip are unresolved.",
+    "failure": "Reject incompatible envelopes, excessive assumed contact loads or hand force/torque, and insufficient conditional detachment. A passing screen cannot prove shelling or safe loads.",
+    "calibrate": "Measure ear and core profiles, pedicel detachment force in relevant directions, force versus displacement, hand torque and axial force, breakage, residual kernels and repeated-lot variability.",
     "params": [
       {
         "key": "diam",
-        "label": "Ear diameter",
+        "label": "Ear envelope diameter",
         "unit": "mm",
         "min": 30,
         "max": 55,
@@ -321,11 +321,20 @@
         "value": 41
       },
       {
+        "key": "core",
+        "label": "Core envelope diameter",
+        "unit": "mm",
+        "min": 10,
+        "max": 45,
+        "step": 1,
+        "value": 32
+      },
+      {
         "key": "stiff",
-        "label": "Contact stiffness",
+        "label": "Assumed stiffness per contact",
         "unit": "N/mm",
         "min": 1,
-        "max": 60,
+        "max": 40,
         "step": 1,
         "value": 12
       },
@@ -336,20 +345,29 @@
         "min": 0.1,
         "max": 0.9,
         "step": 0.05,
-        "value": 0.35
+        "value": 0.45
       },
       {
-        "key": "release",
-        "label": "Kernel release force",
-        "unit": "N",
-        "min": 5,
-        "max": 120,
+        "key": "rpm",
+        "label": "Rotation rate",
+        "unit": "rpm",
+        "min": 0,
+        "max": 90,
         "step": 5,
         "value": 30
       },
       {
+        "key": "feed",
+        "label": "Axial feed rate",
+        "unit": "mm/s",
+        "min": 2,
+        "max": 30,
+        "step": 2,
+        "value": 12
+      },
+      {
         "key": "hand",
-        "label": "Axial push force",
+        "label": "Available axial force",
         "unit": "N",
         "min": 10,
         "max": 200,
@@ -357,17 +375,44 @@
         "value": 75
       },
       {
-        "key": "travel",
-        "label": "Ear length",
-        "unit": "mm",
-        "min": 80,
-        "max": 260,
+        "key": "torque",
+        "label": "Available hand torque",
+        "unit": "N m",
+        "min": 0,
+        "max": 10,
+        "step": 0.25,
+        "value": 4
+      },
+      {
+        "key": "shear",
+        "label": "Assumed tangential detachment threshold",
+        "unit": "N",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "value": 6
+      },
+      {
+        "key": "fracture",
+        "label": "Assumed contact work threshold",
+        "unit": "N mm",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "value": 20
+      },
+      {
+        "key": "crush",
+        "label": "Assumed kernel compression limit",
+        "unit": "N",
+        "min": 5,
+        "max": 100,
         "step": 5,
-        "value": 180
+        "value": 45
       },
       {
         "key": "limit",
-        "label": "Assumed tooth normal limit",
+        "label": "Assumed normal limit per tooth",
         "unit": "N",
         "min": 10,
         "max": 250,
@@ -375,13 +420,13 @@
         "value": 180
       },
       {
-        "key": "rate",
-        "label": "Assumed release rate",
-        "unit": "1/mm",
-        "min": 0.001,
-        "max": 0.08,
-        "step": 0.001,
-        "value": 0.025
+        "key": "travel",
+        "label": "Kernel-bearing length",
+        "unit": "mm",
+        "min": 80,
+        "max": 260,
+        "step": 5,
+        "value": 180
       },
       {
         "key": "kernel",
@@ -403,8 +448,8 @@
       }
     ],
     "sweep": "diam",
-    "dt": 0.02,
-    "duration": 30,
+    "dt": 0.01,
+    "duration": 180,
     "parts": [
       "tooth.stl",
       "tube.stl"
@@ -415,17 +460,17 @@
     "milestone": "M06",
     "title": "Small-bore tubular sheller",
     "family": "shell",
-    "input": "A smaller dry ear, an axial push and contact with four fixed teeth.",
-    "output": "Estimated released and residual kernel mass for smaller ears, or a bypass, jam or force-limit warning.",
-    "mechanism": "The R1 tube has a smaller bore than R0. The same tooth geometry engages the ear as it turns and advances.",
-    "equation": "Bare opening = 34.1 mm; opposing crowns = 26.1 mm. Interference = (diameter - 26.1)/2. Push demand = mu k interference + release force.",
-    "assumptions": "Same circular throat, linear stiffness and assumed release rate as R0. Rotation and kernel damage are unresolved.",
-    "failure": "An ear above 34.1 mm cannot enter the bare flats. A diameter at or below 26.1 mm bypasses the crowns. Recovery below the chosen target also fails.",
-    "calibrate": "Verify local tube stock, actual clearances, tooth retention and force versus recovery on matched ears.",
+    "input": "A dry ear envelope, core envelope, hand force and torque, feed and rotation rates, and assumed contact properties.",
+    "output": "Conditional detached and residual mass estimates, or a fit, load or detachment warning. Actual recovery is unknown.",
+    "mechanism": "Four fixed crowns contact individual kernel locations as the ear turns and advances. Friction supplies a tangential load in this simplified screen. The real tooth may also apply bearing forces.",
+    "equation": "Bare flats 34.1 mm and opposed crowns 26.1 mm. For each sampled kernel, N = k max(0, r cos(delta) - crown/2) within the 10 mm crown. Friction = mu N, resolved along axial and circumferential sliding. Sum axial forces and torques. Detach only when tangential force and accumulated sliding-work proxy both exceed assumed thresholds.",
+    "assumptions": "A staggered 12 by 12 kernel lattice and circular envelopes approximate contact with flat crowns. Stiffness, shear, work and compression limits are unmeasured. Sliding work is only a proxy for energy delivered to the pedicel. Tooth flanks, axial entry, kernel shape, neighbor support, bearing, cob damage and slip are unresolved.",
+    "failure": "Reject incompatible envelopes, excessive assumed contact loads or hand force/torque, and insufficient conditional detachment. A passing screen cannot prove shelling or safe loads.",
+    "calibrate": "Measure ear and core profiles, pedicel detachment force in relevant directions, force versus displacement, hand torque and axial force, breakage, residual kernels and repeated-lot variability.",
     "params": [
       {
         "key": "diam",
-        "label": "Ear diameter",
+        "label": "Ear envelope diameter",
         "unit": "mm",
         "min": 22,
         "max": 40,
@@ -433,11 +478,20 @@
         "value": 30
       },
       {
+        "key": "core",
+        "label": "Core envelope diameter",
+        "unit": "mm",
+        "min": 10,
+        "max": 34,
+        "step": 1,
+        "value": 22
+      },
+      {
         "key": "stiff",
-        "label": "Contact stiffness",
+        "label": "Assumed stiffness per contact",
         "unit": "N/mm",
         "min": 1,
-        "max": 60,
+        "max": 40,
         "step": 1,
         "value": 12
       },
@@ -448,20 +502,29 @@
         "min": 0.1,
         "max": 0.9,
         "step": 0.05,
-        "value": 0.35
+        "value": 0.45
       },
       {
-        "key": "release",
-        "label": "Kernel release force",
-        "unit": "N",
-        "min": 5,
-        "max": 120,
+        "key": "rpm",
+        "label": "Rotation rate",
+        "unit": "rpm",
+        "min": 0,
+        "max": 90,
         "step": 5,
         "value": 30
       },
       {
+        "key": "feed",
+        "label": "Axial feed rate",
+        "unit": "mm/s",
+        "min": 2,
+        "max": 30,
+        "step": 2,
+        "value": 12
+      },
+      {
         "key": "hand",
-        "label": "Axial push force",
+        "label": "Available axial force",
         "unit": "N",
         "min": 10,
         "max": 200,
@@ -469,17 +532,44 @@
         "value": 75
       },
       {
-        "key": "travel",
-        "label": "Ear length",
-        "unit": "mm",
-        "min": 80,
-        "max": 260,
+        "key": "torque",
+        "label": "Available hand torque",
+        "unit": "N m",
+        "min": 0,
+        "max": 10,
+        "step": 0.25,
+        "value": 4
+      },
+      {
+        "key": "shear",
+        "label": "Assumed tangential detachment threshold",
+        "unit": "N",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "value": 6
+      },
+      {
+        "key": "fracture",
+        "label": "Assumed contact work threshold",
+        "unit": "N mm",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "value": 20
+      },
+      {
+        "key": "crush",
+        "label": "Assumed kernel compression limit",
+        "unit": "N",
+        "min": 5,
+        "max": 100,
         "step": 5,
-        "value": 180
+        "value": 45
       },
       {
         "key": "limit",
-        "label": "Assumed tooth normal limit",
+        "label": "Assumed normal limit per tooth",
         "unit": "N",
         "min": 10,
         "max": 250,
@@ -487,13 +577,13 @@
         "value": 180
       },
       {
-        "key": "rate",
-        "label": "Assumed release rate",
-        "unit": "1/mm",
-        "min": 0.001,
-        "max": 0.08,
-        "step": 0.001,
-        "value": 0.025
+        "key": "travel",
+        "label": "Kernel-bearing length",
+        "unit": "mm",
+        "min": 80,
+        "max": 260,
+        "step": 5,
+        "value": 180
       },
       {
         "key": "kernel",
@@ -515,8 +605,8 @@
       }
     ],
     "sweep": "diam",
-    "dt": 0.02,
-    "duration": 30,
+    "dt": 0.01,
+    "duration": 180,
     "parts": [
       "tooth.stl",
       "tube.stl"

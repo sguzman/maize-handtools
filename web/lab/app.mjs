@@ -125,7 +125,7 @@ $("exportGif").addEventListener("click",async()=>{
   finally{$("exportGif").disabled=false;$("design").disabled=false;}
 });
 $("export").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify({modelVersion:"1.0",design:spec.id,...run},null,2)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({modelVersion:"1.1",design:spec.id,...run},null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`${spec.id}-simulation.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $("sweep").addEventListener("click",()=>{

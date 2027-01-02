@@ -22,7 +22,7 @@ try{
     else throw Error("Unknown option "+a);
   }
   if(mode==="report"||mode==="check"){
-    const data={modelVersion:"1.0",seed:1701,designs:specs.map(s=>({
+    const data={modelVersion:"1.1",seed:1701,designs:specs.map(s=>({
       id:s.id,baseline:simulate(s,{},1701).final,sweepParameter:s.sweep,sweep:sweep(s,{},1701)
     }))};
     const content=JSON.stringify(data,null,2)+"\n",path=resolve(root,"data/simulation-baseline.json");
@@ -32,7 +32,7 @@ try{
     const s=specs.find(x=>x.id===id);if(!s)throw Error("Unknown design "+id);
     for(const k of Object.keys(overrides))if(!s.params.some(p=>p.key===k))throw Error("Unknown parameter "+k);
     const result=mode==="sweep"?sweep(s,overrides,seed):simulate(s,overrides,seed);
-    if(json)console.log(JSON.stringify({modelVersion:"1.0",id,seed,result},null,2));
+    if(json)console.log(JSON.stringify({modelVersion:"1.1",id,seed,result},null,2));
     else if(mode==="sweep"){
       console.log(id,s.title,"sweep",s.sweep);console.table(result);
     }else {
