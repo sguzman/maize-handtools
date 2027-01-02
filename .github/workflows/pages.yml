@@ -37,6 +37,7 @@ jobs:
           node tools/test_lab.mjs
           node tools/test_viewer.mjs
           node tools/test_gif.mjs
+          node tools/test_theme.mjs
           node tools/simulate.mjs --check-report
           node tools/stress_study.mjs --check
       - name: Build site

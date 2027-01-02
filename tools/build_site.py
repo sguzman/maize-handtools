@@ -96,6 +96,12 @@ def main():
     shutil.copytree(ROOT / "models", OUT / "models")
     shutil.copytree(ROOT / "data", OUT / "data")
     shutil.copytree(ROOT / "web" / "lab", OUT / "lab")
+    theme_hash = hashlib.sha256()
+    for name in ("theme.js", "theme.css"):
+        source = ROOT / "web" / name
+        theme_hash.update(source.read_bytes())
+        shutil.copy2(source, OUT / name)
+    theme_version = theme_hash.hexdigest()[:12]
     # Version every lab asset, including transitive modules and STL requests.
     # Pages and browsers may cache individual files across deployments.
     digest = hashlib.sha256()
@@ -109,6 +115,8 @@ def main():
     html = html.replace('href="style.css"', f'href="style.css?v={version}"')
     html = html.replace('src="app.mjs"', f'src="app.mjs?v={version}"')
     html = html.replace("BUILD_VERSION", version)
+    for name in ("theme.js", "theme.css"):
+        html = html.replace(f"../{name}", f"../{name}?v={theme_version}")
     (lab / "index.html").write_text(html)
     for module in lab.glob("*.mjs"):
         source = module.read_text()
@@ -135,10 +143,12 @@ def main():
             content = f'<p><a href="{lab}?design={design_id}">Open 3D viewer and simulation</a></p>\n' + content
         lab = posixpath.relpath("lab/index.html", folder)
         title = escape(page.read_text().splitlines()[0].lstrip("# "))
+        theme_script = posixpath.relpath("theme.js", folder)
+        theme_css = posixpath.relpath("theme.css", folder)
         html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · Maize Handtools</title><link rel="stylesheet" href="{css}"></head>
-<body><header><strong>Maize Handtools</strong><span>White maize · concept library</span><a href="{lab}">Design laboratory</a></header>
+<title>{title} · Maize Handtools</title><script src="{theme_script}?v={theme_version}"></script><link rel="stylesheet" href="{theme_css}?v={theme_version}"><link rel="stylesheet" href="{css}"></head>
+<body><header><strong>Maize Handtools</strong><span>White maize · concept library</span><a href="{lab}">Design laboratory</a><label class="theme-control">Theme <select data-theme-select aria-label="Color theme"><option value="system">System</option><option value="day">Day</option><option value="night">Night</option></select></label></header>
 <div class="layout"><nav aria-label="Project pages">{''.join(nav)}</nav><main>{content}</main></div>
 <footer>Concept designs · dimensions in millimetres unless specified</footer></body></html>
 """
